@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+<html lang="de" data-variant="haus">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Klangwerk – Variante B: Klanghaus</title>
+<meta name="claude:search" content="Designprototyp B der Kinder-Musik-App Klangwerk: ein grafisches Haus im Querschnitt in kräftigen Grundfarben, jedes Stockwerk eine Instrumentenwelt, ein Aufzug als Navigation. Man spielt Klavier mit Farb- und Formmarkierungen, ein Schlagzeug aus Kreisen, erkundet den Bauplan der Trompete, übt Rhythmus-Echo und baut Beats im Keller-Studio. Tag- und Nachtmodus.">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#2747d8">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;800&family=Manrope:wght@500;700;800&family=Noto+Music&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="common/kw.css">
+<style>
+:root{
+  --bg:#fafaf6;--sky:#d6e2ff;--ink:#15171f;--ink2:#4b4f60;--blue:#2747d8;--red:#ea4a2f;--yel:#ffc21a;--pink:#f4a6c3;--white:#ffffff;--wall:#ffffff;
+  --r-bl:var(--yel);--r-sa:var(--red);--r-ta:var(--blue);--r-rh:var(--pink);--r-sc:#ffffff;--r-st:#15171f;
+  --win:#cfdcff;--focus:var(--red);--rail:96px;
+}
+html[data-mode=night]{
+  --bg:#0f1330;--sky:#0f1330;--ink:#f4f3ee;--ink2:#b9bdd4;--wall:#1c2148;--white:#1c2148;
+  --r-bl:#b98a12;--r-sa:#a8341f;--r-ta:#1c3196;--r-rh:#a86a84;--r-sc:#2a2f5c;--r-st:#06081a;--win:#ffd34d;
+}
+body{background:var(--bg);color:var(--ink);font:500 17px/1.5 Manrope,system-ui,sans-serif;transition:background .5s}
+h1,h2,h3,.u{font-family:Unbounded,Manrope,sans-serif;font-weight:800;line-height:1.05;margin:0;letter-spacing:-.01em}
+.nt{display:none}html[data-mode=night] .nt{display:initial}html[data-mode=night] .dy{display:none}
+
+/* ---------- Kopfzeile ---------- */
+.top{position:fixed;z-index:20;top:0;left:0;right:var(--rail);padding:max(12px,env(safe-area-inset-top)) 16px 0 max(16px,env(safe-area-inset-left));display:flex;align-items:center;gap:12px;pointer-events:none}
+.top>*{pointer-events:auto}
+html[data-screen=studio] .top,html[data-screen=wissen] .top{--ink:#f4f3ee;--bg:#15171f;color:#f4f3ee}
+html[data-screen=wissen] .top{--bg:#2747d8}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font:800 clamp(18px,2.2vw,26px) Unbounded}
+.logo svg{width:42px;height:42px}
+.sp{flex:1}
+.door{display:flex;align-items:center;gap:10px;min-height:54px;padding:4px 16px 4px 4px;background:var(--ink);color:var(--bg);text-decoration:none;font:800 15px Unbounded}
+.door .ava{width:46px;height:46px;background:var(--yel)}
+.steps{display:flex;border:3px solid var(--ink)}
+.steps button{min-height:48px;padding:0 12px;font:700 14px Manrope;display:flex;align-items:center;gap:6px}
+.steps button+button{border-left:3px solid var(--ink)}
+.steps button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.steps i{display:block;width:14px;background:currentColor}
+.mode{width:54px;height:54px;border:3px solid var(--ink);display:grid;place-items:center}
+.mode i{width:26px;height:26px;border-radius:50%;background:var(--yel);transition:.4s}
+html[data-mode=night] .mode i{background:transparent;box-shadow:inset -8px -4px 0 0 #fff2c4}
+@media(max-width:700px){.steps b{display:none}.logo span{display:none}}
+
+/* ---------- Aufzug (Navigation) ---------- */
+.rail{position:fixed;z-index:25;top:0;bottom:0;right:0;width:calc(var(--rail) + env(safe-area-inset-right));padding:max(12px,env(safe-area-inset-top)) env(safe-area-inset-right) max(12px,env(safe-area-inset-bottom)) 0;background:var(--ink);display:flex;flex-direction:column;align-items:center;gap:6px}
+.rail .lift{font:800 11px Unbounded;color:var(--bg);opacity:.7;margin:4px 0}
+.rail a{position:relative;width:74px;flex:1 1 0;max-height:92px;min-height:58px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;text-decoration:none;color:var(--bg);font:700 11px Manrope}
+.rail a .bt{width:46px;height:46px;border-radius:50%;background:var(--c);display:grid;place-items:center;border:3px solid var(--bg);transition:transform .2s}
+.rail a .bt svg{width:24px;height:24px}
+.rail a[aria-current=page] .bt{transform:scale(1.12);box-shadow:0 0 0 4px var(--yel)}
+html[data-mode=night] .rail{background:#05061a}html[data-mode=night] .rail a{color:#f4f3ee}html[data-mode=night] .rail a .bt{border-color:#f4f3ee}html[data-mode=night] .rail .lift{color:#f4f3ee}
+
+.screen{right:var(--rail);padding:calc(max(12px,env(safe-area-inset-top)) + 74px) 20px max(18px,env(safe-area-inset-bottom)) max(20px,env(safe-area-inset-left))}
+.bar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.bar h1{font-size:clamp(28px,4vw,48px)}
+.tag{font:700 13px Manrope;text-transform:none;padding:4px 10px;border:2px solid var(--ink)}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:50px;padding:0 18px;border:3px solid var(--ink);font:800 14px Unbounded;background:var(--bg);text-decoration:none}
+.btn[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.btn svg{width:20px;height:20px}
+.spk{width:50px;height:50px;border-radius:50%;background:var(--yel);display:grid;place-items:center;border:3px solid var(--ink)}
+.spk svg{width:24px;height:24px;fill:none;stroke:#15171f;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+#say{background:var(--ink);color:var(--bg);font:700 18px Manrope;padding:12px 22px}
+.note{font-size:13px;color:var(--ink2)}
+
+/* Instrumente: grafische Silhouetten */
+.ins .ib,.ins .in,.ins .id,.ins .im{fill:#15171f}.ins .ia,.ins .kw,.ins .head{fill:#fff}.ins .is{stroke:#fff;stroke-width:.7}
+.ins .tube{stroke:#15171f}.ins .stand{stroke:#15171f}.ins .fh,.ins .wave{stroke:#fff}
+
+/* ---------- Haus ---------- */
+#karte{padding-bottom:0;align-items:center;background:var(--sky);overflow:hidden}
+.sun{position:absolute;width:120px;height:120px;border-radius:50%;background:var(--yel);left:6%;top:16%}
+html[data-mode=night] .sun{background:#fff2c4;box-shadow:inset -34px -16px 0 0 var(--sky)}
+.sq{position:absolute;width:6px;height:6px;background:#fff2c4}
+.tree{position:absolute;bottom:0;left:3%;width:min(16vw,150px)}
+.ground{position:absolute;left:0;right:0;bottom:0;height:18px;background:var(--ink)}
+.house{position:relative;z-index:1;flex:1;width:min(860px,100%);display:flex;flex-direction:column;min-height:0;margin-bottom:18px}
+.roof{flex:1.25;position:relative;cursor:pointer}
+.roof svg{position:absolute;inset:0;width:100%;height:100%}
+.fl{flex:1;display:flex;border:4px solid var(--ink);border-top:0;min-height:0}
+.fl:first-of-type{border-top:4px solid var(--ink)}
+.room{flex:1;position:relative;background:var(--c);display:flex;align-items:center;gap:12px;padding:6px 14px;cursor:pointer;overflow:hidden;text-align:left;min-height:0;transition:filter .2s}
+.room+.room{border-left:4px solid var(--ink)}
+.room:active{filter:brightness(.9)}
+.room .lb{font:800 clamp(13px,1.6vw,18px) Unbounded;background:var(--wall);color:var(--ink);padding:6px 10px;white-space:nowrap}
+.room .lb small{display:block;font:700 11px Manrope;opacity:.75}
+.room .shelf{display:flex;gap:6px;flex:1;justify-content:flex-end;align-items:flex-end;height:100%}
+.room .shelf .ins{height:min(76%,90px);width:auto;aspect-ratio:1}
+.room .win{width:34px;height:44px;background:var(--win);border:4px solid var(--ink);flex:none;transition:background .5s}
+.room.p2{background:repeating-linear-gradient(45deg,var(--wall) 0 12px,transparent 12px 24px),var(--bg)}
+.room.p2 .lb{border:2px dashed var(--ink)}
+.cellar{background:var(--ink)}
+html[data-mode=night] .fl{border-color:#05061a}
+
+/* ---------- Raum (Familie) ---------- */
+#familie{background:var(--fc)}
+#familie .bar h1{background:var(--wall);padding:6px 14px}
+.discs{flex:1;display:flex;flex-wrap:wrap;align-content:center;justify-content:center;gap:clamp(12px,3vw,36px)}
+.disc{display:flex;flex-direction:column;align-items:center;gap:10px;width:clamp(130px,17vw,210px)}
+.disc>button{width:100%;aspect-ratio:1;border-radius:50%;background:var(--dc);border:4px solid var(--ink);display:grid;place-items:center;transition:transform .15s}
+.disc>button:active{transform:scale(.94)}
+.disc>button.pop{animation:pop .4s}
+@keyframes pop{40%{transform:scale(1.08) rotate(6deg)}}
+.disc .ins{width:72%;height:72%}
+.disc b{font:800 16px Unbounded;background:var(--wall);padding:4px 10px}
+.disc a{font:800 13px Unbounded;background:var(--ink);color:var(--bg);text-decoration:none;padding:10px 14px}
+
+/* ---------- Klavier ---------- */
+#klavier{background:var(--bg)}
+.ptop{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:14px;align-items:stretch;height:clamp(140px,26vh,240px);margin-bottom:16px}
+.pcol{display:flex;flex-direction:column;gap:10px;justify-content:center}
+.paper{border:4px solid var(--ink);background:var(--white);display:flex;align-items:center;gap:14px;padding:6px 16px;color:var(--ink)}
+.paper svg.staff{height:100%;flex:1;max-width:460px}
+.paper .song{font:800 15px Unbounded;max-width:240px}
+.bars{display:flex;gap:3px;margin-top:10px}.bars i{flex:1;height:10px;background:var(--ink);opacity:.15}.bars i.d{opacity:1;background:var(--red)}
+.kbd{flex:1;border:4px solid var(--ink);background:var(--ink);gap:0}
+.kbd .k.w{background:var(--white);border-right:3px solid var(--ink);transition:background .06s}
+.kbd .k.w:last-child{border-right:0}
+.kbd .k.w.on{background:var(--c,var(--yel))}
+.kbd .k.b{background:var(--ink);border:3px solid var(--ink);border-top:0}
+html[data-mode=night] .kbd .k.b{background:#05061a}
+.kbd .k.b.on{background:var(--yel)}
+.kbd .k.next::before{content:'';position:absolute;left:50%;top:10%;width:30px;height:30px;margin-left:-15px;background:var(--red);animation:blink .8s steps(2) infinite}
+.kbd .k.b.next::before{width:20px;height:20px;margin-left:-10px}
+@keyframes blink{50%{transform:rotate(45deg) scale(.8)}}
+.kbd .dot{border-radius:0}
+.kbd [data-pc="0"] .dot{border-radius:50%}
+.kbd [data-pc="2"] .dot{clip-path:none}
+.kbd [data-pc="4"] .dot{clip-path:polygon(50% 0,100% 100%,0 100%)}
+.kbd [data-pc="5"] .dot{clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%)}
+.kbd [data-pc="7"] .dot{clip-path:polygon(25% 5%,75% 5%,100% 50%,75% 95%,25% 95%,0 50%)}
+.kbd [data-pc="9"] .dot{clip-path:circle(50% at 50% 100%);aspect-ratio:1}
+.kbd [data-pc="11"] .dot{clip-path:polygon(50% 0,61% 35%,98% 35%,68% 57%,79% 91%,50% 70%,21% 91%,32% 57%,2% 35%,39% 35%)}
+.kbd .k.on .dot{background:var(--ink)}
+.kbd .nm{font:800 clamp(12px,1.5vw,18px) Unbounded}
+
+/* ---------- Schlagzeug ---------- */
+#schlagzeug{background:var(--r-rh)}
+#kit{flex:1;width:100%;min-height:0}
+.pad{cursor:pointer}
+.pad .face{stroke:#15171f;stroke-width:6}
+.pad .rg{fill:none;stroke:#15171f;stroke-width:3;opacity:.5}
+.pad text{font:800 20px Unbounded;fill:#15171f;text-anchor:middle;pointer-events:none}
+.pad.blue text,.pad.red text{fill:#fff}
+.ripple{fill:none;stroke:#15171f;stroke-width:6;animation:rip .45s ease-out forwards;pointer-events:none}
+@keyframes rip{from{opacity:.9}to{opacity:0;transform:scale(1.5)}}
+.ripple{transform-box:fill-box;transform-origin:center}
+
+/* ---------- Bauplan ---------- */
+#wissen{background:var(--blue);color:#fff}
+html[data-mode=night] #wissen{background:#101a5c}
+#wissen .btn{border-color:#fff;background:transparent;color:#fff}
+#wissen .btn[aria-pressed=true]{background:#fff;color:var(--blue)}
+.bp{flex:1;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:20px;min-height:0}
+.plan{position:relative;background-image:linear-gradient(rgba(255,255,255,.14) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.14) 1px,transparent 1px);background-size:28px 28px;border:3px solid rgba(255,255,255,.6);display:flex;flex-direction:column;min-height:0}
+.plan .figure{flex:1;position:relative;min-height:0}
+.plan .figure .ins{position:absolute;inset:4% 6%;width:88%;height:92%}
+.plan .ins *{fill:none!important;stroke:#fff!important;stroke-width:.7}
+.plan .ins .hl{stroke:var(--yel)!important;stroke-width:1.6}
+.lbl{position:absolute;font:800 13px Unbounded;color:#fff;background:transparent;border:2px solid #fff;padding:6px 10px;min-height:40px;transform:translate(-50%,-50%)}
+.lbl[aria-pressed=true]{background:var(--yel);color:#15171f;border-color:var(--yel)}
+.valves{display:flex;gap:12px;align-items:center;justify-content:center;padding:12px;flex-wrap:wrap;border-top:3px solid rgba(255,255,255,.6)}
+.vb{width:78px;height:78px;border-radius:50%;border:4px solid #fff;font:800 26px Unbounded;color:#fff;transition:transform .05s}
+.vb.on{background:var(--yel);color:#15171f;border-color:var(--yel);transform:translateY(4px)}
+.blow{min-width:150px;height:78px;border:4px solid #fff;font:800 16px Unbounded;color:#fff;padding:0 14px}
+.blow.on{background:var(--red);border-color:var(--red)}
+.lip{display:flex;flex-direction:column;gap:4px;align-items:center;font:700 12px Manrope}
+.lip button{width:54px;height:36px;border:3px solid #fff;color:#fff;font:800 16px Unbounded}
+.readout{font:800 18px Unbounded;min-width:150px;text-align:center}
+.readout small{display:block;font:600 12px Manrope;opacity:.8}
+.info{min-height:0;display:flex;flex-direction:column;gap:12px}
+.info h2{font-size:clamp(30px,4vw,48px)}
+.info p{margin:0;max-width:58ch}
+.info .box{border:3px solid #fff;padding:12px 16px}
+.info .box b{font:800 15px Unbounded}
+.info dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 14px;margin:0;font-size:15px}
+.info dt{font:800 13px Unbounded;padding-top:2px}.info dd{margin:0}
+@media(orientation:portrait){.bp{grid-template-columns:1fr;grid-template-rows:minmax(0,1.1fr) auto}}
+
+/* ---------- Schule ---------- */
+#schule{background:var(--bg)}
+.sch{flex:1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:20px;min-height:0}
+.stairs{border:4px solid var(--ink);position:relative;min-height:0;background:var(--white)}
+.stairs svg{width:100%;height:100%}
+.stp{cursor:pointer}.stp rect{stroke:#15171f;stroke-width:3}
+.stp text{font:800 20px Unbounded;text-anchor:middle;dominant-baseline:central;fill:#15171f}
+.stp .lt{font:700 13px Manrope;text-anchor:start;fill:var(--ink)}
+.echo{border:4px solid var(--ink);padding:18px;display:flex;flex-direction:column;gap:14px;min-height:0;background:var(--white)}
+.echo h3{font-size:26px}
+.rows{display:grid;gap:8px}
+.row{display:grid;grid-template-columns:90px repeat(var(--n),minmax(0,1fr));gap:6px;align-items:center;font:800 12px Unbounded}
+.row i{height:38px;border:3px solid var(--ink)}
+.row i.on{background:var(--ink)}.row i.lit{background:var(--yel)}.row i.ok{background:#2f9e5b;border-color:#2f9e5b}.row i.bad{background:var(--red);border-color:var(--red)}.row i.miss{border-style:dashed;border-color:var(--red)}
+.tapzone{flex:1;min-height:140px;border:4px solid var(--ink);background:var(--red);color:#fff;font:800 clamp(20px,3vw,34px) Unbounded;display:grid;place-items:center;transition:transform .05s}
+.tapzone.on{transform:scale(.98);background:#c93a22}
+.tapzone[disabled]{opacity:.5}
+@media(orientation:portrait){.sch{grid-template-columns:1fr;grid-template-rows:minmax(0,.8fr) minmax(0,1.2fr)}}
+
+/* ---------- Studio (Keller) ---------- */
+#studio{background:var(--r-st);color:#f4f3ee}
+#studio .btn{border-color:#f4f3ee;background:transparent;color:#f4f3ee}
+.desk{flex:1;display:flex;flex-direction:column;gap:12px;min-height:0;overflow:auto}
+.tr{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.tb{width:66px;height:66px;border:4px solid #f4f3ee;display:grid;place-items:center}
+.tb[data-act=play]{border-radius:50%;background:var(--red);border-color:var(--red)}
+.tb[data-act=play] svg{width:28px;height:28px}
+.tb[data-act=play] .stop{display:none}.tb[data-act=play][aria-pressed=true] .stop{display:block}.tb[data-act=play][aria-pressed=true] .pl{display:none}
+.tb[data-act=rec] i{width:24px;height:24px;border-radius:50%;border:4px solid var(--red)}
+.tb[data-act=rec][aria-pressed=true]{background:var(--red);border-color:var(--red)}.tb[data-act=rec][aria-pressed=true] i{background:#fff;border-color:#fff}
+.tmp{display:flex;align-items:center;gap:10px;font:800 14px Unbounded}
+input[type=range]{accent-color:var(--yel);width:150px;height:32px}
+.ln{display:grid;grid-template-columns:150px minmax(0,1fr);gap:10px}
+.ln.muted .cells{opacity:.3}
+.lh{background:var(--lc);color:#15171f;padding:8px;display:flex;flex-direction:column;gap:6px;justify-content:center}
+.lh b{font:800 14px Unbounded}
+.lh .ms{display:flex;gap:6px;align-items:center}
+.lh .ms button{width:38px;height:34px;border:3px solid #15171f;font:800 13px Unbounded}
+.lh .ms button[aria-pressed=true]{background:#15171f;color:#fff}
+.lh input[type=range]{width:100%;accent-color:#15171f}
+.cells{display:grid;grid-template-columns:repeat(var(--steps),minmax(0,1fr));gap:3px}
+.cell{height:clamp(22px,3.6vh,34px);background:#2a2d40}
+.cell.beat{background:#3a3e58}
+.cell.sel{background:var(--lc)}
+.cell.now{box-shadow:inset 0 0 0 3px #fff}
+.bassl{display:grid;grid-template-columns:repeat(16,minmax(0,1fr));gap:3px}.bassl i{height:30px;background:#2a2d40}.bassl i.n{background:var(--lc)}
+.pads{display:flex;gap:10px;justify-content:center}
+.pads button{width:clamp(52px,min(9vw,9vh),90px);aspect-ratio:1;background:var(--c);border:4px solid #f4f3ee;font:800 18px Unbounded;color:#15171f}
+.pads button.on{transform:scale(.92)}
+.pads button:nth-child(1){border-radius:50%}.pads button:nth-child(3){clip-path:polygon(50% 0,100% 100%,0 100%);border:0}.pads button:nth-child(4){clip-path:polygon(25% 5%,75% 5%,100% 50%,75% 95%,25% 95%,0 50%);border:0}.pads button:nth-child(5){clip-path:circle(50% at 50% 100%);border:0}
+
+/* ---------- Profile ---------- */
+#profile{background:var(--sky);align-items:center;justify-content:center;gap:22px;text-align:center}
+#profile h1{font-size:clamp(28px,4vw,50px)}
+.street{display:flex;gap:0;align-items:flex-end;border-bottom:18px solid var(--ink);flex-wrap:wrap;justify-content:center}
+.hs{width:clamp(150px,18vw,210px);height:clamp(230px,32vh,300px);background:var(--c);border:4px solid var(--ink);margin-left:-4px;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:10px;padding:14px 10px 0;position:relative}
+.hs .ava{width:70%;background:var(--wall);border-radius:50%;border:4px solid var(--ink);padding:4px}
+.hs .dr{width:56%;height:38%;background:var(--ink);color:var(--bg);font:800 15px Unbounded;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
+.hs .dr small{font:600 11px Manrope}
+.hs.add .ava{border-style:dashed;display:grid;place-items:center;aspect-ratio:1;font:800 48px Unbounded;background:transparent}
+.ava-fuchs .a1{fill:var(--red)}.ava-fuchs .a2{fill:#fff}.ava-fuchs .a3{fill:#15171f}
+.ava-eule .a1{fill:var(--blue)}.ava-eule .a2{fill:#fff}.ava-eule .a3{fill:#15171f}.ava-eule .a4{fill:var(--yel)}
+.ava-hase .a1{fill:var(--pink)}.ava-hase .a2{fill:#fff}.ava-hase .a3{fill:#15171f}.ava-hase .a4{fill:var(--red)}
+.ava-baer .a1{fill:var(--yel)}.ava-baer .a2{fill:#fff}.ava-baer .a3{fill:#15171f}
+.nf{display:none;gap:10px;align-items:center;flex-wrap:wrap;justify-content:center}.nf.on{display:flex}
+.nf input{font:700 18px Manrope;padding:10px 14px;border:3px solid var(--ink);width:220px;background:var(--white);color:var(--ink)}
+.nf .ap{display:flex;gap:6px}.nf .ap button{width:56px;height:56px;border:3px solid var(--ink);padding:4px;background:var(--white)}.nf .ap button[aria-pressed=true]{background:var(--yel)}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <a class="logo" href="#karte"><svg viewBox="0 0 40 40"><circle cx="13" cy="27" r="11" fill="#ea4a2f"/><rect x="18" y="4" width="18" height="18" fill="#2747d8"/><path d="M22 38L36 38 29 25Z" fill="#ffc21a"/></svg><span>Klangwerk</span></a>
+  <div class="sp"></div>
+  <div class="steps" role="group" aria-label="Lernstufe">
+    <button data-level="entdecker"><i style="height:8px"></i><b>Entdecker</b></button>
+    <button data-level="musiker"><i style="height:14px"></i><b>Musiker</b></button>
+    <button data-level="komponist"><i style="height:20px"></i><b>Komponist</b></button>
+  </div>
+  <button class="mode" data-mode-toggle aria-label="Tag oder Nacht"><i></i></button>
+  <a class="door" href="#profile" data-nav aria-label="Profil wechseln"><span id="whoAva"></span><span id="whoName">Pia</span></a>
+</header>
+
+<nav class="rail" aria-label="Aufzug">
+  <span class="lift">AUFZUG</span>
+  <a href="#karte" data-nav style="--c:#fff"><span class="bt"><svg viewBox="0 0 24 24"><path d="M3 11L12 3l9 8v10H3z" fill="#15171f"/></svg></span>Haus</a>
+  <a href="#familie" data-nav data-f="blaeser" style="--c:var(--yel)"><span class="bt"><svg viewBox="0 0 24 24"><path d="M12 4l9 16H3z" fill="#15171f"/></svg></span>Dach</a>
+  <a href="#familie" data-nav data-f="saiten" style="--c:var(--red)"><span class="bt"><svg viewBox="0 0 24 24"><path d="M7 4v16M12 4v16M17 4v16" stroke="#fff" stroke-width="3"/></svg></span>3 Saiten</a>
+  <a href="#familie" data-nav data-f="tasten" style="--c:var(--blue)"><span class="bt"><svg viewBox="0 0 24 24"><path d="M4 6h4v12H4zM10 6h4v12h-4zM16 6h4v12h-4z" fill="#fff"/></svg></span>2 Tasten</a>
+  <a href="#familie" data-nav data-f="rhythmus" style="--c:var(--pink)"><span class="bt"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="7" fill="#15171f"/></svg></span>1 Rhythmus</a>
+  <a href="#schule" data-nav style="--c:#fff"><span class="bt"><svg viewBox="0 0 24 24"><path d="M3 20h5v-5h5v-5h5V5h3" fill="none" stroke="#15171f" stroke-width="3"/></svg></span>EG Schule</a>
+  <a href="#studio" data-nav style="--c:#15171f"><span class="bt"><svg viewBox="0 0 24 24"><path d="M2 12h3l2-6 3 12 3-9 2 6 2-3h5" fill="none" stroke="#fff" stroke-width="2.4"/></svg></span>K Studio</a>
+</nav>
+
+<!-- 1 · Haus -->
+<section class="screen" id="karte" aria-label="Das Klanghaus">
+  <div class="sun"></div>
+  <div class="nt" id="sqs"></div>
+  <svg class="tree" viewBox="0 0 100 160" aria-hidden="true"><rect x="44" y="70" width="12" height="90" fill="#15171f"/><circle cx="50" cy="52" r="46" fill="var(--blue)"/><circle cx="50" cy="52" r="22" fill="var(--yel)"/></svg>
+  <div class="ground"></div>
+  <div class="house" id="house"></div>
+</section>
+
+<!-- 2 · Raum -->
+<section class="screen" id="familie" aria-label="Instrumentenfamilie">
+  <div class="bar"><h1 id="famTitle">Saiten</h1><span class="tag" id="famFloor">3. Stock</span><button class="spk" id="famSay" aria-label="Vorlesen"><svg viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4zM16 8a5 5 0 0 1 0 8M18.5 5.5a9 9 0 0 1 0 13"/></svg></button></div>
+  <div class="discs" id="discs"></div>
+  <p class="note" style="text-align:center;background:var(--wall);align-self:center;padding:4px 10px">Prototyp: Kreis tippen = Klangskizze. Ausgebaut: Klavier, Schlagzeug, Bauplan Trompete.</p>
+</section>
+
+<!-- 3 · Klavier -->
+<section class="screen" id="klavier" aria-label="Klavier">
+  <div class="bar"><a class="btn" href="#familie" data-f2="tasten">← 2. Stock</a><h1>Klavier</h1></div>
+  <div class="ptop">
+    <div class="pcol"><button class="btn" id="octUp">Höher ▲</button><button class="btn" id="octDn">Tiefer ▼</button></div>
+    <div class="paper"><svg class="staff" id="pStaff"></svg><div><div class="song" id="songTxt">Jede Taste hat Farbe und Form.</div><div class="bars" id="bars"></div></div></div>
+    <div class="pcol"><button class="btn" id="songBtn" aria-pressed="false">Lied ♪</button><button class="btn" id="susBtn" aria-pressed="false">Pedal</button></div>
+  </div>
+  <div id="pkbd" style="flex:1;display:flex"></div>
+</section>
+
+<!-- 4 · Schlagzeug -->
+<section class="screen" id="schlagzeug" aria-label="Schlagzeug">
+  <div class="bar"><a class="btn" href="#familie" data-f2="rhythmus">← 1. Stock</a><h1>Schlagzeug</h1><button class="btn" id="beatBtn" aria-pressed="false">Begleitbeat</button><button class="btn" id="hhBtn" aria-pressed="false">Hi-Hat offen</button></div>
+  <svg id="kit" viewBox="0 0 1000 620" preserveAspectRatio="xMidYMid meet" aria-label="Schlagzeug von oben"></svg>
+</section>
+
+<!-- 5 · Bauplan (Instrumentenkunde) -->
+<section class="screen" id="wissen" aria-label="Instrumentenkunde">
+  <div class="bar"><a class="btn" href="#familie" data-f2="blaeser">← Dach</a><h1>Bauplan</h1><button class="btn" data-depth="kurz" aria-pressed="true">Kurz</button><button class="btn" data-depth="genau" aria-pressed="false">Genau</button><button class="spk" id="wSay" aria-label="Vorlesen"><svg viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4zM16 8a5 5 0 0 1 0 8M18.5 5.5a9 9 0 0 1 0 13"/></svg></button></div>
+  <div class="bp">
+    <div class="plan">
+      <div class="figure" id="fig"></div>
+      <div class="valves">
+        <div class="lip"><button id="lipUp" aria-label="Lippen fester">▲</button>Lippen<button id="lipDn" aria-label="Lippen lockerer">▼</button></div>
+        <div id="vbox" style="display:flex;gap:10px"><button class="vb" data-v="1">1</button><button class="vb" data-v="2">2</button><button class="vb" data-v="3">3</button></div>
+        <button class="blow" id="blow">Anblasen</button>
+        <div class="readout" id="readout">c'<small>Ventile offen</small></div>
+      </div>
+    </div>
+    <div class="info scroll-y">
+      <h2>Trompete</h2>
+      <span class="tag" style="border-color:#fff;align-self:flex-start">Bläserwelt · Blechblasinstrument</span>
+      <div id="wTxt"></div>
+      <div class="box" id="partBox"><b>Tippe auf ein Bauteil</b><br>Halte Ventile gedrückt und blase an – wie bei der echten Trompete.</div>
+      <dl id="facts"></dl>
+    </div>
+  </div>
+</section>
+
+<!-- 6 · Schule -->
+<section class="screen" id="schule" aria-label="Musikschule">
+  <div class="bar"><h1>Musikschule</h1><span class="tag">Erdgeschoss · 10 Stufen</span></div>
+  <div class="sch">
+    <div class="stairs"><svg id="stairSvg" viewBox="0 0 520 600" preserveAspectRatio="xMidYMid meet"></svg></div>
+    <div class="echo">
+      <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap"><h3>Rhythmus-Echo</h3><button class="btn" id="eStart">▶ Vorspielen</button></div>
+      <p id="eHint" style="margin:0;font-weight:700">Hör zu und schau die Lichter an. Dann klopfst du das Echo auf die rote Fläche.</p>
+      <div class="rows" id="eRows"></div>
+      <button class="tapzone" id="eTap" disabled>Klopf hier</button>
+    </div>
+  </div>
+</section>
+
+<!-- 7 · Studio -->
+<section class="screen" id="studio" aria-label="Musikstudio">
+  <div class="bar"><h1>Keller-Studio</h1><span class="tag" style="border-color:#f4f3ee">3 Spuren · 16 Schritte</span></div>
+  <div class="desk" id="desk">
+    <div class="tr">
+      <button class="tb" data-act="play" aria-pressed="false" aria-label="Abspielen"><svg viewBox="0 0 24 24"><path class="pl" d="M7 4v16l13-8z" fill="#fff"/><rect class="stop" x="6" y="6" width="12" height="12" fill="#fff"/></svg></button>
+      <button class="tb" data-act="rec" aria-pressed="false" aria-label="Aufnehmen"><i></i></button>
+      <label class="tmp">Tempo <input type="range" min="60" max="160" value="96" data-bpm> <span data-bpm-out>96</span></label>
+      <button class="btn" data-act="clear">Melodie leeren</button>
+    </div>
+    <div class="ln" data-track="drums" style="--lc:var(--pink)"><div class="lh"><b>Schlagzeug</b><div class="ms"><button data-act="mute" aria-pressed="false">M</button><button data-act="solo" aria-pressed="false">S</button></div><input type="range" min="0" max="1" step=".05" value=".9" data-vol="drums" aria-label="Lautstärke"></div><div class="cells" data-grid="drums"></div></div>
+    <div class="ln" data-track="mel" style="--lc:var(--yel)"><div class="lh"><b>Xylophon</b><div class="ms"><button data-act="mute" aria-pressed="false">M</button><button data-act="solo" aria-pressed="false">S</button></div><input type="range" min="0" max="1" step=".05" value=".8" data-vol="mel" aria-label="Lautstärke"></div><div class="cells" data-grid="mel"></div></div>
+    <div class="ln" data-track="bass" style="--lc:#7d95ff"><div class="lh"><b>E-Bass</b><div class="ms"><button data-act="mute" aria-pressed="false">M</button><button data-act="solo" aria-pressed="false">S</button></div><input type="range" min="0" max="1" step=".05" value=".8" data-vol="bass" aria-label="Lautstärke"></div><div class="bassl" id="bassL"></div></div>
+    <div class="pads" data-pads><button data-pad="4" style="--c:#e2453c">C</button><button data-pad="3" style="--c:#f08c2a">D</button><button data-pad="2" style="--c:#f2c718">E</button><button data-pad="1" style="--c:#27b0bf">G</button><button data-pad="0" style="--c:#8f7cf0">A</button></div>
+  </div>
+</section>
+
+<!-- 8 · Profile -->
+<section class="screen" id="profile" aria-label="Profilauswahl">
+  <h1>Wer wohnt hier?</h1>
+  <div class="street" id="street"></div>
+  <form class="nf" id="nf"><input id="nn" maxlength="16" placeholder="Name" aria-label="Name"><div class="ap" id="ap"></div><button class="btn" type="submit">Einziehen</button></form>
+  <p class="note">Beispielnamen · Profile bleiben nur auf diesem Gerät</p>
+</section>
+
+<div id="say" role="status"></div>
+
+<script src="common/kw.js"></script>
+<script src="common/kw-icons.js"></script>
+<script>
+{
+  const $ = s => document.querySelector(s);
+  const FAM = { blaeser: ['Bläser', 'Dach', 'var(--r-bl)'], saiten: ['Saiten', '3. Stock', 'var(--r-sa)'], tasten: ['Tasten', '2. Stock', 'var(--r-ta)'], rhythmus: ['Rhythmus', '1. Stock', 'var(--r-rh)'] };
+  let fam = KW.store.get('famB', 'saiten');
+  const setFam = f => { fam = f; KW.store.set('famB', f); };
+
+  /* ---------- Haus ---------- */
+  let sq = ''; for (let i = 0; i < 40; i++) sq += `<i class="sq" style="left:${(i * 37) % 100}%;top:${(i * 23) % 55}%"></i>`;
+  $('#sqs').innerHTML = sq;
+  const shelf = f => KW.INSTRUMENTS.filter(i => i.fam === f).map(i => KW.icon(i.id)).join('');
+  $('#house').innerHTML = `
+    <div class="roof" data-go="blaeser" role="button" tabindex="0" aria-label="Dach: Bläser">
+      <svg viewBox="0 0 860 220" preserveAspectRatio="none"><path d="M560 60h44v80h-44z" fill="var(--ink)"/><path d="M546 40l72-26v52z" fill="var(--yel)" stroke="var(--ink)" stroke-width="5"/><path d="M660 70h40v70h-40z" fill="var(--ink)"/><path d="M650 56l60-20v42z" fill="var(--red)" stroke="var(--ink)" stroke-width="5"/><path d="M0 218L430 8 860 218Z" fill="var(--r-bl)" stroke="var(--ink)" stroke-width="6" stroke-linejoin="round"/><circle cx="430" cy="140" r="44" fill="var(--win)" stroke="var(--ink)" stroke-width="6"/><path d="M430 96v88M386 140h88" stroke="var(--ink)" stroke-width="5"/></svg>
+      <span class="u" style="position:absolute;left:50%;bottom:8%;transform:translateX(-50%);background:var(--wall);padding:4px 10px;font-size:clamp(13px,1.6vw,18px)">Dach · Bläser</span>
+    </div>
+    <div class="fl"><div class="room" data-go="saiten" style="--c:var(--r-sa)"><span class="lb">3 · Saiten<small>5 Instrumente</small></span><span class="win"></span><span class="shelf">${shelf('saiten')}</span></div></div>
+    <div class="fl"><div class="room" data-go="tasten" style="--c:var(--r-ta)"><span class="lb">2 · Tasten<small>Klavier · Synthesizer</small></span><span class="win"></span><span class="win"></span><span class="shelf">${shelf('tasten')}</span></div></div>
+    <div class="fl"><div class="room" data-go="rhythmus" style="--c:var(--r-rh)"><span class="lb">1 · Rhythmus<small>Schlagzeug · Xylophon</small></span><span class="win"></span><span class="shelf">${shelf('rhythmus')}</span></div></div>
+    <div class="fl"><div class="room" data-go="schule" style="--c:var(--r-sc)"><span class="lb">EG · Musikschule<small>Lernen &amp; Spielen</small></span><span class="win"></span></div><div class="room p2" data-p2="Orchestersaal"><span class="lb">Orchestersaal<small>Phase 2</small></span></div></div>
+    <div class="fl cellar"><div class="room" data-go="studio" style="--c:var(--r-st)"><span class="lb">K · Studio<small>Aufnehmen</small></span></div><div class="room p2" data-p2="Geschichtenkammer"><span class="lb">Geschichten<small>Phase 2</small></span></div></div>`;
+  const SND = { blaeser: 'trompete', saiten: 'gitarre', tasten: 'klavier', rhythmus: 'schlagzeug', schule: 'xylophon', studio: 'synthesizer' };
+  function go(el) {
+    if (el.dataset.p2) { KW.say(el.dataset.p2 + ' – wird in Phase 2 eingerichtet.'); return; }
+    const g = el.dataset.go; KW.preview[SND[g]]();
+    if (FAM[g]) { setFam(g); location.hash = 'familie'; } else location.hash = g;
+  }
+  $('#house').addEventListener('click', e => { const r = e.target.closest('[data-go],[data-p2]'); if (r) go(r); });
+  $('#house').addEventListener('keydown', e => { const r = e.target.closest('[data-go]'); if (r && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); go(r); } });
+  document.querySelectorAll('.rail a[data-f]').forEach(a => a.addEventListener('click', () => { setFam(a.dataset.f); if (location.hash === '#familie') renderFam(); }));
+  document.querySelectorAll('[data-f2]').forEach(a => a.addEventListener('click', () => setFam(a.dataset.f2)));
+
+  /* ---------- Raum ---------- */
+  const DC = ['var(--yel)', '#fff', 'var(--pink)', '#fff', 'var(--yel)'];
+  const LINK = { klavier: ['#klavier', 'Spielen'], schlagzeug: ['#schlagzeug', 'Spielen'], trompete: ['#wissen', 'Bauplan'] };
+  function renderFam() {
+    const [n, fl, c] = FAM[fam];
+    $('#familie').style.setProperty('--fc', c); $('#famTitle').textContent = n + 'welt'; $('#famFloor').textContent = fl;
+    $('#discs').innerHTML = KW.INSTRUMENTS.filter(i => i.fam === fam).map((i, k) => `<div class="disc"><button data-i="${i.id}" style="--dc:${fam === 'blaeser' && k % 2 === 0 ? '#fff' : DC[k]}" aria-label="${i.name} anhören">${KW.icon(i.id)}</button><b>${i.name}</b>${LINK[i.id] ? `<a href="${LINK[i.id][0]}">${LINK[i.id][1]} →</a>` : ''}</div>`).join('');
+    document.querySelectorAll('.rail a[data-f]').forEach(a => a.setAttribute('aria-current', location.hash === '#familie' && a.dataset.f === fam ? 'page' : 'false'));
+  }
+  $('#discs').addEventListener('click', e => { const b = e.target.closest('button[data-i]'); if (!b) return; KW.preview[b.dataset.i](); KW.say(KW.INSTRUMENTS.find(i => i.id === b.dataset.i).name); b.classList.remove('pop'); void b.offsetWidth; b.classList.add('pop'); });
+  $('#famSay').onclick = () => KW.say(`${FAM[fam][0]}welt im ${FAM[fam][1]}. Hier wohnen: ${KW.INSTRUMENTS.filter(i => i.fam === fam).map(i => i.name).join(', ')}.`);
+
+  /* ---------- Klavier ---------- */
+  const pk = $('#pkbd'), pStaff = $('#pStaff'); let oct = 0, song = null;
+  KW.staff(pStaff, null);
+  function buildPiano() {
+    const [a, b] = KW.RANGE[document.documentElement.dataset.level];
+    KW.keyboard(pk, a + oct, b + oct);
+    pk.querySelectorAll('.k').forEach(k => { k.dataset.pc = k.dataset.note % 12; if (k.classList.contains('b')) k.style.setProperty('--c', 'var(--yel)'); });
+    if (song) song.refresh();
+  }
+  const ctl = KW.bindPiano(pk, { onNote(m) { KW.staff(pStaff, m); song && song.hit(m); } });
+  $('#octDn').onclick = () => { if (oct > -24) { oct -= 12; buildPiano(); } };
+  $('#octUp').onclick = () => { if (oct < 12) { oct += 12; buildPiano(); } };
+  $('#susBtn').onclick = e => { ctl.setSustain(!ctl.sustain); e.currentTarget.setAttribute('aria-pressed', ctl.sustain); };
+  const N = KW.SONGS.entchen.notes.length;
+  $('#songBtn').onclick = e => {
+    const on = e.currentTarget.getAttribute('aria-pressed') !== 'true'; e.currentTarget.setAttribute('aria-pressed', on);
+    if (on) { oct = 0; buildPiano(); song = KW.guide(pk, KW.SONGS.entchen, () => { KW.say('Geschafft! Alle meine Entchen.'); KW.preview.xylophon(); }, i => { $('#bars').innerHTML = Array.from({ length: N }, (_, k) => `<i class="${k < i ? 'd' : ''}"></i>`).join(''); }); $('#songTxt').textContent = 'Alle meine Entchen – folge dem roten Quadrat.'; KW.say('Alle meine Entchen. Tippe immer die Taste mit dem roten Quadrat.'); }
+    else { song && song.stop(); song = null; $('#bars').innerHTML = ''; $('#songTxt').textContent = 'Jede Taste hat Farbe und Form.'; }
+  };
+  addEventListener('kwlevel', buildPiano); buildPiano();
+
+  /* ---------- Schlagzeug (von oben) ---------- */
+  const PADS = [
+    ['hat', 150, 265, 95, 'var(--yel)', 'Hi-Hat'], ['crash', 300, 110, 105, 'var(--yel)', 'Crash'], ['ride', 810, 130, 112, 'var(--yel)', 'Ride'],
+    ['snare', 305, 400, 100, '#fff', 'Snare'], ['tom1', 450, 235, 78, 'var(--blue)', 'Tom 1'], ['tom2', 610, 240, 78, 'var(--blue)', 'Tom 2'],
+    ['floor', 790, 410, 112, 'var(--blue)', 'Stand-Tom'], ['kick', 545, 480, 112, 'var(--red)', 'Bass']
+  ];
+  $('#kit').innerHTML = PADS.map(([d, x, y, r, c, n]) => `<g class="pad ${c.includes('blue') ? 'blue' : c.includes('red') ? 'red' : ''}" data-d="${d}"><circle class="face" cx="${x}" cy="${y}" r="${r}" fill="${c}"/>${['hat', 'crash', 'ride'].includes(d) ? `<circle class="rg" cx="${x}" cy="${y}" r="${r * .66}"/><circle class="rg" cx="${x}" cy="${y}" r="${r * .33}"/><circle cx="${x}" cy="${y}" r="${r * .14}" fill="#15171f"/>` : `<circle class="rg" cx="${x}" cy="${y}" r="${r * .8}"/>`}<text x="${x}" y="${y + r + 30}" style="fill:var(--ink)">${n}</text></g>`).join('');
+  let hhOpen = false; $('#hhBtn').onclick = e => { hhOpen = !hhOpen; e.currentTarget.setAttribute('aria-pressed', hhOpen); };
+  KW.surface($('#kit'), '.pad', {
+    glide: false,
+    down(g, e) {
+      const d = g.dataset.d, c = g.querySelector('.face'), r = c.getBoundingClientRect();
+      const dist = Math.min(1, Math.hypot(e.clientX - (r.left + r.width / 2), e.clientY - (r.top + r.height / 2)) / (r.width / 2)), v = 1 - dist * .3;
+      ({ kick: () => KW.drum.kick({ v }), snare: () => KW.drum.snare({ v, rim: dist > .8 }), hat: () => KW.drum.hat({ v, open: hhOpen }), tom1: () => KW.drum.tom({ v, f: 190 }), tom2: () => KW.drum.tom({ v, f: 150 }), floor: () => KW.drum.tom({ v, f: 95 }), crash: () => KW.drum.crash({ v }), ride: () => KW.drum.ride({ v, bell: dist < .2 }) })[d]();
+      const rp = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+      rp.setAttribute('class', 'ripple'); rp.setAttribute('cx', c.getAttribute('cx')); rp.setAttribute('cy', c.getAttribute('cy')); rp.setAttribute('r', c.getAttribute('r'));
+      g.appendChild(rp); setTimeout(() => rp.remove(), 480);
+    }
+  });
+  const groove = KW.clock(92, 16, (s, t) => { if (s % 8 === 0 || s === 10) KW.drum.kick({ t, v: .8 }); if (s % 8 === 4) KW.drum.snare({ t, v: .6 }); if (s % 2 === 0) KW.drum.hat({ t, v: .4 }); });
+  $('#beatBtn').onclick = e => e.currentTarget.setAttribute('aria-pressed', groove.toggle());
+  addEventListener('kwscreen', () => $('#beatBtn').setAttribute('aria-pressed', false));
+
+  /* ---------- Bauplan Trompete ---------- */
+  const PARTS = [
+    { x: 10, y: 52, n: 'Mundstück', t: 'Hier summen die Lippen hinein. Die Lippen schwingen wie eine kleine Klappe – sie sind der eigentliche Tonerzeuger.' },
+    { x: 22, y: 33, n: 'Mundrohr', t: 'Das Rohr führt die schwingende Luftsäule zu den Ventilen.' },
+    { x: 42, y: 20, n: 'Drei Ventile', t: 'Ein gedrücktes Ventil schickt die Luft durch ein Extra-Rohr. Das Rohr wird länger, der Ton tiefer: Ventil 2 um einen Halbton, Ventil 1 um einen Ganzton, Ventil 3 um drei Halbtöne.' },
+    { x: 45, y: 80, n: 'Stimmzug', t: 'Ein ausziehbarer Rohrbogen: Damit wird die Trompete fein gestimmt.' },
+    { x: 86, y: 18, n: 'Schallstück', t: 'Der Trichter am Ende strahlt den Klang laut in den Raum ab.' }
+  ];
+  $('#fig').innerHTML = KW.icon('trompete') + PARTS.map((p, i) => `<button class="lbl" style="left:${p.x}%;top:${p.y}%" data-p="${i}" aria-pressed="false">${p.n}</button>`).join('');
+  $('#fig').addEventListener('click', e => { const b = e.target.closest('.lbl'); if (!b) return; const p = PARTS[+b.dataset.p]; document.querySelectorAll('.lbl').forEach(x => x.setAttribute('aria-pressed', x === b)); $('#partBox').innerHTML = `<b>${p.n}</b><br>${p.t}`; KW.say(p.n + '. ' + p.t); });
+  const TXT = {
+    kurz: '<p>Die Trompete ist aus <b>Blech</b>. Du presst die Lippen aufs Mundstück und summst hinein – <b>brrr</b>! Mit den drei Knöpfen, den Ventilen, machst du den Ton tiefer.</p>',
+    genau: '<p>Die Trompete ist ein <b>Blechblasinstrument</b>. Der Ton entsteht durch die schwingenden Lippen im Kesselmundstück; sie regen die Luftsäule im rund 1,5 Meter langen Rohr an.</p><p>Ohne Ventile spielt man nur die <b>Naturtöne</b>, ausgewählt über die Lippenspannung. Die Ventile – erfunden um 1815 – verlängern das Rohr und füllen die Lücken dazwischen. Die übliche B-Trompete klingt einen Ganzton tiefer als notiert; hier zeigen wir den notierten Ton.</p>'
+  };
+  const depth = d => { document.querySelectorAll('[data-depth]').forEach(b => b.setAttribute('aria-pressed', b.dataset.depth === d)); $('#wTxt').innerHTML = TXT[d]; };
+  document.querySelectorAll('[data-depth]').forEach(b => b.onclick = () => depth(b.dataset.depth)); depth('kurz');
+  $('#wSay').onclick = () => KW.say($('#wTxt').textContent);
+  $('#facts').innerHTML = [['Material', 'Messing, oft lackiert oder versilbert'], ['Herkunft', 'Naturtrompeten seit der Antike; Ventiltrompete seit dem 19. Jahrhundert'], ['Tonumfang', 'notiert etwa fis bis c\'\'\''], ['Musik', 'Klassik, Jazz, Blasmusik, Pop, Mariachi']].map(([a, b]) => `<dt>${a}</dt><dd>${b}</dd>`).join('');
+  const PARTIAL = [60, 67, 72, 76, 79]; let lip = 0; const vs = new Set(); let blowing = null;
+  const written = () => PARTIAL[lip] - ((vs.has('1') ? 2 : 0) + (vs.has('2') ? 1 : 0) + (vs.has('3') ? 3 : 0));
+  function readout() { const v = [...vs].sort().join(' + '); $('#readout').innerHTML = `${KW.noteName(written(), true)}<small>${v ? 'Ventil ' + v : 'Ventile offen'} · Naturton ${lip + 2}</small>`; document.querySelectorAll('#fig .ins rect').forEach((r, i) => r.classList.toggle('hl', i < 3 && vs.has(String(i + 1)))); }
+  function sound() { if (blowing) blowing.stop(); blowing = KW.tone(written() - 2, { kind: 'brass', v: .7 }); }
+  KW.surface($('#vbox'), '.vb', { glide: false, down(b) { vs.add(b.dataset.v); b.classList.add('on'); readout(); if (blowing) sound(); }, up(b) { vs.delete(b.dataset.v); b.classList.remove('on'); readout(); if (blowing) sound(); } });
+  KW.surface($('#blow'), '#blow', { glide: false, down(b) { b.classList.add('on'); sound(); }, up(b) { b.classList.remove('on'); if (blowing) { blowing.stop(); blowing = null; } } });
+  $('#lipUp').onclick = () => { lip = Math.min(4, lip + 1); readout(); if (blowing) sound(); };
+  $('#lipDn').onclick = () => { lip = Math.max(0, lip - 1); readout(); if (blowing) sound(); };
+  readout();
+
+  /* ---------- Schule: Treppe + Rhythmus-Echo ---------- */
+  const LESSONS = ['Geräusche & Töne', 'Instrumente', 'Hoch & tief', 'Rhythmus & Puls', 'Erste Melodien', 'Notennamen', 'Noten lesen', 'Tonleitern', 'Akkorde', 'Eigene Komposition'];
+  const SC = ['var(--yel)', 'var(--red)', 'var(--pink)'];
+  $('#stairSvg').innerHTML = LESSONS.map((l, i) => { const x = 10 + i * 44, h = 50 + i * 50, y = 590 - h; return `<g class="stp" data-l="${i}" role="button" tabindex="0" aria-label="Stufe ${i + 1}: ${l}"><rect x="${x}" y="${y}" width="44" height="${h}" fill="${i < 3 ? SC[i] : i === 3 ? 'var(--blue)' : 'var(--white)'}"/><text x="${x + 22}" y="${y + 22}" ${i === 3 ? 'style="fill:#fff"' : ''}>${i + 1}</text></g>`; }).join('') + `<text class="stp lt" x="20" y="${590 - 520}" style="font:700 14px Manrope;fill:var(--ink)">Stufe 4: Rhythmus &amp; Puls</text>`;
+  $('#stairSvg').addEventListener('click', e => { const g = e.target.closest('.stp[data-l]'); if (g) KW.say(`Stufe ${+g.dataset.l + 1}: ${LESSONS[g.dataset.l]}`); });
+  const PATTERNS = { entdecker: [[1, 1, 1, 1], [1, 0, 1, 0], [1, 1, 0, 1], [1, 0, 1, 1]], musiker: [[1, 0, 1, 1, 1, 0, 1, 0], [1, 1, 1, 0, 1, 1, 1, 0], [1, 0, 1, 0, 1, 1, 1, 1]], komponist: [[1, 0, 0, 1, 0, 0, 1, 0], [1, 0, 1, 1, 0, 1, 1, 0], [0, 1, 1, 0, 1, 0, 1, 1]] };
+  let pat = null, taps = [], t0 = 0, slot = 0, phase = 'idle';
+  function rows(target, mine) {
+    $('#eRows').innerHTML = `<div class="row" style="--n:${target.length}">Vorbild${target.map((v, i) => `<i class="${v ? 'on' : ''}" data-s="${i}"></i>`).join('')}</div><div class="row" style="--n:${target.length}">Dein Echo${target.map((v, i) => { const m = mine ? mine[i] : 0; return `<i class="${!mine ? '' : m && v ? 'ok' : m && !v ? 'bad' : !m && v ? 'miss' : ''}"></i>`; }).join('')}</div>`;
+  }
+  function start() {
+    const lv = document.documentElement.dataset.level, list = PATTERNS[lv];
+    pat = list[Math.floor(Math.random() * list.length)]; rows(pat, null); taps = [];
+    slot = 60 / 92 / (pat.length === 4 ? 1 : 2);
+    const c = KW.ac(), s0 = c.currentTime + 0.15;
+    pat.forEach((v, i) => { if (v) KW.drum.tom({ t: s0 + i * slot, f: 160 }); setTimeout(() => { document.querySelectorAll('#eRows .row:first-child i').forEach((x, k) => x.classList.toggle('lit', k === i)); }, (0.15 + i * slot) * 1000); });
+    const echoAt = s0 + pat.length * slot + 0.2;
+    const beat = 60 / 92;
+    for (let k = 0; k < 4; k++) KW.drum.hat({ t: echoAt + k * beat, v: .5 });
+    phase = 'listen'; $('#eTap').disabled = true; $('#eHint').textContent = 'Hör zu … gleich zählen vier Klicks ein.';
+    setTimeout(() => { document.querySelectorAll('#eRows i.lit').forEach(x => x.classList.remove('lit')); }, (echoAt - c.currentTime) * 1000);
+    setTimeout(() => { phase = 'echo'; t0 = echoAt + 4 * beat; $('#eTap').disabled = false; $('#eHint').textContent = 'Jetzt du!'; }, (echoAt + 3 * beat - c.currentTime) * 1000);
+    setTimeout(judge, (echoAt + 4 * beat + pat.length * slot + 0.4 - c.currentTime) * 1000);
+  }
+  function judge() {
+    if (phase !== 'echo') return; phase = 'idle'; $('#eTap').disabled = true;
+    const mine = pat.map(() => 0); taps.forEach(t => { const i = Math.round((t - t0) / slot); if (i >= 0 && i < pat.length) mine[i] = 1; });
+    rows(pat, mine); const ok = mine.every((m, i) => m === pat[i]);
+    $('#eHint').textContent = ok ? 'Perfektes Echo!' : 'Fast! Die gestrichelten Felder fehlen noch, rote waren zu viel.';
+    KW.say(ok ? 'Perfektes Echo!' : 'Fast! Probier es noch einmal.');
+  }
+  KW.surface($('#eTap'), '#eTap', { glide: false, down(b) { if (phase !== 'echo') return; b.classList.add('on'); KW.drum.tom({ f: 160 }); taps.push(KW.ac().currentTime); }, up(b) { b.classList.remove('on'); } });
+  $('#eStart').onclick = start;
+  rows(PATTERNS.entdecker[0], null);
+
+  /* ---------- Studio ---------- */
+  $('#bassL').innerHTML = Array.from({ length: 16 }, (_, s) => `<i class="${[0, 3, 6, 8, 11, 14].includes(s) ? 'n' : ''}"></i>`).join('');
+  KW.studio($('#desk'), { bpm: 96 });
+
+  /* ---------- Profile ---------- */
+  let kids; try { kids = JSON.parse(KW.store.get('kidsB', '')); } catch (e) { kids = null; }
+  if (!Array.isArray(kids)) kids = [{ n: 'Pia', a: 'fuchs', l: 'Entdecker' }, { n: 'Lena', a: 'eule', l: 'Komponist' }];
+  const HC = ['var(--yel)', 'var(--pink)', '#fff', 'var(--red)', 'var(--blue)'];
+  let pick = 'hase';
+  function renderKids() {
+    $('#street').innerHTML = kids.map((k, i) => `<button class="hs" data-k="${i}" style="--c:${HC[i % HC.length]}">${KW.avatar(k.a)}<span class="dr">${k.n}<small>${k.l}</small></span></button>`).join('') + `<button class="hs add" id="addK" style="--c:var(--bg)"><span class="ava">+</span><span class="dr">Neu</span></button>`;
+    const cur = kids.find(k => k.n === KW.profile()) || kids[0]; $('#whoAva').innerHTML = KW.avatar(cur.a); $('#whoName').textContent = cur.n;
+  }
+  $('#street').addEventListener('click', e => { const b = e.target.closest('.hs'); if (!b) return; if (b.id === 'addK') { $('#nf').classList.toggle('on'); return; } const k = kids[+b.dataset.k]; KW.profile(k.n); KW.setLevel(k.l.toLowerCase()); renderKids(); KW.say('Willkommen zu Hause, ' + k.n + '!'); location.hash = 'karte'; });
+  $('#ap').innerHTML = KW.AVATARS.map(a => `<button type="button" data-a="${a}" aria-pressed="${a === pick}">${KW.avatar(a)}</button>`).join('');
+  $('#ap').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; pick = b.dataset.a; document.querySelectorAll('#ap button').forEach(x => x.setAttribute('aria-pressed', x === b)); });
+  $('#nf').addEventListener('submit', e => { e.preventDefault(); const n = $('#nn').value.trim(); if (!n) return; kids.push({ n, a: pick, l: 'Entdecker' }); KW.store.set('kidsB', JSON.stringify(kids)); $('#nn').value = ''; $('#nf').classList.remove('on'); renderKids(); });
+  renderKids();
+
+  addEventListener('kwscreen', e => { if (e.detail === 'familie') renderFam(); });
+  KW.initUI('karte');
+}
+</script>
+</body>
+</html>

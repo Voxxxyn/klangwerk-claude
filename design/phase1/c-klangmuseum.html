@@ -1,0 +1,573 @@
+<!DOCTYPE html>
+<html lang="de" data-variant="museum">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Klangwerk – Variante C: Klangmuseum</title>
+<meta name="claude:search" content="Designprototyp C der Kinder-Musik-App Klangwerk: ein Museum der Klänge mit farbigen Sälen, in denen Instrumente als Ausstellungsstücke auf Sockeln im Spotlicht stehen. Man wischt durch die Säle, spielt einen Konzertflügel und ein Schlagzeug, hört den Audioguide zur Geige und streicht sie mit dem Bogen, rät Instrumente in der Museumswerkstatt und nimmt im Tonstudio auf. Nachts leuchtet eine Taschenlampe.">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#2b2320">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Instrument+Sans:wght@400;500;600;700&family=Noto+Music&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="common/kw.css">
+<style>
+:root{
+  --bg:#efe8dc;--ink:#221c18;--ink2:#5d544c;--card:#fbf8f2;--gold:#b98a2e;--gold2:#e2c27a;
+  --tasten:#2e6470;--saiten:#7a3d5e;--blaeser:#b07d22;--rhythmus:#a4452f;--foyer:#6d6258;--werk:#4c6a4f;--studio:#3a3330;
+  --floor1:#c99c6b;--floor2:#b98b5b;--light:rgba(255,244,214,.38);--dim:0;--focus:#b98a2e;
+}
+html[data-mode=night]{
+  --bg:#141110;--ink:#f3ece0;--ink2:#b4a999;--card:#221d1a;
+  --tasten:#163640;--saiten:#3e1d30;--blaeser:#5a3f10;--rhythmus:#521f15;--foyer:#2a2521;--werk:#1f2f21;--studio:#1a1614;
+  --floor1:#3b2c20;--floor2:#33261b;--light:rgba(255,226,160,.5);--dim:.5;
+}
+body{background:var(--bg);color:var(--ink);font:400 17px/1.55 'Instrument Sans',system-ui,sans-serif;transition:background .6s}
+h1,h2,h3,.serif{font-family:'Instrument Serif',Georgia,serif;font-weight:400;line-height:1.02;margin:0}
+em{font-style:italic}
+
+/* ---------- Kopf ---------- */
+.top{position:fixed;z-index:20;top:0;left:0;right:0;padding:max(10px,env(safe-area-inset-top)) max(18px,env(safe-area-inset-right)) 8px max(18px,env(safe-area-inset-left));display:flex;align-items:center;gap:14px;background:linear-gradient(var(--bg) 70%,transparent);pointer-events:none}
+.top>*{pointer-events:auto}
+.brand{font:400 clamp(26px,3vw,36px) 'Instrument Serif';text-decoration:none;display:flex;align-items:baseline;gap:10px}
+.brand small{font:500 13px 'Instrument Sans';color:var(--ink2);letter-spacing:.02em}
+.grow{flex:1}
+.seg{display:flex;border:1.5px solid var(--ink);border-radius:30px;overflow:hidden}
+.seg button{min-height:46px;padding:0 16px;font:500 15px 'Instrument Sans'}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.lamp{width:50px;height:50px;border-radius:50%;border:1.5px solid var(--ink);display:grid;place-items:center}
+.lamp svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round}
+html[data-mode=night] .lamp{background:var(--gold2);color:#221c18;border-color:var(--gold2);box-shadow:0 0 24px rgba(226,194,122,.6)}
+.ticket{display:flex;align-items:center;gap:10px;min-height:50px;padding:3px 16px 3px 3px;border-radius:30px;background:var(--card);border:1.5px solid var(--ink);text-decoration:none;font:400 21px 'Instrument Serif'}
+.ticket .ava{width:42px;height:42px;border-radius:50%;background:#e9dfcd;border:2px solid var(--gold)}
+@media(max-width:760px){.seg button{padding:0 10px;font-size:13px}.brand small{display:none}}
+
+/* ---------- Lageplan (Navigation) ---------- */
+.plan{position:fixed;z-index:20;left:0;right:0;bottom:0;padding:8px max(18px,env(safe-area-inset-right)) max(10px,env(safe-area-inset-bottom)) max(18px,env(safe-area-inset-left));background:var(--bg);border-top:1.5px solid var(--ink);display:flex;align-items:center;gap:14px}
+.plan .lbl{font:400 20px 'Instrument Serif';white-space:nowrap}
+.rooms{flex:1;display:flex;gap:4px;height:58px}
+.rooms a{flex:1;position:relative;display:flex;align-items:flex-end;padding:6px 8px;border-radius:4px;background:var(--c);color:#fbf4e6;text-decoration:none;font:500 13px 'Instrument Sans';line-height:1.1;min-width:0;overflow:hidden}
+.rooms a.wide{flex:1.4}
+.rooms a[aria-current=page]{outline:2.5px solid var(--gold);outline-offset:2px}
+.rooms a[aria-current=page]::before{content:'';position:absolute;top:7px;left:8px;width:10px;height:10px;border-radius:50%;background:var(--gold2);box-shadow:0 0 0 3px rgba(226,194,122,.35)}
+@media(max-width:760px){.plan .lbl{display:none}.rooms a{font-size:11px;padding:4px}}
+
+.screen{padding:calc(max(10px,env(safe-area-inset-top)) + 70px) max(18px,env(safe-area-inset-right)) calc(max(10px,env(safe-area-inset-bottom)) + 86px) max(18px,env(safe-area-inset-left))}
+.head{display:flex;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-bottom:12px}
+.head h1{font-size:clamp(38px,5vw,64px)}
+.kicker{font:500 14px 'Instrument Sans';color:var(--ink2)}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 18px;border-radius:30px;border:1.5px solid currentColor;font:500 15px 'Instrument Sans';text-decoration:none;background:transparent}
+.btn[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.btn.gold{background:var(--gold);border-color:var(--gold);color:#fff}
+.btn svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+#say{background:#221c18;color:#f3ece0;font:400 24px 'Instrument Serif';padding:12px 24px;border-radius:30px;bottom:calc(100px + env(safe-area-inset-bottom))}
+.note{font-size:13px;color:var(--ink2)}
+
+/* Instrumente: Holz, Messing, Ebenholz */
+.ins .ib{fill:url(#gWood)}.ins .in{fill:url(#gWoodD)}.ins .id{fill:#1b1512}.ins .im{fill:url(#gBrass)}.ins .ia{fill:#efe4cc}
+.ins .is{stroke:#e8e0d0;stroke-width:.45}.ins .tube{stroke:#c9a24a}.ins .head{fill:#efe9dc}
+.sil .ins *{fill:#14100e!important;stroke:none!important}
+
+/* ---------- Galerie ---------- */
+#karte{padding-left:0;padding-right:0;padding-bottom:calc(max(10px,env(safe-area-inset-bottom)) + 76px)}
+.gal{flex:1;display:flex;gap:0;overflow-x:auto;scroll-snap-type:x mandatory;touch-action:pan-x;overscroll-behavior-x:contain;scrollbar-width:none;min-height:0}
+.gal::-webkit-scrollbar{display:none}
+.hall{flex:0 0 min(86vw,1040px);position:relative;scroll-snap-align:center;background:var(--c);overflow:hidden;display:flex;flex-direction:column;min-height:0}
+.hall:first-child{margin-left:7vw}.hall:last-child{margin-right:7vw}
+.hall+.hall{border-left:10px solid var(--bg)}
+.hall .wall{flex:1;position:relative;padding:22px 30px;color:#fbf4e6;min-height:0}
+.hall h2{font-size:clamp(40px,5.4vw,72px)}
+.hall .wt{max-width:36ch;font-size:15px;opacity:.85;margin-top:6px}
+.hall .floor{height:24%;background:repeating-linear-gradient(90deg,var(--floor1) 0 90px,var(--floor2) 90px 92px),var(--floor1);box-shadow:inset 0 14px 18px rgba(0,0,0,.18)}
+.hall .sky{position:absolute;left:30%;right:30%;top:0;height:16px;background:#fff7e2;opacity:.6;border-radius:0 0 8px 8px}
+html[data-mode=night] .hall .sky{opacity:.08}
+.exh{position:absolute;bottom:20%;display:flex;flex-direction:column;align-items:center;width:clamp(96px,12vw,150px);transform:translateX(-50%);cursor:pointer}
+.exh .cone{position:absolute;bottom:40%;left:50%;width:260%;height:520%;transform:translateX(-50%);background:linear-gradient(var(--light),transparent 85%);clip-path:polygon(44% 0,56% 0,100% 100%,0 100%);pointer-events:none;opacity:.55;transition:opacity .4s}
+html[data-mode=night] .exh .cone{opacity:1}
+.exh.lit .cone{opacity:1}
+.exh .ins{width:100%;height:auto;aspect-ratio:1;position:relative;filter:drop-shadow(0 8px 10px rgba(0,0,0,.35));transition:transform .3s}
+.exh.lit .ins{transform:translateY(-8px) scale(1.04)}
+.exh .ped{width:78%;height:clamp(40px,7vh,70px);background:linear-gradient(90deg,#f3eee4,#dcd4c6);border-radius:2px;box-shadow:0 10px 16px rgba(0,0,0,.25);position:relative}
+html[data-mode=night] .exh .ped{background:linear-gradient(90deg,#4a423b,#342e29)}
+.exh .tag{position:absolute;top:calc(100% + 8px);background:var(--card);color:var(--ink);font:500 12px 'Instrument Sans';padding:4px 8px;border-radius:2px;white-space:nowrap;box-shadow:0 2px 6px rgba(0,0,0,.2)}
+.exh .tag b{font:400 17px 'Instrument Serif';display:block}
+.portal{position:absolute;bottom:24%;display:flex;flex-direction:column;align-items:center;gap:8px;text-decoration:none;color:#fbf4e6;font:400 22px 'Instrument Serif'}
+.portal .arch{width:clamp(110px,13vw,170px);aspect-ratio:.7;border-radius:999px 999px 0 0;background:var(--c2);border:6px solid rgba(255,255,255,.2);display:grid;place-items:center;box-shadow:inset 0 -30px 40px rgba(0,0,0,.25)}
+.portal .arch svg{width:44%;fill:none;stroke:#fbf4e6;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.p2tag{display:inline-block;margin-top:10px;border:1px solid rgba(255,255,255,.6);border-radius:20px;padding:4px 12px;font-size:13px}
+.torch{position:absolute;inset:0;pointer-events:none;z-index:5;background:radial-gradient(circle 260px at var(--lx,50%) var(--ly,50%),transparent 0,rgba(0,0,0,var(--dim)) 100%);transition:background .1s}
+
+/* ---------- Saal (Familie) ---------- */
+#familie{background:var(--c);color:#fbf4e6;padding-left:0;padding-right:0}
+#familie .head{padding:0 max(24px,env(safe-area-inset-left))}
+#familie .btn{color:#fbf4e6}
+.salon{flex:1;position:relative;display:flex;align-items:flex-end;justify-content:space-evenly;padding:0 3vw 0;min-height:0;background:linear-gradient(transparent 72%,var(--floor1) 72%)}
+.salon .exh{position:relative;transform:none;bottom:auto;margin-bottom:6%;width:clamp(120px,17vw,220px)}
+.salon .exh .tag{position:static;margin-top:10px;text-align:center}
+.salon .exh .act{margin-top:8px;font:500 13px 'Instrument Sans';color:#fbf4e6;background:rgba(0,0,0,.35);border-radius:20px;padding:8px 14px;text-decoration:none}
+
+/* ---------- Flügel ---------- */
+#klavier{background:radial-gradient(ellipse at 50% 0,#3c3530,#171311 70%);color:#f3ece0}
+html[data-mode=day] #klavier{background:radial-gradient(ellipse at 50% 0,#f8f2e6,#d9cdb9 80%);color:var(--ink)}
+.grand{flex:1;display:flex;flex-direction:column;min-height:0;filter:drop-shadow(0 20px 30px rgba(0,0,0,.35))}
+.lid{height:clamp(140px,28vh,250px);background:linear-gradient(170deg,#3a3634 0,#0d0b0a 45%,#1d1a18 100%);border-radius:18px 18px 0 0;display:flex;align-items:center;gap:18px;padding:14px 20px;position:relative;overflow:hidden}
+.lid::after{content:'';position:absolute;left:-10%;top:0;width:40%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.08),transparent);transform:skewX(-20deg);pointer-events:none}
+.desk{flex:1;height:100%;background:#f6efdf;color:#2a2420;border-radius:4px;display:flex;align-items:center;gap:16px;padding:8px 18px;box-shadow:inset 0 0 0 1px #d9ccb2,0 4px 10px rgba(0,0,0,.4)}
+.desk svg.staff{height:100%;flex:1;max-width:440px}
+.desk .song{font:400 italic 22px 'Instrument Serif';max-width:240px}
+.desk .meter{display:flex;gap:2px;margin-top:8px}.desk .meter i{width:6px;height:14px;background:#d9ccb2;border-radius:2px}.desk .meter i.d{background:var(--gold)}
+.knobs{display:flex;flex-direction:column;gap:10px}
+.knob{display:flex;align-items:center;gap:10px;min-height:48px;padding:0 14px 0 6px;border-radius:30px;background:rgba(255,255,255,.08);color:#f3ece0;font:500 14px 'Instrument Sans'}
+.knob i{width:36px;height:36px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#f6e3a8,#b98a2e 60%,#6e5016);box-shadow:0 2px 4px rgba(0,0,0,.5)}
+.knob[aria-pressed=true] i{box-shadow:0 0 0 3px #f6e3a8,0 0 16px #e2c27a}
+.cheek{background:linear-gradient(#141110,#060505);padding:10px 14px 16px;flex:1;display:flex;min-height:0;border-radius:0 0 10px 10px;border-top:6px solid #6e1d1d}
+.kbd{flex:1}
+.kbd .k.w{background:linear-gradient(#fffdf8 0,#f4eee2 85%,#e6dccb 100%);border-radius:0 0 5px 5px;margin:0 1px;box-shadow:inset 0 -3px 0 #d8ccb6}
+.kbd .k.w.on{background:linear-gradient(#ece4d4,#e2d7c2);box-shadow:inset 0 -1px 0 #d8ccb6}
+.kbd .k.b{background:linear-gradient(90deg,#000 0,#2c2826 45%,#0a0909 100%);border-radius:0 0 4px 4px;box-shadow:inset 0 -8px 2px #1d1a18,0 3px 4px rgba(0,0,0,.6)}
+.kbd .k.b.on{box-shadow:inset 0 -3px 1px #1d1a18}
+.kbd .k.next::after{content:'';position:absolute;left:50%;bottom:30%;width:14px;height:14px;margin-left:-7px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 6px rgba(185,138,46,.25),0 0 22px 6px rgba(226,194,122,.8);animation:glow 1.1s ease-in-out infinite}
+.kbd .k.b.next::after{bottom:20%}
+@keyframes glow{50%{box-shadow:0 0 0 12px rgba(185,138,46,0),0 0 30px 10px rgba(226,194,122,.4)}}
+.kbd .dot{width:40%;max-width:30px}
+.kbd .nm{font:400 clamp(16px,2vw,24px) 'Instrument Serif';color:#6b5d4a}
+
+/* ---------- Schlagzeug ---------- */
+#schlagzeug{background:radial-gradient(ellipse at 50% 40%,#5a4636,#1c1512 75%);color:#f3ece0}
+html[data-mode=day] #schlagzeug{background:radial-gradient(ellipse at 50% 40%,#c9a37a,#7a5a40 85%)}
+#schlagzeug .btn{color:#f3ece0}
+#schlagzeug .head h1{color:#f3ece0}
+#kit{flex:1;width:100%;min-height:0}
+.dk{cursor:pointer}
+.dk.hit .hd{fill:#ddd4c2}
+.dk.hit .cy{filter:brightness(1.35)}
+
+/* ---------- Audioguide ---------- */
+#wissen{background:var(--saiten);color:#fbf4e6}
+#wissen .btn{color:#fbf4e6}
+.guide{flex:1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:24px;min-height:0}
+.obj{position:relative;min-height:0;display:flex;align-items:center;justify-content:center;background:radial-gradient(ellipse at 50% 40%,rgba(255,244,214,.22),transparent 65%)}
+.obj .box{position:relative;height:100%;max-height:640px;aspect-ratio:1}
+.obj .ins{width:100%;height:100%;filter:drop-shadow(0 14px 18px rgba(0,0,0,.45))}
+.pinC{position:absolute;width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:50%;background:#fbf4e6;color:#3e1d30;font:400 24px 'Instrument Serif';box-shadow:0 2px 8px rgba(0,0,0,.4)}
+.pinC[aria-pressed=true]{background:var(--gold);color:#fff;transform:scale(1.15)}
+.label{background:var(--card);color:var(--ink);border-radius:3px;padding:20px 24px;display:flex;flex-direction:column;gap:12px;min-height:0;box-shadow:0 10px 30px rgba(0,0,0,.3)}
+.label h2{font-size:clamp(40px,5vw,60px)}
+.label .inv{font:500 13px 'Instrument Sans';color:var(--ink2)}
+.label .btn{color:var(--ink)}
+.tracks{display:flex;gap:10px;flex-wrap:wrap}
+.track{display:flex;align-items:center;gap:12px;min-height:60px;padding:6px 18px 6px 6px;border-radius:40px;border:1.5px solid var(--ink);font:500 15px 'Instrument Sans';text-align:left}
+.track i{width:46px;height:46px;border-radius:50%;background:var(--ink);display:grid;place-items:center;flex:none}
+.track i svg{width:22px;height:22px;fill:var(--bg)}
+.track[aria-pressed=true]{background:var(--ink);color:var(--bg)}.track[aria-pressed=true] i{background:var(--gold)}
+.label p{margin:0;max-width:62ch}
+.part{border-left:3px solid var(--gold);padding:6px 14px;min-height:64px}
+.part b{font:400 22px 'Instrument Serif'}
+.bow{border-radius:14px;background:#2a1520;color:#fbf4e6;padding:10px 12px;display:flex;flex-direction:column;gap:8px}
+.bowpad{position:relative;height:86px;border-radius:10px;background:linear-gradient(#3e1d30,#2a1520);overflow:hidden;touch-action:none}
+.bowpad .str{position:absolute;left:4%;right:4%;height:3px;background:#e8dcc4;border-radius:2px}
+.bowpad .str.sel{background:var(--gold2);box-shadow:0 0 10px var(--gold2)}
+.bowpad.go .str.sel{animation:sv .04s linear infinite alternate}
+@keyframes sv{to{transform:translateY(2px)}}
+.bowpad .hint{position:absolute;inset:auto 0 6px;text-align:center;font:500 12px 'Instrument Sans';opacity:.75;pointer-events:none}
+.strsel{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.strsel button{min-width:48px;min-height:44px;border-radius:24px;border:1.5px solid #fbf4e6;font:400 20px 'Instrument Serif'}
+.strsel button[aria-pressed=true]{background:#fbf4e6;color:#3e1d30}
+.facts{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 16px;margin:0;font-size:15px}
+.facts dt{font:400 18px 'Instrument Serif'}.facts dd{margin:0}
+@media(orientation:portrait){.guide{grid-template-columns:1fr;grid-template-rows:minmax(0,.7fr) minmax(0,1.3fr)}}
+
+/* ---------- Werkstatt ---------- */
+#schule{background:var(--werk);color:#fbf4e6}
+.corr{display:flex;gap:14px;overflow-x:auto;padding:6px 2px 14px;scrollbar-width:none;touch-action:pan-x}
+.frame{flex:0 0 auto;width:118px;display:flex;flex-direction:column;align-items:center;gap:6px;font:500 13px 'Instrument Sans';text-align:center}
+.frame .pic{width:110px;height:82px;border:7px solid var(--gold);background:#2d3e2f;box-shadow:inset 0 0 0 2px #7a5c1e,0 6px 12px rgba(0,0,0,.3);display:grid;place-items:center;font:400 38px 'Instrument Serif'}
+.frame.done .pic{background:#f3ece0;color:#2d3e2f}
+.frame.cur .pic{background:var(--gold2);color:#2d3e2f;box-shadow:inset 0 0 0 2px #7a5c1e,0 0 24px rgba(226,194,122,.7)}
+.quiz{flex:1;background:var(--card);color:var(--ink);border-radius:4px;padding:20px 24px;display:flex;flex-direction:column;gap:14px;min-height:0}
+.quiz h3{font-size:clamp(30px,3.6vw,44px)}
+.quiz .row{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.listen{width:80px;height:80px;border-radius:50%;background:var(--gold);display:grid;place-items:center;flex:none;box-shadow:0 6px 16px rgba(185,138,46,.5)}
+.listen svg{width:40px;height:40px;fill:none;stroke:#fff;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.opts{flex:1;display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px;min-height:0}
+.opt{border-radius:4px;background:linear-gradient(#efe7d8,#e2d6c1);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;font:400 26px 'Instrument Serif';color:#221c18;min-height:140px;transition:transform .2s}
+html[data-mode=night] .opt{background:linear-gradient(#3a322c,#2a241f);color:#f3ece0}
+.opt .ins{width:min(60%,150px);height:auto}
+.opt.yes{box-shadow:0 0 0 4px var(--gold);animation:lift .6s}.opt.no{animation:shake .4s}
+@keyframes lift{40%{transform:translateY(-10px)}}@keyframes shake{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+.medals{display:flex;gap:6px}.medals i{width:24px;height:24px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#f6e3a8,#b98a2e 60%,#6e5016)}
+
+/* ---------- Tonstudio ---------- */
+#studio{background:var(--studio);color:#f3ece0}
+#studio .btn{color:#f3ece0}
+.console{flex:1;display:flex;flex-direction:column;gap:10px;min-height:0;overflow:auto;background:linear-gradient(#4a3424,#2e2017);border-radius:12px;padding:14px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.08)}
+html[data-mode=night] .console{background:linear-gradient(#2a1d14,#1a120c)}
+.tape{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.reels{display:flex;gap:14px;padding:6px 14px;border-radius:10px;background:#1a1411}
+.reel{width:58px;height:58px;border-radius:50%;background:radial-gradient(circle,#c9c1b4 0 16%,#3a322c 17% 60%,#8a7f72 61% 64%,#2a2320 65%)}
+.reel::after{content:'';display:block;width:100%;height:100%;border-radius:50%;background:conic-gradient(from 0deg,transparent 0 20%,rgba(255,255,255,.25) 20% 24%,transparent 24% 53%,rgba(255,255,255,.25) 53% 57%,transparent 57% 86%,rgba(255,255,255,.25) 86% 90%,transparent 90%)}
+.playing .reel{animation:spin 1.6s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.tk{width:62px;height:62px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#efe6d4,#b9ad98 70%);display:grid;place-items:center;box-shadow:0 3px 6px rgba(0,0,0,.5)}
+.tk svg{width:26px;height:26px}
+.tk[data-act=play] .stop{display:none}.tk[data-act=play][aria-pressed=true] .stop{display:block}.tk[data-act=play][aria-pressed=true] .pl{display:none}
+.tk[data-act=rec][aria-pressed=true]{background:radial-gradient(circle at 35% 30%,#ff8a73,#c2321c 70%)}
+.vu{width:120px;height:58px;border-radius:8px;background:#f1e6c8;position:relative;overflow:hidden;box-shadow:inset 0 0 0 2px #8a7a55}
+.vu::before{content:'VU';position:absolute;left:8px;bottom:4px;font:600 10px 'Instrument Sans';color:#6b5d4a}
+.vu i{position:absolute;left:50%;bottom:-6px;width:2px;height:56px;background:#c2321c;transform-origin:bottom;transform:rotate(-40deg);transition:transform .12s}
+.playing .vu i{animation:vu .5s ease-in-out infinite alternate}
+@keyframes vu{from{transform:rotate(-18deg)}to{transform:rotate(22deg)}}
+input[type=range]{accent-color:var(--gold);width:140px;height:32px}
+.strip{display:grid;grid-template-columns:170px minmax(0,1fr);gap:12px;align-items:center;background:rgba(0,0,0,.25);border-radius:8px;padding:8px}
+.strip.muted .cells{opacity:.3}
+.sh{display:flex;flex-direction:column;gap:6px}
+.sh b{font:400 22px 'Instrument Serif'}
+.sh .ms{display:flex;gap:6px;align-items:center}
+.sh .ms button{width:38px;height:34px;border-radius:6px;background:#efe6d4;color:#221c18;font:600 13px 'Instrument Sans'}
+.sh .ms button[aria-pressed=true]{background:var(--gold);color:#fff}
+.sh input{width:100%}
+.cells{display:grid;grid-template-columns:repeat(var(--steps),minmax(0,1fr));gap:4px}
+.cell{height:clamp(20px,3.2vh,30px);border-radius:50%;background:radial-gradient(circle at 40% 35%,#5a4a3c,#2a201a);max-width:34px;justify-self:center;aspect-ratio:1}
+.cell.beat{background:radial-gradient(circle at 40% 35%,#6a5848,#352820)}
+.cell.sel{background:radial-gradient(circle at 40% 35%,#fff0c2,#e0a43a 60%,#8a5a12);box-shadow:0 0 10px rgba(240,180,70,.7)}
+.cell.now{outline:2px solid #f3ece0;outline-offset:1px}
+.bassC{display:grid;grid-template-columns:repeat(16,minmax(0,1fr));gap:4px}.bassC i{height:22px;border-radius:11px;background:#2a201a}.bassC i.n{background:linear-gradient(#b7cbe0,#6f8fb0)}
+.padsC{display:flex;gap:12px;justify-content:center}
+.padsC button{width:clamp(50px,min(8vw,8vh),78px);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 35% 30%,#f6e3a8,#b98a2e 60%,#6e5016);font:400 26px 'Instrument Serif';color:#221c18;box-shadow:0 4px 8px rgba(0,0,0,.5),inset 0 0 0 4px var(--c)}
+.padsC button.on{transform:scale(.93)}
+
+/* ---------- Ausweise ---------- */
+#profile{background:var(--foyer);color:#fbf4e6;align-items:center;justify-content:center;gap:24px;text-align:center}
+#profile h1{font-size:clamp(40px,5vw,64px)}
+.cards{display:flex;gap:22px;flex-wrap:wrap;justify-content:center}
+.pass{width:clamp(210px,24vw,270px);background:var(--card);color:var(--ink);border-radius:6px;padding:18px 18px 16px;display:flex;flex-direction:column;align-items:center;gap:6px;box-shadow:0 14px 30px rgba(0,0,0,.35);position:relative;transition:transform .2s}
+.pass:active{transform:rotate(-1.5deg) scale(.98)}
+.pass::before{content:'';position:absolute;left:0;right:0;top:56px;border-top:2px dashed #cbbfa9}
+.pass .k{font:500 11px 'Instrument Sans';color:var(--ink2);letter-spacing:.04em}
+.pass .oval{width:110px;height:136px;border-radius:50%;border:6px solid var(--gold);background:#e9dfcd;display:grid;place-items:center;margin-top:16px;box-shadow:inset 0 0 0 2px #7a5c1e}
+.pass .oval .ava{width:84%}
+.pass b{font:400 34px 'Instrument Serif'}
+.pass .st{display:flex;gap:4px}.pass .st i{width:16px;height:16px;border-radius:50%;border:2px solid var(--gold)}.pass .st i.f{background:var(--gold)}
+.pass.add{background:transparent;border:2px dashed rgba(251,244,230,.6);color:#fbf4e6;justify-content:center;font:400 30px 'Instrument Serif';min-height:300px;box-shadow:none}
+.pass.add::before{display:none}
+.ava-fuchs .a1{fill:#c46a2b}.ava-fuchs .a2{fill:#f6ecdb}.ava-fuchs .a3{fill:#221c18}
+.ava-eule .a1{fill:#7d5a3c}.ava-eule .a2{fill:#efe3c9}.ava-eule .a3{fill:#221c18}.ava-eule .a4{fill:#c8922c}
+.ava-hase .a1{fill:#bdb4a8}.ava-hase .a2{fill:#f6f1e8}.ava-hase .a3{fill:#221c18}.ava-hase .a4{fill:#d48c98}
+.ava-baer .a1{fill:#8a5a36}.ava-baer .a2{fill:#d7b58e}.ava-baer .a3{fill:#221c18}
+.nfC{display:none;gap:10px;align-items:center;flex-wrap:wrap;justify-content:center}.nfC.on{display:flex}
+.nfC input{font:400 22px 'Instrument Serif';padding:10px 16px;border-radius:30px;border:1.5px solid #fbf4e6;background:transparent;color:#fbf4e6;width:240px}
+.nfC .ap{display:flex;gap:6px}.nfC .ap button{width:56px;height:56px;border-radius:50%;background:#e9dfcd;padding:5px}.nfC .ap button[aria-pressed=true]{box-shadow:0 0 0 3px var(--gold)}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <linearGradient id="gWood" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#d88a3c"/><stop offset=".5" stop-color="#a5541f"/><stop offset="1" stop-color="#6a2f12"/></linearGradient>
+    <linearGradient id="gWoodD" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#5a3018"/><stop offset="1" stop-color="#2e170b"/></linearGradient>
+    <linearGradient id="gBrass" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fbe6a2"/><stop offset=".45" stop-color="#d1a23f"/><stop offset="1" stop-color="#7d5916"/></linearGradient>
+    <radialGradient id="gHead" cx=".4" cy=".35" r=".7"><stop offset="0" stop-color="#fbf8f1"/><stop offset="1" stop-color="#ddd4c2"/></radialGradient>
+    <radialGradient id="gChrome" cx=".5" cy=".5" r=".5"><stop offset=".86" stop-color="#6b6b6b"/><stop offset=".93" stop-color="#f2f2f2"/><stop offset="1" stop-color="#7c7c7c"/></radialGradient>
+    <radialGradient id="gCym" cx=".45" cy=".4" r=".6"><stop offset="0" stop-color="#f7dc8f"/><stop offset=".55" stop-color="#c9952e"/><stop offset="1" stop-color="#8a6116"/></radialGradient>
+    <radialGradient id="gShell" cx=".5" cy=".5" r=".5"><stop offset=".8" stop-color="#5d1414"/><stop offset="1" stop-color="#2a0808"/></radialGradient>
+  </defs>
+</svg>
+
+<header class="top">
+  <a class="brand" href="#karte">Klangwerk <small>Museum der Klänge</small></a>
+  <div class="grow"></div>
+  <div class="seg" role="group" aria-label="Lernstufe">
+    <button data-level="entdecker">Entdecker</button><button data-level="musiker">Musiker</button><button data-level="komponist">Komponist</button>
+  </div>
+  <button class="lamp" data-mode-toggle aria-label="Licht an oder aus"><svg viewBox="0 0 24 24"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/></svg></button>
+  <a class="ticket" href="#profile" data-nav aria-label="Ausweis wechseln"><span id="whoAva"></span><span id="whoName">Pia</span></a>
+</header>
+
+<!-- 1 · Galerie -->
+<section class="screen" id="karte" aria-label="Museum">
+  <div class="gal" id="gal"></div>
+  <div class="torch" id="torch"></div>
+</section>
+
+<!-- 2 · Saal -->
+<section class="screen" id="familie" aria-label="Instrumentenfamilie">
+  <div class="head"><h1 id="salTitle">Saal der Saiten</h1><span class="kicker" id="salKick" style="color:#f3e6cf"></span><button class="btn" id="salSay"><svg viewBox="0 0 24 24"><path d="M3 14v-2a9 9 0 0 1 18 0v2M3 14h3v6H3zM18 14h3v6h-3z"/></svg>Audioguide</button></div>
+  <div class="salon" id="salon"></div>
+</section>
+
+<!-- 3 · Flügel -->
+<section class="screen" id="klavier" aria-label="Klavier">
+  <div class="head"><a class="btn" href="#familie" data-fam="tasten">← Tasten-Saal</a><h1>Der Flügel</h1></div>
+  <div class="grand">
+    <div class="lid">
+      <div class="knobs"><button class="knob" id="octUp"><i></i>höher</button><button class="knob" id="octDn"><i></i>tiefer</button></div>
+      <div class="desk"><svg class="staff" id="pStaff"></svg><div><div class="song" id="songTxt">Spiel, was du hörst.</div><div class="meter" id="meter"></div></div></div>
+      <div class="knobs"><button class="knob" id="songBtn" aria-pressed="false"><i></i>Lied</button><button class="knob" id="susBtn" aria-pressed="false"><i></i>Pedal</button></div>
+    </div>
+    <div class="cheek"><div id="pkbd"></div></div>
+  </div>
+</section>
+
+<!-- 4 · Schlagzeug -->
+<section class="screen" id="schlagzeug" aria-label="Schlagzeug">
+  <div class="head"><a class="btn" href="#familie" data-fam="rhythmus">← Rhythmus-Saal</a><h1>Das Schlagzeug</h1><button class="btn" id="beatBtn" aria-pressed="false">Begleitbeat</button><button class="btn" id="hhBtn" aria-pressed="false">Hi-Hat offen</button></div>
+  <svg id="kit" viewBox="0 0 1000 600" preserveAspectRatio="xMidYMid meet" aria-label="Schlagzeug von oben"></svg>
+</section>
+
+<!-- 5 · Audioguide (Instrumentenkunde) -->
+<section class="screen" id="wissen" aria-label="Instrumentenkunde">
+  <div class="head"><a class="btn" href="#familie" data-fam="saiten">← Saal der Saiten</a><h1>Audioguide</h1></div>
+  <div class="guide">
+    <div class="obj"><div class="box" id="objBox"></div></div>
+    <div class="label scroll-y">
+      <span class="inv">Inv.-Nr. KW-02 · Saitenwelt · Streichinstrument</span>
+      <h2>Die Geige</h2>
+      <div class="tracks">
+        <button class="track" data-depth="kurz" aria-pressed="true"><i><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></i>Für Kinder<br>· 20 Sekunden</button>
+        <button class="track" data-depth="genau" aria-pressed="false"><i><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></i>Für Neugierige<br>· ausführlich</button>
+      </div>
+      <div id="wTxt"></div>
+      <div class="part" id="partBox"><b>Berühre eine Nummer</b><br>am Ausstellungsstück, um mehr über das Bauteil zu hören.</div>
+      <div class="bow">
+        <div class="strsel" id="strSel"><span style="font:500 13px 'Instrument Sans'">Saite:</span></div>
+        <div class="bowpad" id="bowPad"><div class="hint">Streiche hier hin und her wie mit dem Bogen · tippen = zupfen</div></div>
+      </div>
+      <dl class="facts" id="facts"></dl>
+    </div>
+  </div>
+</section>
+
+<!-- 6 · Werkstatt (Musikschule) -->
+<section class="screen" id="schule" aria-label="Musikschule">
+  <div class="head"><h1>Museumswerkstatt</h1><span class="kicker" style="color:#d6e3d6">Musikschule · 10 Bilder bis zur eigenen Komposition</span></div>
+  <div class="corr" id="corr"></div>
+  <div class="quiz">
+    <div class="row"><h3 id="qTitle">Welches Instrument hörst du?</h3><div class="medals" id="medals"></div></div>
+    <div class="row"><button class="listen" id="qPlay" aria-label="Anhören"><svg viewBox="0 0 24 24"><path d="M3 14v-2a9 9 0 0 1 18 0v2M3 14h3v6H3zM18 14h3v6h-3z"/></svg></button><p style="margin:0;font:400 italic 22px 'Instrument Serif'" id="qHint">Tippe auf den Kopfhörer und hör genau hin.</p></div>
+    <div class="opts" id="opts"></div>
+  </div>
+</section>
+
+<!-- 7 · Tonstudio -->
+<section class="screen" id="studio" aria-label="Musikstudio">
+  <div class="head"><h1>Das Tonstudio</h1><span class="kicker" style="color:#cbbfa9">3 Spuren · 1 Takt · Aufnahme mit Raster</span></div>
+  <div class="console" id="console">
+    <div class="tape">
+      <div class="reels"><span class="reel"></span><span class="reel"></span></div>
+      <button class="tk" data-act="play" aria-pressed="false" aria-label="Abspielen"><svg viewBox="0 0 24 24"><path class="pl" d="M7 4v16l13-8z" fill="#221c18"/><rect class="stop" x="6" y="6" width="12" height="12" rx="1" fill="#221c18"/></svg></button>
+      <button class="tk" data-act="rec" aria-pressed="false" aria-label="Aufnehmen"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="7" fill="#c2321c"/></svg></button>
+      <div class="vu"><i></i></div>
+      <label style="display:flex;align-items:center;gap:10px;font:500 14px 'Instrument Sans'">Tempo <input type="range" min="60" max="160" value="96" data-bpm> <span data-bpm-out>96</span></label>
+      <button class="btn" data-act="clear">Melodie leeren</button>
+    </div>
+    <div class="strip" data-track="drums"><div class="sh"><b>Schlagzeug</b><div class="ms"><button data-act="mute" aria-pressed="false">M</button><button data-act="solo" aria-pressed="false">S</button><input type="range" min="0" max="1" step=".05" value=".9" data-vol="drums" aria-label="Lautstärke"></div></div><div class="cells" data-grid="drums"></div></div>
+    <div class="strip" data-track="mel"><div class="sh"><b>Xylophon</b><div class="ms"><button data-act="mute" aria-pressed="false">M</button><button data-act="solo" aria-pressed="false">S</button><input type="range" min="0" max="1" step=".05" value=".8" data-vol="mel" aria-label="Lautstärke"></div></div><div class="cells" data-grid="mel"></div></div>
+    <div class="strip" data-track="bass"><div class="sh"><b>E-Bass</b><div class="ms"><button data-act="mute" aria-pressed="false">M</button><button data-act="solo" aria-pressed="false">S</button><input type="range" min="0" max="1" step=".05" value=".8" data-vol="bass" aria-label="Lautstärke"></div></div><div class="bassC" id="bassC"></div></div>
+    <div class="padsC" data-pads><button data-pad="4" style="--c:#e2453c">C</button><button data-pad="3" style="--c:#f08c2a">D</button><button data-pad="2" style="--c:#f2c718">E</button><button data-pad="1" style="--c:#27b0bf">G</button><button data-pad="0" style="--c:#6f5bc8">A</button></div>
+  </div>
+</section>
+
+<!-- 8 · Ausweise -->
+<section class="screen" id="profile" aria-label="Profilauswahl">
+  <h1><em>Wessen Ausweis?</em></h1>
+  <div class="cards" id="cards"></div>
+  <form class="nfC" id="nfC"><input id="nnC" maxlength="16" placeholder="Name" aria-label="Name"><div class="ap" id="apC"></div><button class="btn" type="submit" style="color:#fbf4e6">Ausweis ausstellen</button></form>
+  <p class="note" style="color:#d8cdbb">Beispielnamen · Ausweise bleiben nur auf diesem Gerät</p>
+</section>
+
+<nav class="plan" aria-label="Lageplan">
+  <span class="lbl"><em>Lageplan</em></span>
+  <div class="rooms" id="rooms"></div>
+</nav>
+<div id="say" role="status"></div>
+
+<script src="common/kw.js"></script>
+<script src="common/kw-icons.js"></script>
+<script>
+{
+  const $ = s => document.querySelector(s);
+  const HALLS = [
+    { id: 'foyer', name: 'Foyer', c: 'var(--foyer)' },
+    { id: 'tasten', name: 'Saal der Tasten', short: 'Tasten', c: 'var(--tasten)', wt: 'Hammer schlagen auf Saiten – oder Strom wird zu Klang.' },
+    { id: 'saiten', name: 'Saal der Saiten', short: 'Saiten', c: 'var(--saiten)', wt: 'Gezupft, gestrichen, geschlagen: Alles beginnt mit einer schwingenden Saite.' },
+    { id: 'blaeser', name: 'Saal der Bläser', short: 'Bläser', c: 'var(--blaeser)', wt: 'Hier schwingt Luft: an der Kante, im Rohrblatt oder zwischen den Lippen.' },
+    { id: 'rhythmus', name: 'Saal des Rhythmus', short: 'Rhythmus', c: 'var(--rhythmus)', wt: 'Fell, Metall und Holz – angeschlagen geben sie den Puls.' },
+    { id: 'p2', name: 'Konzertsaal & Erzählkabinett', c: '#3f3a35' }
+  ];
+  let fam = KW.store.get('famC', 'saiten');
+  const setFam = f => { fam = f; KW.store.set('famC', f); };
+
+  /* ---------- Galerie ---------- */
+  const doorIco = { werk: '<path d="M4 20h16M6 20V9l6-5 6 5v11M10 20v-6h4v6"/>', studio: '<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="2"/><path d="M12 4v3M12 17v3M4 12h3M17 12h3"/>', pass: '<rect x="4" y="6" width="16" height="12" rx="2"/><circle cx="9" cy="12" r="2"/><path d="M14 10h4M14 14h3"/>' };
+  $('#gal').innerHTML = HALLS.map(h => {
+    if (h.id === 'foyer') return `<article class="hall" data-h="foyer" style="--c:var(--foyer);flex-basis:min(72vw,800px)"><div class="wall"><div class="sky"></div><h2><em>Willkommen</em> im<br>Museum der Klänge</h2><p class="wt">Wisch nach links und geh von Saal zu Saal. Jedes Ausstellungsstück darf angefasst werden – und klingt.</p>
+      <a class="portal" href="#schule" style="left:22%;--c2:var(--werk)"><span class="arch"><svg viewBox="0 0 24 24">${doorIco.werk}</svg></span>Werkstatt</a>
+      <a class="portal" href="#studio" style="left:50%;--c2:var(--studio)"><span class="arch"><svg viewBox="0 0 24 24">${doorIco.studio}</svg></span>Tonstudio</a>
+      <a class="portal" href="#profile" style="left:78%;--c2:#8a6a3a"><span class="arch"><svg viewBox="0 0 24 24">${doorIco.pass}</svg></span>Ausweise</a>
+      </div><div class="floor"></div></article>`;
+    if (h.id === 'p2') return `<article class="hall" data-h="p2" style="--c:#3f3a35;flex-basis:min(60vw,640px)"><div class="wall"><h2><em>Bald geöffnet</em></h2><p class="wt">Konzertsaal mit virtuellem Orchester und Erzählkabinett mit Klanggeschichten.</p><span class="p2tag">Phase 2</span></div><div class="floor"></div></article>`;
+    const ins = KW.INSTRUMENTS.filter(i => i.fam === h.id);
+    return `<article class="hall" data-h="${h.id}" style="--c:${h.c}"><div class="wall"><div class="sky"></div><h2>${h.name.replace('Saal ', '<em>Saal</em> ')}</h2><p class="wt">${h.wt}</p>
+      ${ins.map((i, k) => `<div class="exh" data-i="${i.id}" style="left:${(100 / (ins.length + 1)) * (k + 1) + (ins.length < 3 ? 8 : 0)}%"><span class="cone"></span>${KW.icon(i.id)}<span class="ped"></span><span class="tag"><b>${i.name}</b>Nr. ${String(KW.INSTRUMENTS.indexOf(i) + 1).padStart(2, '0')}</span></div>`).join('')}
+      <button class="btn" data-open="${h.id}" style="position:absolute;right:24px;top:24px;color:#fbf4e6">Saal betreten →</button>
+      </div><div class="floor"></div></article>`;
+  }).join('');
+  const gal = $('#gal');
+  gal.addEventListener('click', e => {
+    const x = e.target.closest('.exh'); const o = e.target.closest('[data-open]');
+    if (o) { setFam(o.dataset.open); location.hash = 'familie'; return; }
+    if (x) { KW.preview[x.dataset.i](); KW.say(KW.INSTRUMENTS.find(i => i.id === x.dataset.i).name); gal.querySelectorAll('.exh.lit').forEach(l => l.classList.remove('lit')); x.classList.add('lit'); }
+  });
+  // Lageplan
+  const PLAN = [['karte', 'Foyer', 'var(--foyer)', 'foyer'], ['karte', 'Tasten', 'var(--tasten)', 'tasten'], ['karte', 'Saiten', 'var(--saiten)', 'saiten'], ['karte', 'Bläser', 'var(--blaeser)', 'blaeser'], ['karte', 'Rhythmus', 'var(--rhythmus)', 'rhythmus'], ['schule', 'Werkstatt', 'var(--werk)'], ['studio', 'Tonstudio', 'var(--studio)']];
+  $('#rooms').innerHTML = PLAN.map(([s, n, c, h]) => `<a href="#${s}" style="--c:${c}" ${h ? `data-hall="${h}"` : ''} class="${h ? '' : 'wide'}">${n}</a>`).join('');
+  let curHall = 'foyer';
+  function markPlan() {
+    const scr = document.documentElement.dataset.screen;
+    document.querySelectorAll('#rooms a').forEach(a => {
+      let on = false;
+      if (scr === 'karte') on = a.dataset.hall === curHall;
+      else if (['familie', 'klavier', 'schlagzeug', 'wissen'].includes(scr)) on = a.dataset.hall === (scr === 'klavier' ? 'tasten' : scr === 'schlagzeug' ? 'rhythmus' : scr === 'wissen' ? 'saiten' : fam);
+      else on = a.getAttribute('href') === '#' + scr && !a.dataset.hall;
+      a.setAttribute('aria-current', on ? 'page' : 'false');
+    });
+  }
+  $('#rooms').addEventListener('click', e => {
+    const a = e.target.closest('a[data-hall]'); if (!a) return;
+    const go = () => { const el = gal.querySelector(`[data-h="${a.dataset.hall}"]`); el && el.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' }); curHall = a.dataset.hall; markPlan(); };
+    if (location.hash !== '#karte' && location.hash !== '') setTimeout(go, 60); else { e.preventDefault(); go(); }
+  });
+  const io = new IntersectionObserver(es => { es.forEach(en => { if (en.isIntersecting && en.intersectionRatio > .6) { curHall = en.target.dataset.h === 'p2' ? curHall : en.target.dataset.h; markPlan(); } }); }, { root: gal, threshold: [.6] });
+  gal.querySelectorAll('.hall').forEach(h => io.observe(h));
+  addEventListener('keydown', e => { if (document.documentElement.dataset.screen !== 'karte') return; if (e.key === 'ArrowRight') gal.scrollBy({ left: gal.clientWidth * .8, behavior: 'smooth' }); if (e.key === 'ArrowLeft') gal.scrollBy({ left: -gal.clientWidth * .8, behavior: 'smooth' }); });
+  // Taschenlampe (nur nachts sichtbar)
+  const torch = $('#torch');
+  $('#karte').addEventListener('pointermove', e => { const r = torch.getBoundingClientRect(); torch.style.setProperty('--lx', (e.clientX - r.left) + 'px'); torch.style.setProperty('--ly', (e.clientY - r.top) + 'px'); });
+
+  /* ---------- Saal ---------- */
+  const ACT = { klavier: ['#klavier', 'Am Flügel spielen'], schlagzeug: ['#schlagzeug', 'Schlagzeug spielen'], geige: ['#wissen', 'Audioguide'] };
+  function renderSalon() {
+    const h = HALLS.find(x => x.id === fam);
+    $('#familie').style.setProperty('--c', h.c); $('#salTitle').innerHTML = h.name.replace('Saal ', '<em>Saal</em> '); $('#salKick').textContent = h.wt;
+    $('#salon').innerHTML = KW.INSTRUMENTS.filter(i => i.fam === fam).map(i => `<div class="exh" data-i="${i.id}"><span class="cone"></span>${KW.icon(i.id)}<span class="ped"></span><span class="tag"><b>${i.name}</b>Nr. ${String(KW.INSTRUMENTS.indexOf(i) + 1).padStart(2, '0')}</span>${ACT[i.id] ? `<a class="act" href="${ACT[i.id][0]}">${ACT[i.id][1]} →</a>` : '<span class="act" style="opacity:.6">Klangprobe</span>'}</div>`).join('');
+  }
+  $('#salon').addEventListener('click', e => { if (e.target.closest('a')) return; const x = e.target.closest('.exh'); if (!x) return; KW.preview[x.dataset.i](); document.querySelectorAll('#salon .exh').forEach(l => l.classList.toggle('lit', l === x)); });
+  $('#salSay').onclick = () => { const h = HALLS.find(x => x.id === fam); KW.say(`${h.name}. ${h.wt} Ausgestellt sind: ${KW.INSTRUMENTS.filter(i => i.fam === fam).map(i => i.name).join(', ')}.`); };
+  document.querySelectorAll('[data-fam]').forEach(a => a.addEventListener('click', () => setFam(a.dataset.fam)));
+
+  /* ---------- Flügel ---------- */
+  const pk = $('#pkbd'), pStaff = $('#pStaff'); let oct = 0, song = null;
+  KW.staff(pStaff, null);
+  function buildPiano() { const [a, b] = KW.RANGE[document.documentElement.dataset.level]; KW.keyboard(pk, a + oct, b + oct); if (song) song.refresh(); }
+  const ctl = KW.bindPiano(pk, { onNote(m) { KW.staff(pStaff, m); song && song.hit(m); } });
+  $('#octDn').onclick = () => { if (oct > -24) { oct -= 12; buildPiano(); } };
+  $('#octUp').onclick = () => { if (oct < 12) { oct += 12; buildPiano(); } };
+  $('#susBtn').onclick = e => { ctl.setSustain(!ctl.sustain); e.currentTarget.setAttribute('aria-pressed', ctl.sustain); };
+  const N = KW.SONGS.entchen.notes.length;
+  $('#songBtn').onclick = e => {
+    const on = e.currentTarget.getAttribute('aria-pressed') !== 'true'; e.currentTarget.setAttribute('aria-pressed', on);
+    if (on) { oct = 0; buildPiano(); song = KW.guide(pk, KW.SONGS.entchen, () => { KW.say('Bravo! Alle meine Entchen.'); KW.preview.harfe(); }, i => { $('#meter').innerHTML = Array.from({ length: N }, (_, k) => `<i class="${k < i ? 'd' : ''}"></i>`).join(''); }); $('#songTxt').textContent = 'Alle meine Entchen'; KW.say('Alle meine Entchen. Folge dem goldenen Licht.'); }
+    else { song && song.stop(); song = null; $('#meter').innerHTML = ''; $('#songTxt').textContent = 'Spiel, was du hörst.'; }
+  };
+  addEventListener('kwlevel', buildPiano); buildPiano();
+
+  /* ---------- Schlagzeug (von oben, realistisch) ---------- */
+  const drumSvg = (d, x, y, r) => `<g class="dk" data-d="${d}"><circle cx="${x}" cy="${y + 6}" r="${r + 6}" fill="rgba(0,0,0,.35)"/><circle cx="${x}" cy="${y}" r="${r + 4}" fill="url(#gShell)"/><circle cx="${x}" cy="${y}" r="${r}" fill="url(#gChrome)"/><circle class="hd" cx="${x}" cy="${y}" r="${r * .88}" fill="url(#gHead)"/>${Array.from({ length: 8 }, (_, i) => { const a = i * Math.PI / 4; return `<rect x="${x + Math.cos(a) * (r + 1) - 5}" y="${y + Math.sin(a) * (r + 1) - 5}" width="10" height="10" rx="2" fill="#d7d7d7"/>`; }).join('')}</g>`;
+  const cymSvg = (d, x, y, r) => `<g class="dk" data-d="${d}"><line x1="${x}" y1="${y}" x2="${x + 20}" y2="${y + r + 60}" stroke="#222" stroke-width="6"/><circle cx="${x + 6}" cy="${y + 8}" r="${r}" fill="rgba(0,0,0,.35)"/><circle class="cy" cx="${x}" cy="${y}" r="${r}" fill="url(#gCym)"/>${[.85, .7, .55, .4].map(f => `<circle cx="${x}" cy="${y}" r="${r * f}" fill="none" stroke="rgba(90,60,10,.25)" stroke-width="1.5"/>`).join('')}<circle cx="${x}" cy="${y}" r="${r * .2}" fill="#e9c66c" stroke="rgba(90,60,10,.4)"/><circle cx="${x}" cy="${y}" r="6" fill="#333"/></g>`;
+  $('#kit').innerHTML = `<ellipse cx="500" cy="330" rx="470" ry="260" fill="rgba(0,0,0,.18)"/>` +
+    drumSvg('kick', 540, 500, 108).replace('<circle class="hd"', '<circle class="hd" style="opacity:.92"') +
+    drumSvg('floor', 790, 400, 108) + drumSvg('tom1', 445, 245, 72) + drumSvg('tom2', 610, 245, 72) + drumSvg('snare', 300, 395, 92) +
+    cymSvg('hat', 140, 270, 86) + cymSvg('crash', 300, 120, 104) + cymSvg('ride', 810, 140, 116);
+  let hhOpen = false; $('#hhBtn').onclick = e => { hhOpen = !hhOpen; e.currentTarget.setAttribute('aria-pressed', hhOpen); };
+  KW.surface($('#kit'), '.dk', {
+    glide: false,
+    down(g, e) {
+      const d = g.dataset.d, c = g.querySelector('.hd,.cy'), r = c.getBoundingClientRect();
+      const dist = Math.min(1, Math.hypot(e.clientX - (r.left + r.width / 2), e.clientY - (r.top + r.height / 2)) / (r.width / 2)), v = 1 - dist * .3;
+      ({ kick: () => KW.drum.kick({ v }), snare: () => KW.drum.snare({ v, rim: dist > .85 }), hat: () => KW.drum.hat({ v, open: hhOpen }), tom1: () => KW.drum.tom({ v, f: 190 }), tom2: () => KW.drum.tom({ v, f: 150 }), floor: () => KW.drum.tom({ v, f: 95 }), crash: () => KW.drum.crash({ v }), ride: () => KW.drum.ride({ v, bell: dist < .22 }) })[d]();
+      g.classList.add('hit'); clearTimeout(g._t); g._t = setTimeout(() => g.classList.remove('hit'), 120);
+    }
+  });
+  const groove = KW.clock(92, 16, (s, t) => { if (s % 8 === 0 || s === 10) KW.drum.kick({ t, v: .8 }); if (s % 8 === 4) KW.drum.snare({ t, v: .6 }); if (s % 2 === 0) KW.drum.hat({ t, v: .4 }); });
+  $('#beatBtn').onclick = e => e.currentTarget.setAttribute('aria-pressed', groove.toggle());
+  addEventListener('kwscreen', () => $('#beatBtn').setAttribute('aria-pressed', false));
+
+  /* ---------- Audioguide Geige ---------- */
+  const PARTS = [
+    { x: 50, y: 8, n: 'Schnecke und Wirbel', t: 'Mit den vier Wirbeln wird jede Saite gespannt und gestimmt. Die geschnitzte Schnecke ist reine Verzierung.' },
+    { x: 50, y: 30, n: 'Griffbrett', t: 'Die Geige hat keine Bünde. Wer spielt, muss jeden Ton mit dem Finger genau treffen – das braucht ein gutes Gehör.' },
+    { x: 57, y: 50, n: 'Vier Saiten', t: 'Gestimmt in Quinten: g, d\', a\' und e\'\'. Die tiefste ist die G-Saite.' },
+    { x: 42.5, y: 66, n: 'f-Löcher', t: 'Durch die f-förmigen Schalllöcher schwingt die Luft im Korpus mit und tritt aus.' },
+    { x: 61, y: 73, n: 'Steg', t: 'Der Steg steht nur durch den Saitendruck. Er überträgt die Schwingung auf die Decke; innen verbindet der Stimmstock Decke und Boden.' },
+    { x: 50, y: 85, n: 'Saitenhalter', t: 'Hier sind die Saiten unten befestigt.' }
+  ];
+  $('#objBox').innerHTML = KW.icon('geige') + PARTS.map((p, i) => `<button class="pinC" style="left:${p.x}%;top:${p.y}%" data-p="${i}" aria-pressed="false" aria-label="${p.n}">${i + 1}</button>`).join('');
+  $('#objBox').addEventListener('click', e => { const b = e.target.closest('.pinC'); if (!b) return; const p = PARTS[+b.dataset.p]; document.querySelectorAll('.pinC').forEach(x => x.setAttribute('aria-pressed', x === b)); $('#partBox').innerHTML = `<b>${p.n}</b><br>${p.t}`; KW.say(p.n + '. ' + p.t); });
+  const TXT = {
+    kurz: '<p>Die Geige singt, wenn du mit dem <b>Bogen</b> über die Saiten streichst. Die Haare am Bogen sind ein bisschen klebrig – so bringen sie die Saite zum Schwingen.</p>',
+    genau: '<p>Die Geige (Violine) ist das höchste Streichinstrument. Sie entstand im 16. Jahrhundert in Norditalien; berühmt sind die Werkstätten in Cremona, etwa die von Andrea Amati und später Antonio Stradivari.</p><p>Die Rosshaare des Bogens sind mit <b>Kolophonium</b> eingerieben. Sie haften an der Saite, ziehen sie mit, bis sie abrutscht – und wieder haftet. Dieses Haften und Gleiten hält die Schwingung in Gang, solange der Bogen streicht.</p>'
+  };
+  function depth(d, speak) { document.querySelectorAll('.track').forEach(b => b.setAttribute('aria-pressed', b.dataset.depth === d)); $('#wTxt').innerHTML = TXT[d]; if (speak) KW.say($('#wTxt').textContent); }
+  document.querySelectorAll('.track').forEach(b => b.onclick = () => depth(b.dataset.depth, true)); depth('kurz');
+  $('#facts').innerHTML = [['Familie', 'Saiteninstrumente · Streichinstrumente'], ['Material', 'Decke aus Fichte; Boden, Zargen und Hals aus Ahorn; Griffbrett aus Ebenholz; Bogen mit Rosshaar'], ['Stimmung', 'g – d\' – a\' – e\'\''], ['Musik', 'Klassik, Kammermusik, Folk und Fiddle, Klezmer, Filmmusik']].map(([a, b]) => `<dt>${a}</dt><dd>${b}</dd>`).join('');
+  const STR = [['G', 55], ['D', 62], ['A', 69], ['E', 76]]; let si = 2;
+  $('#strSel').innerHTML += STR.map(([n], i) => `<button data-s="${i}" aria-pressed="${i === si}">${n}</button>`).join('');
+  const pad = $('#bowPad');
+  pad.innerHTML += STR.map((_, i) => `<span class="str${i === si ? ' sel' : ''}" style="top:${18 + i * 18}%"></span>`).join('');
+  $('#strSel').addEventListener('click', e => { const b = e.target.closest('button[data-s]'); if (!b) return; si = +b.dataset.s; document.querySelectorAll('#strSel button').forEach(x => x.setAttribute('aria-pressed', x === b)); pad.querySelectorAll('.str').forEach((s, i) => s.classList.toggle('sel', i === si)); });
+  let bowV = null, lastX = 0, lastT = 0, moved = 0, bowId = null;
+  pad.addEventListener('pointerdown', e => { e.preventDefault(); bowId = e.pointerId; try { pad.setPointerCapture(e.pointerId); } catch (x) { /* */ } lastX = e.clientX; lastT = performance.now(); moved = 0; });
+  pad.addEventListener('pointermove', e => {
+    if (e.pointerId !== bowId) return;
+    const now = performance.now(), dx = Math.abs(e.clientX - lastX), sp = dx / Math.max(1, now - lastT); moved += dx; lastX = e.clientX; lastT = now;
+    if (moved > 12 && !bowV) { bowV = KW.tone(STR[si][1], { kind: 'bow', v: .7 }); pad.classList.add('go'); }
+    clearTimeout(pad._t); pad._t = setTimeout(endBow, 260);
+  });
+  function endBow() { if (bowV) { bowV.stop(); bowV = null; } pad.classList.remove('go'); }
+  const upBow = e => { if (e.pointerId !== bowId) return; bowId = null; if (moved <= 12) KW.pluck(STR[si][1], { v: .7, bright: true }); endBow(); };
+  ['pointerup', 'pointercancel', 'lostpointercapture'].forEach(n => pad.addEventListener(n, upBow));
+
+  /* ---------- Werkstatt ---------- */
+  const LESSONS = ['Geräusche & Töne', 'Instrumente', 'Hoch & tief', 'Rhythmus & Puls', 'Erste Melodien', 'Notennamen', 'Noten lesen', 'Tonleitern', 'Akkorde', 'Eigene Komposition'];
+  $('#corr').innerHTML = LESSONS.map((l, i) => `<button class="frame ${i < 1 ? 'done' : i === 1 ? 'cur' : ''}" data-l="${i}"><span class="pic">${i + 1}</span>${l}</button>`).join('');
+  $('#corr').addEventListener('click', e => { const f = e.target.closest('.frame'); if (f) KW.say(`Bild ${+f.dataset.l + 1}: ${LESSONS[f.dataset.l]}`); });
+  const POOL = { entdecker: ['klavier', 'schlagzeug'], musiker: ['klavier', 'geige', 'trompete'], komponist: ['geige', 'trompete', 'saxophon', 'floete'] };
+  let ans = null, medals = 0;
+  function renderQuiz() {
+    const list = POOL[document.documentElement.dataset.level];
+    $('#opts').innerHTML = list.map(id => `<button class="opt" data-i="${id}">${KW.icon(id)}${KW.INSTRUMENTS.find(i => i.id === id).name}</button>`).join('');
+    ans = null;
+  }
+  $('#qPlay').onclick = () => { const list = POOL[document.documentElement.dataset.level]; if (!ans) ans = list[Math.floor(Math.random() * list.length)]; KW.preview[ans](); };
+  $('#opts').addEventListener('click', e => {
+    const b = e.target.closest('.opt'); if (!b) return;
+    if (!ans) { $('#qPlay').click(); return; }
+    b.classList.remove('yes', 'no'); void b.offsetWidth;
+    if (b.dataset.i === ans) { b.classList.add('yes'); medals = Math.min(8, medals + 1); $('#medals').innerHTML = '<i></i>'.repeat(medals); KW.say('Richtig – das war ' + KW.INSTRUMENTS.find(i => i.id === ans).name + '!'); ans = null; }
+    else { b.classList.add('no'); KW.say('Hör noch einmal hin.'); setTimeout(() => KW.preview[ans](), 700); }
+  });
+  addEventListener('kwlevel', renderQuiz); renderQuiz();
+
+  /* ---------- Tonstudio ---------- */
+  $('#bassC').innerHTML = Array.from({ length: 16 }, (_, s) => `<i class="${[0, 3, 6, 8, 11, 14].includes(s) ? 'n' : ''}"></i>`).join('');
+  KW.studio($('#console'), { bpm: 96 });
+
+  /* ---------- Ausweise ---------- */
+  let kids; try { kids = JSON.parse(KW.store.get('kidsC', '')); } catch (e) { kids = null; }
+  if (!Array.isArray(kids)) kids = [{ n: 'Pia', a: 'fuchs', l: 'Entdecker', s: 3 }, { n: 'Lena', a: 'eule', l: 'Komponist', s: 9 }];
+  let pick = 'hase';
+  function renderKids() {
+    $('#cards').innerHTML = kids.map((k, i) => `<button class="pass" data-k="${i}"><span class="k">MUSEUMSAUSWEIS · KLANGWERK</span><span class="oval">${KW.avatar(k.a)}</span><b>${k.n}</b><span class="k">${k.l.toUpperCase()} · ${k.s || 0} VON 12 INSTRUMENTEN</span><span class="st">${Array.from({ length: 12 }, (_, j) => `<i class="${j < (k.s || 0) ? 'f' : ''}"></i>`).join('')}</span></button>`).join('') + '<button class="pass add" id="addC">+ Neuer Ausweis</button>';
+    const cur = kids.find(k => k.n === KW.profile()) || kids[0]; $('#whoAva').innerHTML = KW.avatar(cur.a); $('#whoName').textContent = cur.n;
+  }
+  $('#cards').addEventListener('click', e => { const b = e.target.closest('.pass'); if (!b) return; if (b.id === 'addC') { $('#nfC').classList.toggle('on'); return; } const k = kids[+b.dataset.k]; KW.profile(k.n); KW.setLevel(k.l.toLowerCase()); renderKids(); KW.say('Willkommen im Museum, ' + k.n + '!'); location.hash = 'karte'; });
+  $('#apC').innerHTML = KW.AVATARS.map(a => `<button type="button" data-a="${a}" aria-pressed="${a === pick}">${KW.avatar(a)}</button>`).join('');
+  $('#apC').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; pick = b.dataset.a; document.querySelectorAll('#apC button').forEach(x => x.setAttribute('aria-pressed', x === b)); });
+  $('#nfC').addEventListener('submit', e => { e.preventDefault(); const n = $('#nnC').value.trim(); if (!n) return; kids.push({ n, a: pick, l: 'Entdecker', s: 0 }); KW.store.set('kidsC', JSON.stringify(kids)); $('#nnC').value = ''; $('#nfC').classList.remove('on'); renderKids(); });
+  renderKids();
+
+  addEventListener('kwscreen', e => { if (e.detail === 'familie') renderSalon(); markPlan(); });
+  KW.initUI('karte');
+}
+</script>
+</body>
+</html>

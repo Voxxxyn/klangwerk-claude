@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Klangwerk – Designvarianten</title>
+<meta name="claude:search" content="Auswahlseite der Phase 1 der Kinder-Musik-App Klangwerk: drei interaktive Designprototypen – Klanginseln, Klanghaus und Klangmuseum – mit Vorschaubildern bei Tag und Nacht, einem Vergleich nach Bedienbarkeit für Drei- und Neunjährige und einer begründeten Empfehlung. Jede Variante lässt sich direkt öffnen und auf dem iPad ausprobieren.">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,600;9..40,800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f4f1ea,#15140f);--ink:light-dark(#1d1b16,#f1ede4);--ink2:light-dark(#5f5a50,#b3ac9f);--card:light-dark(#ffffff,#211f19);--line:light-dark(#ddd6c8,#3a362d);--a:#ee7a58;--b:#2747d8;--c:#7a3d5e;--gold:#b98a2e}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 'DM Sans',system-ui,sans-serif;overflow-x:clip}
+main{max-width:1240px;margin:0 auto;padding:28px max(18px,env(safe-area-inset-left)) 60px}
+h1,h2,h3{line-height:1.05;margin:0;font-weight:800;letter-spacing:-.015em}
+h1{font-size:clamp(34px,5vw,52px)}h2{font-size:clamp(26px,3.2vw,34px);margin-bottom:14px}h3{font-size:24px}
+.eyebrow{font-weight:600;color:var(--ink2);margin-bottom:10px}
+.lead{font-size:18px;max-width:66ch;margin:14px 0 0}
+.hint{display:inline-flex;gap:10px;align-items:center;margin-top:16px;padding:10px 16px;border-radius:12px;background:var(--card);border:1px solid var(--line);font-size:15px}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin:30px 0 46px}
+@media(max-width:980px){.grid{grid-template-columns:1fr}}
+.v{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column}
+.v .pic{position:relative;aspect-ratio:1180/820;background:#000}
+.v .pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .4s}
+.v .pic img.n{opacity:0}.v.night .pic img.n{opacity:1}
+.v .pic button{position:absolute;right:10px;bottom:10px;min-height:40px;padding:0 14px;border-radius:20px;border:0;background:rgba(0,0,0,.65);color:#fff;font:600 14px 'DM Sans';cursor:pointer}
+.v .body{padding:18px 20px 20px;display:flex;flex-direction:column;gap:10px;flex:1}
+.v .lt{display:flex;align-items:center;gap:10px}
+.v .lt i{width:34px;height:34px;border-radius:10px;background:var(--k);color:#fff;font:800 18px 'DM Sans';font-style:normal;display:grid;place-items:center}
+.v p{margin:0}
+.v ul{margin:0;padding-left:18px;font-size:15px;color:var(--ink2)}
+.v ul b{color:var(--ink)}
+.open{margin-top:auto;display:flex;align-items:center;justify-content:center;min-height:54px;border-radius:14px;background:var(--k);color:#fff;font-weight:800;font-size:17px;text-decoration:none}
+.open:focus-visible,.v button:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.cmp{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px}
+.crit{display:grid;grid-template-columns:minmax(150px,1.1fr) repeat(3,minmax(0,1fr));gap:8px 14px;align-items:center}
+.crit .h{font-weight:800;font-size:14px}
+.crit .l{font-weight:600}
+.crit .l small{display:block;font-weight:400;color:var(--ink2);font-size:13px}
+.bar{height:12px;border-radius:6px;background:var(--line);overflow:hidden}
+.bar span{display:block;height:100%;background:var(--k);border-radius:6px}
+.legend{font-size:13px;color:var(--ink2);margin-top:12px}
+@media(max-width:640px){.crit{grid-template-columns:1fr 1fr 1fr}.crit .l{grid-column:1/-1;margin-top:8px}.crit .h0{display:none}}
+.rec{margin:46px 0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:24px;background:#b3462a;color:#fff;border-radius:22px;padding:30px}
+.rec h2{font-size:clamp(30px,4vw,44px)}
+.rec p{margin:0 0 10px;max-width:62ch}
+.rec ol{margin:6px 0 0;padding-left:20px}
+@media(max-width:860px){.rec{grid-template-columns:1fr}}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px}
+@media(max-width:860px){.two{grid-template-columns:1fr}}
+.box{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px}
+.box ul{margin:0;padding-left:18px}.box li{margin:4px 0}
+.where{width:100%;border-collapse:collapse;font-size:15px}
+.where td,.where th{text-align:left;padding:7px 8px;border-top:1px solid var(--line);vertical-align:top}
+.where th{font-size:13px;color:var(--ink2);border-top:0}
+footer{margin-top:40px;color:var(--ink2);font-size:14px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+  <div class="eyebrow">Klangwerk · Phase 1 · Designfreigabe</div>
+  <h1>Drei Entdeckerwelten zur Auswahl</h1>
+  <p class="lead">Jede Variante ist ein spielbarer Prototyp mit Ton: Weltkarte, Instrumentenfamilie, Klavier, Schlagzeug, Instrumentenkunde, Musikschule, Studio, Kinderprofile sowie Tag- und Nachtmodus. Technik, Klänge und Touch-Verhalten sind in allen drei identisch – verglichen wird allein das Design.</p>
+  <div class="hint">Am besten auf dem iPad im Querformat öffnen und den Ton einschalten. Der erste Tipp aktiviert das Audio.</div>
+
+  <section class="grid" aria-label="Varianten">
+    <article class="v" style="--k:var(--a)">
+      <div class="pic"><img src="previews/a-day.jpg" alt="Klanginseln bei Tag: Inseln im Meer mit Harfenbaum, Leuchtturm und Trommel-Vulkan"><img class="n" src="previews/a-night.jpg" alt="Klanginseln bei Nacht mit Sternen und Leuchtturmstrahl"><button data-n>Nacht ansehen</button></div>
+      <div class="body">
+        <div class="lt"><i>A</i><h3>Klanginseln</h3></div>
+        <p>Ein illustriertes Archipel. Jede Insel ist eine Instrumentenwelt: Harfenbaum, Trommel-Vulkan, Bläser-Leuchtturm, Sternwarte und Klangschiff.</p>
+        <ul><li><b>Navigation:</b> Insel antippen, Kamera zoomt hinein; Floß-Leiste und Fernrohr-Schnellwahl</li><li><b>Stil:</b> warme Flächenillustration, Holz und Meer, Fredoka + Nunito</li><li><b>Nacht:</b> Sterne, Mond, Leuchtturmstrahl, erleuchtete Fenster</li></ul>
+        <a class="open" href="a-klanginseln.html">Klanginseln öffnen</a>
+      </div>
+    </article>
+    <article class="v" style="--k:var(--b)">
+      <div class="pic"><img src="previews/b-day.jpg" alt="Klanghaus bei Tag: geometrisches Haus im Querschnitt in Rot, Blau, Gelb und Rosa"><img class="n" src="previews/b-night.jpg" alt="Klanghaus bei Nacht mit leuchtenden Fenstern"><button data-n>Nacht ansehen</button></div>
+      <div class="body">
+        <div class="lt"><i>B</i><h3>Klanghaus</h3></div>
+        <p>Ein grafisches Haus im Querschnitt. Jedes Stockwerk ist eine Welt, im Keller liegt das Studio, im Erdgeschoss die Musikschule.</p>
+        <ul><li><b>Navigation:</b> Aufzug am rechten Rand – jede Welt mit einem Tipp, auf jedem Bildschirm</li><li><b>Stil:</b> Grundfarben, klare Formen, Unbounded + Manrope</li><li><b>Besonderheit:</b> jede Note hat Farbe <i>und</i> Form – lesbar ohne Lesen und bei Farbsehschwäche</li></ul>
+        <a class="open" href="b-klanghaus.html">Klanghaus öffnen</a>
+      </div>
+    </article>
+    <article class="v" style="--k:var(--c)">
+      <div class="pic"><img src="previews/c-day.jpg" alt="Klangmuseum bei Tag: Saal der Saiten mit Instrumenten auf Sockeln"><img class="n" src="previews/c-night.jpg" alt="Klangmuseum bei Nacht mit Spotlichtern und Taschenlampe"><button data-n>Nacht ansehen</button></div>
+      <div class="body">
+        <div class="lt"><i>C</i><h3>Klangmuseum</h3></div>
+        <p>Ein Museum der Klänge. Farbige Säle, Instrumente als Ausstellungsstücke im Spotlicht, ein Audioguide erklärt jedes Objekt.</p>
+        <ul><li><b>Navigation:</b> durch die Säle wischen; Lageplan unten als Schnellwahl</li><li><b>Stil:</b> Holz, Messing, Lack; Instrument Serif + Instrument Sans</li><li><b>Nacht:</b> Museum nach Schließung – die Taschenlampe folgt dem Finger</li></ul>
+        <a class="open" href="c-klangmuseum.html">Klangmuseum öffnen</a>
+      </div>
+    </article>
+  </section>
+
+  <section class="cmp" aria-labelledby="cmpH">
+    <h2 id="cmpH">Im Vergleich</h2>
+    <div class="crit" id="crit"></div>
+    <p class="legend">Eigene Einschätzung als Designer, nicht gemessen; längerer Balken = stärker. Grundlage: Prototyp-Durchgang am Desktop und in der iPad-Emulation.</p>
+  </section>
+
+  <section class="rec" aria-labelledby="recH">
+    <div><div style="font-weight:600;opacity:.9">Empfehlung</div><h2 id="recH">Klanginseln als Leitdesign – mit zwei Bausteinen aus B und C</h2></div>
+    <div>
+      <p>Die Inselwelt erfüllt den Kern des Auftrags am direktesten: Sie ist eine <b>Entdeckerwelt</b>, nicht nur ein Menü. Die Dreijährige findet über Bilder und Klänge ihren Weg, die Neunjährige bekommt mit Logbuch, Sternwarte und Klangschiff ernsthafte Werkzeuge. Die Welt kann auf Entdeckungen reagieren – eine Insel erblüht, der Leuchtturm geht an –, das ist Motivation ohne Ranglisten und Pflichtaufgaben.</p>
+      <p>Zwei Schwächen gleiche ich gezielt aus:</p>
+      <ol><li><b>Farbe + Form aus B</b> für Tasten, Klangstäbe und Lernspiele – zugänglich ohne Lesen und bei Farbsehschwäche.</li><li><b>Realistische Instrumentendarstellung aus C</b> in den Spielansichten und der Instrumentenkunde – damit die App mit den Kindern mitwächst und nicht zu kindlich wirkt.</li></ol>
+      <p style="margin-top:10px">Wenn Ihnen Klarheit und grafische Eigenständigkeit wichtiger sind, ist B die stärkste Alternative. C passt am besten, wenn die ältere Tochter und Erwachsene im Mittelpunkt stehen.</p>
+    </div>
+  </section>
+
+  <section class="two">
+    <div class="box">
+      <h2>Wo Sie was finden</h2>
+      <table class="where">
+        <thead><tr><th>Bereich</th><th>A Klanginseln</th><th>B Klanghaus</th><th>C Klangmuseum</th></tr></thead>
+        <tbody>
+          <tr><td>Weltkarte</td><td>Inselkarte</td><td>Haus-Querschnitt</td><td>Galerie der Säle</td></tr>
+          <tr><td>Familie</td><td>Insel antippen</td><td>Stockwerk/Aufzug</td><td>„Saal betreten“</td></tr>
+          <tr><td>Klavier</td><td>Tasten-Berg</td><td>2. Stock</td><td>Tasten-Saal</td></tr>
+          <tr><td>Schlagzeug</td><td>Trommel-Vulkan</td><td>1. Stock</td><td>Rhythmus-Saal</td></tr>
+          <tr><td>Instrumentenkunde</td><td>Logbuch Gitarre</td><td>Bauplan Trompete</td><td>Audioguide Geige</td></tr>
+          <tr><td>Musikschule</td><td>Hoch oder tief?</td><td>Rhythmus-Echo</td><td>Welches Instrument?</td></tr>
+          <tr><td>Studio</td><td>Klangschiff</td><td>Keller-Studio</td><td>Tonstudio</td></tr>
+          <tr><td>Profile</td><td>Avatar oben links</td><td>Tür oben rechts</td><td>Ausweis oben rechts</td></tr>
+          <tr><td>Tag/Nacht</td><td>Sonne/Mond oben</td><td>Kreis oben</td><td>Lampe oben</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="box">
+      <h2>Bitte beachten</h2>
+      <ul>
+        <li><b>Klänge sind Skizzen.</b> Alle drei Prototypen nutzen dieselbe leichte Klangsynthese, damit die Seite sofort lädt. Die fertige App arbeitet mit lizenzierten Instrumentenaufnahmen (Multisamples).</li>
+        <li><b>Lernstufe oben umschalten</b> verändert Klaviatur, Beschriftung und Lernspiel: Entdecker (Farben), Musiker (Notennamen), Komponist (Notenschrift).</li>
+        <li><b>Ausgebaut</b> sind je Variante Klavier, Schlagzeug, eine Wissensseite, ein Lernspiel und das Studio. Die übrigen Instrumente spielen eine Klangprobe; Orchester und Klanggeschichten sind als „Phase 2“ markiert.</li>
+        <li><b>iPad ohne Ton?</b> Den Stummschalter bzw. das Kontrollzentrum prüfen; Safari spielt Web-Audio bei stummem Gerät teils nicht ab.</li>
+        <li>Profile und Einstellungen bleiben nur in diesem Browser. Die Namen sind Beispiele.</li>
+      </ul>
+    </div>
+  </section>
+
+  <footer>Für die Freigabe genügt eine kurze Nachricht: A, B oder C – gern mit Änderungswünschen.</footer>
+</main>
+<script>
+{
+  const C = [
+    ['Bedienbarkeit für die Dreijährige', 'Bilder, große Flächen, Klang beim Antippen', [5, 4, 3]],
+    ['Bedienbarkeit für die Neunjährige', 'Tiefe, Schnellwahl, Notenlesen', [4, 4, 5]],
+    ['Atmosphäre und Entdeckergefühl', 'lebendige Welt, Tag und Nacht', [5, 3, 4]],
+    ['Klarheit der Navigation', 'Wege zu jedem Instrument', [4, 5, 4]],
+    ['Wirkung auf Erwachsene', 'nicht kindlich, langlebig', [3, 4, 5]],
+    ['Erweiterbarkeit', 'neue Welten, Orchester, Geschichten', [4, 5, 4]],
+    ['Aufwand der Umsetzung', 'länger = geringerer Aufwand', [2, 4, 3]]
+  ];
+  const K = ['var(--a)', 'var(--b)', 'var(--c)'];
+  document.getElementById('crit').innerHTML = '<span class="h h0"></span><span class="h">A Klanginseln</span><span class="h">B Klanghaus</span><span class="h">C Klangmuseum</span>' +
+    C.map(([l, s, v]) => `<span class="l">${l}<small>${s}</small></span>` + v.map((x, i) => `<span class="bar" role="img" aria-label="${x} von 5"><span style="width:${x * 20}%;--k:${K[i]};background:${K[i]}"></span></span>`).join('')).join('');
+  document.querySelectorAll('[data-n]').forEach(b => b.addEventListener('click', () => { const v = b.closest('.v'); const on = v.classList.toggle('night'); b.textContent = on ? 'Tag ansehen' : 'Nacht ansehen'; }));
+}
+</script>
+</body>
+</html>
