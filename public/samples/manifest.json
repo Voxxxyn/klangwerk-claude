@@ -1,0 +1,2515 @@
+{
+ "version": 1,
+ "sampleRate": 44100,
+ "packs": {
+  "klavier": {
+   "name": "Klavier (Konzertflügel)",
+   "kind": "pitched",
+   "loop": false,
+   "bytes": 2983641,
+   "hash": "c4f1c6d629e3",
+   "sources": [
+    "salamander"
+   ],
+   "notes": [],
+   "files": [
+    {
+     "file": "klavier/A1.mp3",
+     "bytes": 141106,
+     "dur": 7.0,
+     "midi": 33,
+     "cents": 3.0,
+     "src": "salamander",
+     "orig": "A1.mp3"
+    },
+    {
+     "file": "klavier/C2.mp3",
+     "bytes": 141106,
+     "dur": 6.989,
+     "midi": 36,
+     "cents": 2.7,
+     "src": "salamander",
+     "orig": "C2.mp3"
+    },
+    {
+     "file": "klavier/Ds2.mp3",
+     "bytes": 141106,
+     "dur": 6.992,
+     "midi": 39,
+     "cents": 2.7,
+     "src": "salamander",
+     "orig": "Ds2.mp3"
+    },
+    {
+     "file": "klavier/Fs2.mp3",
+     "bytes": 141106,
+     "dur": 6.986,
+     "midi": 42,
+     "cents": -0.5,
+     "src": "salamander",
+     "orig": "Fs2.mp3"
+    },
+    {
+     "file": "klavier/A2.mp3",
+     "bytes": 141106,
+     "dur": 6.997,
+     "midi": 45,
+     "cents": 2.3,
+     "src": "salamander",
+     "orig": "A2.mp3"
+    },
+    {
+     "file": "klavier/C3.mp3",
+     "bytes": 140583,
+     "dur": 6.95,
+     "midi": 48,
+     "cents": -6.1,
+     "src": "salamander",
+     "orig": "C3.mp3"
+    },
+    {
+     "file": "klavier/Ds3.mp3",
+     "bytes": 140061,
+     "dur": 6.936,
+     "midi": 51,
+     "cents": 0.5,
+     "src": "salamander",
+     "orig": "Ds3.mp3"
+    },
+    {
+     "file": "klavier/Fs3.mp3",
+     "bytes": 140583,
+     "dur": 6.959,
+     "midi": 54,
+     "cents": 1.5,
+     "src": "salamander",
+     "orig": "Fs3.mp3"
+    },
+    {
+     "file": "klavier/A3.mp3",
+     "bytes": 140583,
+     "dur": 6.949,
+     "midi": 57,
+     "cents": 4.3,
+     "src": "salamander",
+     "orig": "A3.mp3"
+    },
+    {
+     "file": "klavier/C4.mp3",
+     "bytes": 140061,
+     "dur": 6.949,
+     "midi": 60,
+     "cents": 2.2,
+     "src": "salamander",
+     "orig": "C4.mp3"
+    },
+    {
+     "file": "klavier/Ds4.mp3",
+     "bytes": 139538,
+     "dur": 6.918,
+     "midi": 63,
+     "cents": 6.1,
+     "src": "salamander",
+     "orig": "Ds4.mp3"
+    },
+    {
+     "file": "klavier/Fs4.mp3",
+     "bytes": 140061,
+     "dur": 6.935,
+     "midi": 66,
+     "cents": 2.8,
+     "src": "salamander",
+     "orig": "Fs4.mp3"
+    },
+    {
+     "file": "klavier/A4.mp3",
+     "bytes": 139538,
+     "dur": 6.907,
+     "midi": 69,
+     "cents": 8.4,
+     "src": "salamander",
+     "orig": "A4.mp3"
+    },
+    {
+     "file": "klavier/C5.mp3",
+     "bytes": 138494,
+     "dur": 6.864,
+     "midi": 72,
+     "cents": 10.6,
+     "src": "salamander",
+     "orig": "C5.mp3"
+    },
+    {
+     "file": "klavier/Ds5.mp3",
+     "bytes": 139538,
+     "dur": 6.908,
+     "midi": 75,
+     "cents": 6.1,
+     "src": "salamander",
+     "orig": "Ds5.mp3"
+    },
+    {
+     "file": "klavier/Fs5.mp3",
+     "bytes": 139538,
+     "dur": 6.899,
+     "midi": 78,
+     "cents": 4.2,
+     "src": "salamander",
+     "orig": "Fs5.mp3"
+    },
+    {
+     "file": "klavier/A5.mp3",
+     "bytes": 140061,
+     "dur": 6.924,
+     "midi": 81,
+     "cents": 7.8,
+     "src": "salamander",
+     "orig": "A5.mp3"
+    },
+    {
+     "file": "klavier/C6.mp3",
+     "bytes": 125955,
+     "dur": 6.224,
+     "midi": 84,
+     "cents": 12.4,
+     "src": "salamander",
+     "orig": "C6.mp3"
+    },
+    {
+     "file": "klavier/Ds6.mp3",
+     "bytes": 134836,
+     "dur": 6.683,
+     "midi": 87,
+     "cents": 12.3,
+     "src": "salamander",
+     "orig": "Ds6.mp3"
+    },
+    {
+     "file": "klavier/Fs6.mp3",
+     "bytes": 118118,
+     "dur": 5.847,
+     "midi": 90,
+     "cents": 16.3,
+     "src": "salamander",
+     "orig": "Fs6.mp3"
+    },
+    {
+     "file": "klavier/A6.mp3",
+     "bytes": 137449,
+     "dur": 6.805,
+     "midi": 93,
+     "cents": 14.0,
+     "src": "salamander",
+     "orig": "A6.mp3"
+    },
+    {
+     "file": "klavier/C7.mp3",
+     "bytes": 83114,
+     "dur": 4.079,
+     "midi": 96,
+     "cents": 21.4,
+     "src": "salamander",
+     "orig": "C7.mp3"
+    }
+   ]
+  },
+  "gitarre": {
+   "name": "Akustikgitarre",
+   "kind": "pitched",
+   "loop": false,
+   "bytes": 781739,
+   "hash": "36f2aefd9c77",
+   "sources": [
+    "tonejs"
+   ],
+   "notes": [],
+   "files": [
+    {
+     "file": "gitarre/E2.mp3",
+     "bytes": 70993,
+     "dur": 4.994,
+     "midi": 40,
+     "cents": 4.5,
+     "src": "tonejs",
+     "orig": "guitar-acoustic/E2.mp3"
+    },
+    {
+     "file": "gitarre/G2.mp3",
+     "bytes": 70993,
+     "dur": 4.991,
+     "midi": 43,
+     "cents": -1.9,
+     "src": "tonejs",
+     "orig": "guitar-acoustic/G2.mp3"
+    },
+    {
+     "file": "gitarre/As2.mp3",
+     "bytes": 70627,
+     "dur": 4.978,
+     "midi": 46,
+     "cents": -0.5,
+     "src": "tonejs",
+     "orig": "guitar-acoustic/As2.mp3"
+    },
+    {
+     "file": "gitarre/Cs3.mp3",
+     "bytes": 70627,
+     "dur": 4.988,
+     "midi": 49,
+     "cents": 1.3,
+     "src": "tonejs",
+     "orig": "guitar-acoustic/Cs3.mp3"
+    },
+    {
+     "file": "gitarre/E3.mp3",
+     "bytes": 70993,
+     "dur": 4.992,
+     "midi": 52,
+     "cents": -1.3,
+     "src": "tonejs",
+     "orig": "guitar-acoustic/E3.mp3"
+    },
+    {
+     "file": "gitarre/G3.mp3",
+     "bytes": 66604,
+     "dur": 4.681,
+     "midi": 55,
+     "cents": -2.6,
+     "src": "tonejs",
+     "orig": "guitar-acoustic/G3.mp3"
+    },
+    {
+     "file": "gitarre/As3.mp3",
+     "bytes": 55998,
+     "dur": 3.939,
+     "midi": 58,
+     "cents": 7.0,
+     "src": "tonejs",
+     "orig": "guitar-acoustic/As3.mp3"
+    },
+    {
+     "file": "gitarre/Cs4.mp3",
+     "bytes": 53804,
+     "dur": 3.78,
+     "midi": 61,
+     "cents": 12.0,
+     "src": "tonejs",
+     "orig": "guitar-acoustic/Cs4.mp3"
+    },
+    {
+     "file": "gitarre/E4.mp3",
+     "bytes": 58924,
+     "dur": 4.128,
+     "midi": 64,
+     "cents": 9.0,
+     "src": "tonejs",
+     "orig": "guitar-acoustic/E4.mp3"
+    },
+    {
+     "file": "gitarre/G4.mp3",
+     "bytes": 53073,
+     "dur": 3.715,
+     "midi": 67,
+     "cents": 2.7,
+     "src": "tonejs",
+     "orig": "guitar-acoustic/G4.mp3"
+    },
+    {
+     "file": "gitarre/As4.mp3",
+     "bytes": 51244,
+     "dur": 3.594,
+     "midi": 70,
+     "cents": 7.9,
+     "src": "tonejs",
+     "orig": "guitar-acoustic/As4.mp3"
+    },
+    {
+     "file": "gitarre/Cs5.mp3",
+     "bytes": 45758,
+     "dur": 3.211,
+     "midi": 73,
+     "cents": 3.4,
+     "src": "tonejs",
+     "orig": "guitar-acoustic/Cs5.mp3"
+    },
+    {
+     "file": "gitarre/D5.mp3",
+     "bytes": 42101,
+     "dur": 2.93,
+     "midi": 74,
+     "cents": 3.2,
+     "src": "tonejs",
+     "orig": "guitar-acoustic/D5.mp3"
+    }
+   ]
+  },
+  "ebass": {
+   "name": "E-Bass",
+   "kind": "pitched",
+   "loop": false,
+   "bytes": 685140,
+   "hash": "68993bf035c8",
+   "sources": [
+    "tonejs"
+   ],
+   "notes": [],
+   "files": [
+    {
+     "file": "ebass/E1.mp3",
+     "bytes": 57095,
+     "dur": 4.0,
+     "midi": 28,
+     "cents": 6.8,
+     "src": "tonejs",
+     "orig": "bass-electric/E1.mp3"
+    },
+    {
+     "file": "ebass/G1.mp3",
+     "bytes": 57095,
+     "dur": 4.0,
+     "midi": 31,
+     "cents": -3.4,
+     "src": "tonejs",
+     "orig": "bass-electric/G1.mp3"
+    },
+    {
+     "file": "ebass/As1.mp3",
+     "bytes": 57095,
+     "dur": 4.0,
+     "midi": 34,
+     "cents": -0.1,
+     "src": "tonejs",
+     "orig": "bass-electric/As1.mp3"
+    },
+    {
+     "file": "ebass/Cs2.mp3",
+     "bytes": 57095,
+     "dur": 4.0,
+     "midi": 37,
+     "cents": 2.1,
+     "src": "tonejs",
+     "orig": "bass-electric/Cs2.mp3"
+    },
+    {
+     "file": "ebass/E2.mp3",
+     "bytes": 57095,
+     "dur": 4.0,
+     "midi": 40,
+     "cents": -0.4,
+     "src": "tonejs",
+     "orig": "bass-electric/E2.mp3"
+    },
+    {
+     "file": "ebass/G2.mp3",
+     "bytes": 57095,
+     "dur": 4.0,
+     "midi": 43,
+     "cents": -6.2,
+     "src": "tonejs",
+     "orig": "bass-electric/G2.mp3"
+    },
+    {
+     "file": "ebass/As2.mp3",
+     "bytes": 57095,
+     "dur": 4.0,
+     "midi": 46,
+     "cents": -0.6,
+     "src": "tonejs",
+     "orig": "bass-electric/As2.mp3"
+    },
+    {
+     "file": "ebass/Cs3.mp3",
+     "bytes": 57095,
+     "dur": 4.0,
+     "midi": 49,
+     "cents": 0.3,
+     "src": "tonejs",
+     "orig": "bass-electric/Cs3.mp3"
+    },
+    {
+     "file": "ebass/E3.mp3",
+     "bytes": 57095,
+     "dur": 4.0,
+     "midi": 52,
+     "cents": -0.1,
+     "src": "tonejs",
+     "orig": "bass-electric/E3.mp3"
+    },
+    {
+     "file": "ebass/G3.mp3",
+     "bytes": 57095,
+     "dur": 4.0,
+     "midi": 55,
+     "cents": 0.7,
+     "src": "tonejs",
+     "orig": "bass-electric/G3.mp3"
+    },
+    {
+     "file": "ebass/As3.mp3",
+     "bytes": 57095,
+     "dur": 4.0,
+     "midi": 58,
+     "cents": 1.1,
+     "src": "tonejs",
+     "orig": "bass-electric/As3.mp3"
+    },
+    {
+     "file": "ebass/Cs4.mp3",
+     "bytes": 57095,
+     "dur": 4.0,
+     "midi": 61,
+     "cents": 1.8,
+     "src": "tonejs",
+     "orig": "bass-electric/Cs4.mp3"
+    }
+   ]
+  },
+  "ukulele": {
+   "name": "Ukulele (Nylonsaiten)",
+   "kind": "pitched",
+   "loop": false,
+   "bytes": 392167,
+   "hash": "8d870c259782",
+   "sources": [
+    "tonejs"
+   ],
+   "notes": [],
+   "files": [
+    {
+     "file": "ukulele/Fs3.mp3",
+     "bytes": 49781,
+     "dur": 3.483,
+     "midi": 54,
+     "cents": 5.3,
+     "src": "tonejs",
+     "orig": "guitar-nylon/Fs3.mp3"
+    },
+    {
+     "file": "ukulele/A3.mp3",
+     "bytes": 45393,
+     "dur": 3.167,
+     "midi": 57,
+     "cents": 1.2,
+     "src": "tonejs",
+     "orig": "guitar-nylon/A3.mp3"
+    },
+    {
+     "file": "ukulele/Cs4.mp3",
+     "bytes": 45393,
+     "dur": 3.166,
+     "midi": 61,
+     "cents": -1.2,
+     "src": "tonejs",
+     "orig": "guitar-nylon/Cs4.mp3"
+    },
+    {
+     "file": "ukulele/Ds4.mp3",
+     "bytes": 45393,
+     "dur": 3.165,
+     "midi": 63,
+     "cents": 1.7,
+     "src": "tonejs",
+     "orig": "guitar-nylon/Ds4.mp3"
+    },
+    {
+     "file": "ukulele/Fs4.mp3",
+     "bytes": 45393,
+     "dur": 3.167,
+     "midi": 66,
+     "cents": 0.0,
+     "src": "tonejs",
+     "orig": "guitar-nylon/Fs4.mp3"
+    },
+    {
+     "file": "ukulele/Gs4.mp3",
+     "bytes": 23450,
+     "dur": 1.596,
+     "midi": 68,
+     "cents": 10.6,
+     "src": "tonejs",
+     "orig": "guitar-nylon/Gs4.mp3"
+    },
+    {
+     "file": "ukulele/A4.mp3",
+     "bytes": 45393,
+     "dur": 3.164,
+     "midi": 69,
+     "cents": 5.1,
+     "src": "tonejs",
+     "orig": "guitar-nylon/A4.mp3"
+    },
+    {
+     "file": "ukulele/Cs5.mp3",
+     "bytes": 23450,
+     "dur": 1.599,
+     "midi": 73,
+     "cents": 11.7,
+     "src": "tonejs",
+     "orig": "guitar-nylon/Cs5.mp3"
+    },
+    {
+     "file": "ukulele/E5.mp3",
+     "bytes": 21621,
+     "dur": 1.485,
+     "midi": 76,
+     "cents": -0.1,
+     "src": "tonejs",
+     "orig": "guitar-nylon/E5.mp3"
+    },
+    {
+     "file": "ukulele/Fs5.mp3",
+     "bytes": 23450,
+     "dur": 1.599,
+     "midi": 78,
+     "cents": 5.5,
+     "src": "tonejs",
+     "orig": "guitar-nylon/Fs5.mp3"
+    },
+    {
+     "file": "ukulele/A5.mp3",
+     "bytes": 23450,
+     "dur": 1.6,
+     "midi": 81,
+     "cents": -6.8,
+     "src": "tonejs",
+     "orig": "guitar-nylon/A5.mp3"
+    }
+   ]
+  },
+  "saxophon": {
+   "name": "Altsaxophon",
+   "kind": "pitched",
+   "loop": true,
+   "bytes": 628045,
+   "hash": "94c7cd318c3d",
+   "sources": [
+    "tonejs"
+   ],
+   "notes": [],
+   "files": [
+    {
+     "file": "saxophon/Cs3.mp3",
+     "bytes": 57095,
+     "dur": 4.0,
+     "midi": 49,
+     "cents": -1.8,
+     "src": "tonejs",
+     "orig": "saxophone/Cs3.mp3"
+    },
+    {
+     "file": "saxophon/E3.mp3",
+     "bytes": 57095,
+     "dur": 4.0,
+     "midi": 52,
+     "cents": 0.4,
+     "src": "tonejs",
+     "orig": "saxophone/E3.mp3"
+    },
+    {
+     "file": "saxophon/G3.mp3",
+     "bytes": 57095,
+     "dur": 4.0,
+     "midi": 55,
+     "cents": -1.2,
+     "src": "tonejs",
+     "orig": "saxophone/G3.mp3"
+    },
+    {
+     "file": "saxophon/As3.mp3",
+     "bytes": 57095,
+     "dur": 4.0,
+     "midi": 58,
+     "cents": -1.5,
+     "src": "tonejs",
+     "orig": "saxophone/As3.mp3"
+    },
+    {
+     "file": "saxophon/Cs4.mp3",
+     "bytes": 57095,
+     "dur": 4.0,
+     "midi": 61,
+     "cents": -0.2,
+     "src": "tonejs",
+     "orig": "saxophone/Cs4.mp3"
+    },
+    {
+     "file": "saxophon/E4.mp3",
+     "bytes": 57095,
+     "dur": 4.0,
+     "midi": 64,
+     "cents": -0.4,
+     "src": "tonejs",
+     "orig": "saxophone/E4.mp3"
+    },
+    {
+     "file": "saxophon/G4.mp3",
+     "bytes": 57095,
+     "dur": 4.0,
+     "midi": 67,
+     "cents": -0.5,
+     "src": "tonejs",
+     "orig": "saxophone/G4.mp3"
+    },
+    {
+     "file": "saxophon/As4.mp3",
+     "bytes": 57095,
+     "dur": 4.0,
+     "midi": 70,
+     "cents": -0.0,
+     "src": "tonejs",
+     "orig": "saxophone/As4.mp3"
+    },
+    {
+     "file": "saxophon/Cs5.mp3",
+     "bytes": 57095,
+     "dur": 4.0,
+     "midi": 73,
+     "cents": -0.0,
+     "src": "tonejs",
+     "orig": "saxophone/Cs5.mp3"
+    },
+    {
+     "file": "saxophon/E5.mp3",
+     "bytes": 57095,
+     "dur": 4.0,
+     "midi": 76,
+     "cents": -0.1,
+     "src": "tonejs",
+     "orig": "saxophone/E5.mp3"
+    },
+    {
+     "file": "saxophon/G5.mp3",
+     "bytes": 57095,
+     "dur": 4.0,
+     "midi": 79,
+     "cents": 1.3,
+     "src": "tonejs",
+     "orig": "saxophone/G5.mp3"
+    }
+   ]
+  },
+  "geige": {
+   "name": "Geige",
+   "kind": "pitched",
+   "loop": true,
+   "bytes": 1504395,
+   "hash": "b3af983b8d1e",
+   "sources": [
+    "vsco"
+   ],
+   "notes": [],
+   "files": [
+    {
+     "file": "geige/G3-arco-p.mp3",
+     "bytes": 57095,
+     "dur": 4.0,
+     "midi": 55,
+     "cents": 0.0,
+     "vel": "p",
+     "art": "arco",
+     "src": "vsco",
+     "orig": "Strings/Solo Violin/Arco Vib/LLVln_ArcoVib_G3_p.wav"
+    },
+    {
+     "file": "geige/C4-arco-p.mp3",
+     "bytes": 57095,
+     "dur": 4.0,
+     "midi": 60,
+     "cents": 23.3,
+     "vel": "p",
+     "art": "arco",
+     "src": "vsco",
+     "orig": "Strings/Solo Violin/Arco Vib/LLVln_ArcoVib_C4_p.wav"
+    },
+    {
+     "file": "geige/E4-arco-p.mp3",
+     "bytes": 57095,
+     "dur": 4.0,
+     "midi": 64,
+     "cents": -0.9,
+     "vel": "p",
+     "art": "arco",
+     "src": "vsco",
+     "orig": "Strings/Solo Violin/Arco Vib/LLVln_ArcoVib_E4_p.wav"
+    },
+    {
+     "file": "geige/G4-arco-p.mp3",
+     "bytes": 57095,
+     "dur": 4.0,
+     "midi": 67,
+     "cents": -8.5,
+     "vel": "p",
+     "art": "arco",
+     "src": "vsco",
+     "orig": "Strings/Solo Violin/Arco Vib/LLVln_ArcoVib_G4_p.wav"
+    },
+    {
+     "file": "geige/C5-arco-p.mp3",
+     "bytes": 57095,
+     "dur": 4.0,
+     "midi": 72,
+     "cents": -12.5,
+     "vel": "p",
+     "art": "arco",
+     "src": "vsco",
+     "orig": "Strings/Solo Violin/Arco Vib/LLVln_ArcoVib_C5_p.wav"
+    },
+    {
+     "file": "geige/E5-arco-p.mp3",
+     "bytes": 57095,
+     "dur": 4.0,
+     "midi": 76,
+     "cents": 8.3,
+     "vel": "p",
+     "art": "arco",
+     "src": "vsco",
+     "orig": "Strings/Solo Violin/Arco Vib/LLVln_ArcoVib_E5_p.wav"
+    },
+    {
+     "file": "geige/G5-arco-p.mp3",
+     "bytes": 57095,
+     "dur": 4.0,
+     "midi": 79,
+     "cents": -2.2,
+     "vel": "p",
+     "art": "arco",
+     "src": "vsco",
+     "orig": "Strings/Solo Violin/Arco Vib/LLVln_ArcoVib_G5_p.wav"
+    },
+    {
+     "file": "geige/C6-arco-p.mp3",
+     "bytes": 57095,
+     "dur": 4.0,
+     "midi": 84,
+     "cents": -3.9,
+     "vel": "p",
+     "art": "arco",
+     "src": "vsco",
+     "orig": "Strings/Solo Violin/Arco Vib/LLVln_ArcoVib_C6_p.wav"
+    },
+    {
+     "file": "geige/E6-arco-p.mp3",
+     "bytes": 57095,
+     "dur": 4.0,
+     "midi": 88,
+     "cents": 0.0,
+     "vel": "p",
+     "art": "arco",
+     "src": "vsco",
+     "orig": "Strings/Solo Violin/Arco Vib/LLVln_ArcoVib_E6_p.wav"
+    },
+    {
+     "file": "geige/G6-arco-p.mp3",
+     "bytes": 57095,
+     "dur": 4.0,
+     "midi": 91,
+     "cents": 0.0,
+     "vel": "p",
+     "art": "arco",
+     "src": "vsco",
+     "orig": "Strings/Solo Violin/Arco Vib/LLVln_ArcoVib_G6_p.wav"
+    },
+    {
+     "file": "geige/C7-arco-p.mp3",
+     "bytes": 57095,
+     "dur": 4.0,
+     "midi": 96,
+     "cents": 4.9,
+     "vel": "p",
+     "art": "arco",
+     "src": "vsco",
+     "orig": "Strings/Solo Violin/Arco Vib/LLVln_ArcoVib_C7_p.wav"
+    },
+    {
+     "file": "geige/G3-arco-f.mp3",
+     "bytes": 57095,
+     "dur": 4.0,
+     "midi": 55,
+     "cents": -3.2,
+     "vel": "f",
+     "art": "arco",
+     "src": "vsco",
+     "orig": "Strings/Solo Violin/Arco Vib/LLVln_ArcoVib_G3_f.wav"
+    },
+    {
+     "file": "geige/C4-arco-f.mp3",
+     "bytes": 57095,
+     "dur": 4.0,
+     "midi": 60,
+     "cents": 5.7,
+     "vel": "f",
+     "art": "arco",
+     "src": "vsco",
+     "orig": "Strings/Solo Violin/Arco Vib/LLVln_ArcoVib_C4_f.wav"
+    },
+    {
+     "file": "geige/E4-arco-f.mp3",
+     "bytes": 57095,
+     "dur": 4.0,
+     "midi": 64,
+     "cents": 7.9,
+     "vel": "f",
+     "art": "arco",
+     "src": "vsco",
+     "orig": "Strings/Solo Violin/Arco Vib/LLVln_ArcoVib_E4_f.wav"
+    },
+    {
+     "file": "geige/G4-arco-f.mp3",
+     "bytes": 57095,
+     "dur": 4.0,
+     "midi": 67,
+     "cents": 3.8,
+     "vel": "f",
+     "art": "arco",
+     "src": "vsco",
+     "orig": "Strings/Solo Violin/Arco Vib/LLVln_ArcoVib_G4_f.wav"
+    },
+    {
+     "file": "geige/C5-arco-f.mp3",
+     "bytes": 57095,
+     "dur": 4.0,
+     "midi": 72,
+     "cents": -0.1,
+     "vel": "f",
+     "art": "arco",
+     "src": "vsco",
+     "orig": "Strings/Solo Violin/Arco Vib/LLVln_ArcoVib_C5_f.wav"
+    },
+    {
+     "file": "geige/E5-arco-f.mp3",
+     "bytes": 57095,
+     "dur": 4.0,
+     "midi": 76,
+     "cents": 18.3,
+     "vel": "f",
+     "art": "arco",
+     "src": "vsco",
+     "orig": "Strings/Solo Violin/Arco Vib/LLVln_ArcoVib_E5_f.wav"
+    },
+    {
+     "file": "geige/G5-arco-f.mp3",
+     "bytes": 57095,
+     "dur": 4.0,
+     "midi": 79,
+     "cents": 10.6,
+     "vel": "f",
+     "art": "arco",
+     "src": "vsco",
+     "orig": "Strings/Solo Violin/Arco Vib/LLVln_ArcoVib_G5_f.wav"
+    },
+    {
+     "file": "geige/C6-arco-f.mp3",
+     "bytes": 57095,
+     "dur": 4.0,
+     "midi": 84,
+     "cents": 13.9,
+     "vel": "f",
+     "art": "arco",
+     "src": "vsco",
+     "orig": "Strings/Solo Violin/Arco Vib/LLVln_ArcoVib_C6_f.wav"
+    },
+    {
+     "file": "geige/E6-arco-f.mp3",
+     "bytes": 57095,
+     "dur": 4.0,
+     "midi": 88,
+     "cents": 15.0,
+     "vel": "f",
+     "art": "arco",
+     "src": "vsco",
+     "orig": "Strings/Solo Violin/Arco Vib/LLVln_ArcoVib_E6_f.wav"
+    },
+    {
+     "file": "geige/G6-arco-f.mp3",
+     "bytes": 57095,
+     "dur": 4.0,
+     "midi": 91,
+     "cents": 10.4,
+     "vel": "f",
+     "art": "arco",
+     "src": "vsco",
+     "orig": "Strings/Solo Violin/Arco Vib/LLVln_ArcoVib_G6_f.wav"
+    },
+    {
+     "file": "geige/C7-arco-f.mp3",
+     "bytes": 57095,
+     "dur": 4.0,
+     "midi": 96,
+     "cents": 0.0,
+     "vel": "f",
+     "art": "arco",
+     "src": "vsco",
+     "orig": "Strings/Solo Violin/Arco Vib/LLVln_ArcoVib_C7_f.wav"
+    },
+    {
+     "file": "geige/G3-pizz-f.mp3",
+     "bytes": 54901,
+     "dur": 3.852,
+     "midi": 55,
+     "cents": -11.9,
+     "vel": "f",
+     "art": "pizz",
+     "src": "vsco",
+     "orig": "Strings/Solo Violin/Pizz/LLVln_Pizz_G3_f_RR1.wav"
+    },
+    {
+     "file": "geige/C4-pizz-f.mp3",
+     "bytes": 21987,
+     "dur": 1.512,
+     "midi": 60,
+     "cents": -21.0,
+     "vel": "f",
+     "art": "pizz",
+     "src": "vsco",
+     "orig": "Strings/Solo Violin/Pizz/LLVln_Pizz_C4_f_RR1.wav"
+    },
+    {
+     "file": "geige/E4-pizz-f.mp3",
+     "bytes": 28204,
+     "dur": 1.949,
+     "midi": 64,
+     "cents": -15.2,
+     "vel": "f",
+     "art": "pizz",
+     "src": "vsco",
+     "orig": "Strings/Solo Violin/Pizz/LLVln_Pizz_E4_f_RR1.wav"
+    },
+    {
+     "file": "geige/A4-pizz-f.mp3",
+     "bytes": 33324,
+     "dur": 2.311,
+     "midi": 69,
+     "cents": -5.9,
+     "vel": "f",
+     "art": "pizz",
+     "src": "vsco",
+     "orig": "Strings/Solo Violin/Pizz/LLVln_Pizz_A4_f_RR1.wav"
+    },
+    {
+     "file": "geige/C5-pizz-f.mp3",
+     "bytes": 20158,
+     "dur": 1.36,
+     "midi": 72,
+     "cents": -9.1,
+     "vel": "f",
+     "art": "pizz",
+     "src": "vsco",
+     "orig": "Strings/Solo Violin/Pizz/LLVln_Pizz_C5_f_RR1.wav"
+    },
+    {
+     "file": "geige/E5-pizz-f.mp3",
+     "bytes": 44661,
+     "dur": 3.115,
+     "midi": 76,
+     "cents": 5.5,
+     "vel": "f",
+     "art": "pizz",
+     "src": "vsco",
+     "orig": "Strings/Solo Violin/Pizz/LLVln_Pizz_E5_f_RR1.wav"
+    },
+    {
+     "file": "geige/A5-pizz-f.mp3",
+     "bytes": 26375,
+     "dur": 1.825,
+     "midi": 81,
+     "cents": -19.4,
+     "vel": "f",
+     "art": "pizz",
+     "src": "vsco",
+     "orig": "Strings/Solo Violin/Pizz/LLVln_Pizz_A5_f_RR1.wav"
+    },
+    {
+     "file": "geige/E6-pizz-f.mp3",
+     "bytes": 18695,
+     "dur": 1.256,
+     "midi": 88,
+     "cents": -9.6,
+     "vel": "f",
+     "art": "pizz",
+     "src": "vsco",
+     "orig": "Strings/Solo Violin/Pizz/LLVln_Pizz_E6_f_RR1.wav"
+    }
+   ]
+  },
+  "harfe": {
+   "name": "Konzertharfe",
+   "kind": "pitched",
+   "loop": false,
+   "bytes": 1180588,
+   "hash": "2727e3682e76",
+   "sources": [
+    "vsco"
+   ],
+   "notes": [],
+   "files": [
+    {
+     "file": "harfe/B1.mp3",
+     "bytes": 70993,
+     "dur": 5.0,
+     "midi": 35,
+     "cents": -12.6,
+     "src": "vsco",
+     "orig": "Strings/Harp/KSHarp_B1_mf.wav"
+    },
+    {
+     "file": "harfe/D2.mp3",
+     "bytes": 70627,
+     "dur": 4.981,
+     "midi": 38,
+     "cents": 0.0,
+     "src": "vsco",
+     "orig": "Strings/Harp/KSHarp_D2_mf.wav"
+    },
+    {
+     "file": "harfe/F2.mp3",
+     "bytes": 70993,
+     "dur": 5.0,
+     "midi": 41,
+     "cents": -7.6,
+     "src": "vsco",
+     "orig": "Strings/Harp/KSHarp_F2_mf.wav"
+    },
+    {
+     "file": "harfe/A2.mp3",
+     "bytes": 70993,
+     "dur": 5.0,
+     "midi": 45,
+     "cents": 2.0,
+     "src": "vsco",
+     "orig": "Strings/Harp/KSHarp_A2_mf.wav"
+    },
+    {
+     "file": "harfe/C3.mp3",
+     "bytes": 70993,
+     "dur": 5.0,
+     "midi": 48,
+     "cents": 0.0,
+     "src": "vsco",
+     "orig": "Strings/Harp/KSHarp_C3_mf.wav"
+    },
+    {
+     "file": "harfe/E3.mp3",
+     "bytes": 70627,
+     "dur": 4.969,
+     "midi": 52,
+     "cents": 1.8,
+     "src": "vsco",
+     "orig": "Strings/Harp/KSHarp_E3_mf.wav"
+    },
+    {
+     "file": "harfe/G3.mp3",
+     "bytes": 70627,
+     "dur": 4.965,
+     "midi": 55,
+     "cents": 2.9,
+     "src": "vsco",
+     "orig": "Strings/Harp/KSHarp_G3_mf.wav"
+    },
+    {
+     "file": "harfe/B3.mp3",
+     "bytes": 70627,
+     "dur": 4.98,
+     "midi": 59,
+     "cents": -4.8,
+     "src": "vsco",
+     "orig": "Strings/Harp/KSHarp_B3_mf.wav"
+    },
+    {
+     "file": "harfe/D4.mp3",
+     "bytes": 68798,
+     "dur": 4.843,
+     "midi": 62,
+     "cents": -10.5,
+     "src": "vsco",
+     "orig": "Strings/Harp/KSHarp_D4_mf.wav"
+    },
+    {
+     "file": "harfe/F4.mp3",
+     "bytes": 68798,
+     "dur": 4.834,
+     "midi": 65,
+     "cents": 0.7,
+     "src": "vsco",
+     "orig": "Strings/Harp/KSHarp_F4_mf.wav"
+    },
+    {
+     "file": "harfe/A4.mp3",
+     "bytes": 68798,
+     "dur": 4.858,
+     "midi": 69,
+     "cents": -10.7,
+     "src": "vsco",
+     "orig": "Strings/Harp/KSHarp_A4_mf.wav"
+    },
+    {
+     "file": "harfe/C5.mp3",
+     "bytes": 68067,
+     "dur": 4.793,
+     "midi": 72,
+     "cents": -8.5,
+     "src": "vsco",
+     "orig": "Strings/Harp/KSHarp_C5_mf.wav"
+    },
+    {
+     "file": "harfe/E5.mp3",
+     "bytes": 68798,
+     "dur": 4.847,
+     "midi": 76,
+     "cents": -10.7,
+     "src": "vsco",
+     "orig": "Strings/Harp/KSHarp_E5_mf.wav"
+    },
+    {
+     "file": "harfe/G5.mp3",
+     "bytes": 67335,
+     "dur": 4.74,
+     "midi": 79,
+     "cents": -5.8,
+     "src": "vsco",
+     "orig": "Strings/Harp/KSHarp_G5_mf.wav"
+    },
+    {
+     "file": "harfe/B5.mp3",
+     "bytes": 62947,
+     "dur": 4.416,
+     "midi": 83,
+     "cents": -4.0,
+     "src": "vsco",
+     "orig": "Strings/Harp/KSHarp_B5_mf.wav"
+    },
+    {
+     "file": "harfe/D6.mp3",
+     "bytes": 55633,
+     "dur": 3.895,
+     "midi": 86,
+     "cents": -6.3,
+     "src": "vsco",
+     "orig": "Strings/Harp/KSHarp_D6_mf.wav"
+    },
+    {
+     "file": "harfe/F6.mp3",
+     "bytes": 33690,
+     "dur": 2.342,
+     "midi": 89,
+     "cents": -3.3,
+     "src": "vsco",
+     "orig": "Strings/Harp/KSHarp_F6_mf.wav"
+    },
+    {
+     "file": "harfe/A6.mp3",
+     "bytes": 51244,
+     "dur": 3.584,
+     "midi": 93,
+     "cents": -15.7,
+     "src": "vsco",
+     "orig": "Strings/Harp/KSHarp_A6_mf.wav"
+    }
+   ]
+  },
+  "trompete": {
+   "name": "Trompete",
+   "kind": "pitched",
+   "loop": true,
+   "bytes": 1316054,
+   "hash": "b5ded95a0ccd",
+   "sources": [
+    "vsco"
+   ],
+   "notes": [
+    "Oktavlage +1"
+   ],
+   "files": [
+    {
+     "file": "trompete/F2-sus-p.mp3",
+     "bytes": 57095,
+     "dur": 4.0,
+     "midi": 53,
+     "cents": -0.5,
+     "vel": "p",
+     "art": "sus",
+     "src": "vsco",
+     "orig": "Brass/Trumpet/sus/Sum_SHTrumpet_sus_F2_v1_rr1.wav"
+    },
+    {
+     "file": "trompete/A2-sus-p.mp3",
+     "bytes": 57095,
+     "dur": 4.0,
+     "midi": 57,
+     "cents": 5.2,
+     "vel": "p",
+     "art": "sus",
+     "src": "vsco",
+     "orig": "Brass/Trumpet/sus/Sum_SHTrumpet_sus_A2_v1_rr1.wav"
+    },
+    {
+     "file": "trompete/C3-sus-p.mp3",
+     "bytes": 57095,
+     "dur": 4.0,
+     "midi": 60,
+     "cents": -16.3,
+     "vel": "p",
+     "art": "sus",
+     "src": "vsco",
+     "orig": "Brass/Trumpet/sus/Sum_SHTrumpet_sus_C3_v1_rr1.wav"
+    },
+    {
+     "file": "trompete/D-3-sus-p.mp3",
+     "bytes": 57095,
+     "dur": 4.0,
+     "midi": 63,
+     "cents": -6.9,
+     "vel": "p",
+     "art": "sus",
+     "src": "vsco",
+     "orig": "Brass/Trumpet/sus/Sum_SHTrumpet_sus_D#3_v1_rr1.wav"
+    },
+    {
+     "file": "trompete/G3-sus-p.mp3",
+     "bytes": 57095,
+     "dur": 4.0,
+     "midi": 67,
+     "cents": 4.1,
+     "vel": "p",
+     "art": "sus",
+     "src": "vsco",
+     "orig": "Brass/Trumpet/sus/Sum_SHTrumpet_sus_G3_v1_rr1.wav"
+    },
+    {
+     "file": "trompete/A-3-sus-p.mp3",
+     "bytes": 57095,
+     "dur": 4.0,
+     "midi": 70,
+     "cents": -5.0,
+     "vel": "p",
+     "art": "sus",
+     "src": "vsco",
+     "orig": "Brass/Trumpet/sus/Sum_SHTrumpet_sus_A#3_v1_rr1.wav"
+    },
+    {
+     "file": "trompete/D4-sus-p.mp3",
+     "bytes": 57095,
+     "dur": 4.0,
+     "midi": 74,
+     "cents": -4.3,
+     "vel": "p",
+     "art": "sus",
+     "src": "vsco",
+     "orig": "Brass/Trumpet/sus/Sum_SHTrumpet_sus_D4_v1_rr1.wav"
+    },
+    {
+     "file": "trompete/F4-sus-p.mp3",
+     "bytes": 57095,
+     "dur": 4.0,
+     "midi": 77,
+     "cents": -1.0,
+     "vel": "p",
+     "art": "sus",
+     "src": "vsco",
+     "orig": "Brass/Trumpet/sus/Sum_SHTrumpet_sus_F4_v1_rr1.wav"
+    },
+    {
+     "file": "trompete/A4-sus-p.mp3",
+     "bytes": 57095,
+     "dur": 4.0,
+     "midi": 81,
+     "cents": 0.8,
+     "vel": "p",
+     "art": "sus",
+     "src": "vsco",
+     "orig": "Brass/Trumpet/sus/Sum_SHTrumpet_sus_A4_v1_rr1.wav"
+    },
+    {
+     "file": "trompete/C5-sus-p.mp3",
+     "bytes": 57095,
+     "dur": 4.0,
+     "midi": 84,
+     "cents": -3.9,
+     "vel": "p",
+     "art": "sus",
+     "src": "vsco",
+     "orig": "Brass/Trumpet/sus/Sum_SHTrumpet_sus_C5_v1_rr1.wav"
+    },
+    {
+     "file": "trompete/F2-sus-f.mp3",
+     "bytes": 57095,
+     "dur": 4.0,
+     "midi": 53,
+     "cents": -30.5,
+     "vel": "f",
+     "art": "sus",
+     "src": "vsco",
+     "orig": "Brass/Trumpet/sus/Sum_SHTrumpet_sus_F2_v3_rr1.wav"
+    },
+    {
+     "file": "trompete/A2-sus-f.mp3",
+     "bytes": 57095,
+     "dur": 4.0,
+     "midi": 57,
+     "cents": -18.8,
+     "vel": "f",
+     "art": "sus",
+     "src": "vsco",
+     "orig": "Brass/Trumpet/sus/Sum_SHTrumpet_sus_A2_v3_rr1.wav"
+    },
+    {
+     "file": "trompete/C3-sus-f.mp3",
+     "bytes": 57095,
+     "dur": 4.0,
+     "midi": 60,
+     "cents": -8.3,
+     "vel": "f",
+     "art": "sus",
+     "src": "vsco",
+     "orig": "Brass/Trumpet/sus/Sum_SHTrumpet_sus_C3_v3_rr1.wav"
+    },
+    {
+     "file": "trompete/D-3-sus-f.mp3",
+     "bytes": 57095,
+     "dur": 4.0,
+     "midi": 63,
+     "cents": -10.3,
+     "vel": "f",
+     "art": "sus",
+     "src": "vsco",
+     "orig": "Brass/Trumpet/sus/Sum_SHTrumpet_sus_D#3_v3_rr1.wav"
+    },
+    {
+     "file": "trompete/G3-sus-f.mp3",
+     "bytes": 57095,
+     "dur": 4.0,
+     "midi": 67,
+     "cents": 0.8,
+     "vel": "f",
+     "art": "sus",
+     "src": "vsco",
+     "orig": "Brass/Trumpet/sus/Sum_SHTrumpet_sus_G3_v3_rr1.wav"
+    },
+    {
+     "file": "trompete/A-3-sus-f.mp3",
+     "bytes": 57095,
+     "dur": 4.0,
+     "midi": 70,
+     "cents": -2.8,
+     "vel": "f",
+     "art": "sus",
+     "src": "vsco",
+     "orig": "Brass/Trumpet/sus/Sum_SHTrumpet_sus_A#3_v3_rr1.wav"
+    },
+    {
+     "file": "trompete/D4-sus-f.mp3",
+     "bytes": 57095,
+     "dur": 4.0,
+     "midi": 74,
+     "cents": 5.9,
+     "vel": "f",
+     "art": "sus",
+     "src": "vsco",
+     "orig": "Brass/Trumpet/sus/Sum_SHTrumpet_sus_D4_v3_rr1.wav"
+    },
+    {
+     "file": "trompete/F4-sus-f.mp3",
+     "bytes": 57095,
+     "dur": 4.0,
+     "midi": 77,
+     "cents": -11.7,
+     "vel": "f",
+     "art": "sus",
+     "src": "vsco",
+     "orig": "Brass/Trumpet/sus/Sum_SHTrumpet_sus_F4_v3_rr1.wav"
+    },
+    {
+     "file": "trompete/A4-sus-f.mp3",
+     "bytes": 57095,
+     "dur": 4.0,
+     "midi": 81,
+     "cents": 2.0,
+     "vel": "f",
+     "art": "sus",
+     "src": "vsco",
+     "orig": "Brass/Trumpet/sus/Sum_SHTrumpet_sus_A4_v3_rr1.wav"
+    },
+    {
+     "file": "trompete/C5-sus-f.mp3",
+     "bytes": 57095,
+     "dur": 4.0,
+     "midi": 84,
+     "cents": -2.4,
+     "vel": "f",
+     "art": "sus",
+     "src": "vsco",
+     "orig": "Brass/Trumpet/sus/Sum_SHTrumpet_sus_C5_v3_rr1.wav"
+    },
+    {
+     "file": "trompete/F2-stac-mf.mp3",
+     "bytes": 16135,
+     "dur": 1.08,
+     "midi": 53,
+     "cents": -19.3,
+     "vel": "mf",
+     "art": "stac",
+     "src": "vsco",
+     "orig": "Brass/Trumpet/stac/Sum_SHTrumpet_stac_F2_v2_rr1.wav"
+    },
+    {
+     "file": "trompete/A2-stac-mf.mp3",
+     "bytes": 14307,
+     "dur": 0.945,
+     "midi": 57,
+     "cents": 2.1,
+     "vel": "mf",
+     "art": "stac",
+     "src": "vsco",
+     "orig": "Brass/Trumpet/stac/Sum_SHTrumpet_stac_A2_v2_rr1.wav"
+    },
+    {
+     "file": "trompete/C3-stac-mf.mp3",
+     "bytes": 16867,
+     "dur": 1.14,
+     "midi": 60,
+     "cents": 8.6,
+     "vel": "mf",
+     "art": "stac",
+     "src": "vsco",
+     "orig": "Brass/Trumpet/stac/Sum_SHTrumpet_stac_C3_v2_rr1.wav"
+    },
+    {
+     "file": "trompete/D-3-stac-mf.mp3",
+     "bytes": 19061,
+     "dur": 1.291,
+     "midi": 63,
+     "cents": -0.3,
+     "vel": "mf",
+     "art": "stac",
+     "src": "vsco",
+     "orig": "Brass/Trumpet/stac/Sum_SHTrumpet_stac_D#3_v2_rr1.wav"
+    },
+    {
+     "file": "trompete/G3-stac-mf.mp3",
+     "bytes": 17598,
+     "dur": 1.192,
+     "midi": 67,
+     "cents": 0.4,
+     "vel": "mf",
+     "art": "stac",
+     "src": "vsco",
+     "orig": "Brass/Trumpet/stac/Sum_SHTrumpet_stac_G3_v2_rr1.wav"
+    },
+    {
+     "file": "trompete/A-3-stac-mf.mp3",
+     "bytes": 18330,
+     "dur": 1.238,
+     "midi": 70,
+     "cents": -0.2,
+     "vel": "mf",
+     "art": "stac",
+     "src": "vsco",
+     "orig": "Brass/Trumpet/stac/Sum_SHTrumpet_stac_A#3_v2_rr1.wav"
+    },
+    {
+     "file": "trompete/D4-stac-mf.mp3",
+     "bytes": 19793,
+     "dur": 1.337,
+     "midi": 74,
+     "cents": -1.3,
+     "vel": "mf",
+     "art": "stac",
+     "src": "vsco",
+     "orig": "Brass/Trumpet/stac/Sum_SHTrumpet_stac_D4_v2_rr1.wav"
+    },
+    {
+     "file": "trompete/F4-stac-mf.mp3",
+     "bytes": 20524,
+     "dur": 1.385,
+     "midi": 77,
+     "cents": 5.1,
+     "vel": "mf",
+     "art": "stac",
+     "src": "vsco",
+     "orig": "Brass/Trumpet/stac/Sum_SHTrumpet_stac_F4_v2_rr1.wav"
+    },
+    {
+     "file": "trompete/A4-stac-mf.mp3",
+     "bytes": 17964,
+     "dur": 1.209,
+     "midi": 81,
+     "cents": 3.0,
+     "vel": "mf",
+     "art": "stac",
+     "src": "vsco",
+     "orig": "Brass/Trumpet/stac/Sum_SHTrumpet_stac_A4_v2_rr1.wav"
+    },
+    {
+     "file": "trompete/C5-stac-mf.mp3",
+     "bytes": 13575,
+     "dur": 0.889,
+     "midi": 84,
+     "cents": -2.8,
+     "vel": "mf",
+     "art": "stac",
+     "src": "vsco",
+     "orig": "Brass/Trumpet/stac/Sum_SHTrumpet_stac_C5_v2_rr1.wav"
+    }
+   ]
+  },
+  "floete": {
+   "name": "Querflöte",
+   "kind": "pitched",
+   "loop": true,
+   "bytes": 570950,
+   "hash": "f5312bddb9f9",
+   "sources": [
+    "vsco"
+   ],
+   "notes": [
+    "Oktavlage +1"
+   ],
+   "files": [
+    {
+     "file": "floete/C3.mp3",
+     "bytes": 57095,
+     "dur": 4.0,
+     "midi": 60,
+     "cents": -2.7,
+     "src": "vsco",
+     "orig": "Woodwinds/Flute/susvib/LDFlute_susvib_C3_v1_1.wav"
+    },
+    {
+     "file": "floete/E3.mp3",
+     "bytes": 57095,
+     "dur": 4.0,
+     "midi": 64,
+     "cents": 0.8,
+     "src": "vsco",
+     "orig": "Woodwinds/Flute/susvib/LDFlute_susvib_E3_v1_1.wav"
+    },
+    {
+     "file": "floete/A3.mp3",
+     "bytes": 57095,
+     "dur": 4.0,
+     "midi": 69,
+     "cents": -0.3,
+     "src": "vsco",
+     "orig": "Woodwinds/Flute/susvib/LDFlute_susvib_A3_v1_1.wav"
+    },
+    {
+     "file": "floete/C4.mp3",
+     "bytes": 57095,
+     "dur": 4.0,
+     "midi": 72,
+     "cents": 2.9,
+     "src": "vsco",
+     "orig": "Woodwinds/Flute/susvib/LDFlute_susvib_C4_v1_1.wav"
+    },
+    {
+     "file": "floete/E4.mp3",
+     "bytes": 57095,
+     "dur": 4.0,
+     "midi": 76,
+     "cents": 1.0,
+     "src": "vsco",
+     "orig": "Woodwinds/Flute/susvib/LDFlute_susvib_E4_v1_1.wav"
+    },
+    {
+     "file": "floete/A4.mp3",
+     "bytes": 57095,
+     "dur": 4.0,
+     "midi": 81,
+     "cents": 1.0,
+     "src": "vsco",
+     "orig": "Woodwinds/Flute/susvib/LDFlute_susvib_A4_v1_1.wav"
+    },
+    {
+     "file": "floete/C5.mp3",
+     "bytes": 57095,
+     "dur": 4.0,
+     "midi": 84,
+     "cents": -3.0,
+     "src": "vsco",
+     "orig": "Woodwinds/Flute/susvib/LDFlute_susvib_C5_v1_1.wav"
+    },
+    {
+     "file": "floete/E5.mp3",
+     "bytes": 57095,
+     "dur": 4.0,
+     "midi": 88,
+     "cents": 0.8,
+     "src": "vsco",
+     "orig": "Woodwinds/Flute/susvib/LDFlute_susvib_E5_v1_1.wav"
+    },
+    {
+     "file": "floete/A5.mp3",
+     "bytes": 57095,
+     "dur": 4.0,
+     "midi": 93,
+     "cents": -0.1,
+     "src": "vsco",
+     "orig": "Woodwinds/Flute/susvib/LDFlute_susvib_A5_v1_1.wav"
+    },
+    {
+     "file": "floete/C6.mp3",
+     "bytes": 57095,
+     "dur": 4.0,
+     "midi": 96,
+     "cents": -1.9,
+     "src": "vsco",
+     "orig": "Woodwinds/Flute/susvib/LDFlute_susvib_C6_v1_1.wav"
+    }
+   ]
+  },
+  "xylophon": {
+   "name": "Xylophon",
+   "kind": "pitched",
+   "loop": false,
+   "bytes": 144078,
+   "hash": "d4b06791641c",
+   "sources": [
+    "vsco"
+   ],
+   "notes": [
+    "Oktavlage +1"
+   ],
+   "files": [
+    {
+     "file": "xylophon/G3.mp3",
+     "bytes": 30764,
+     "dur": 2.135,
+     "midi": 67,
+     "cents": -1.7,
+     "src": "vsco",
+     "orig": "Percussion/Xylo/Xylo_Medium_G3_ff_01_far.wav"
+    },
+    {
+     "file": "xylophon/C4.mp3",
+     "bytes": 30033,
+     "dur": 2.068,
+     "midi": 72,
+     "cents": 0.0,
+     "src": "vsco",
+     "orig": "Percussion/Xylo/Xylo_Medium_C4_ff_01_far.wav"
+    },
+    {
+     "file": "xylophon/G4.mp3",
+     "bytes": 24181,
+     "dur": 1.669,
+     "midi": 79,
+     "cents": 20.3,
+     "src": "vsco",
+     "orig": "Percussion/Xylo/Xylo_Medium_G4_ff_01_far.wav"
+    },
+    {
+     "file": "xylophon/C5.mp3",
+     "bytes": 18695,
+     "dur": 1.267,
+     "midi": 84,
+     "cents": 13.0,
+     "src": "vsco",
+     "orig": "Percussion/Xylo/Xylo_Medium_C5_ff_01_far.wav"
+    },
+    {
+     "file": "xylophon/G5.mp3",
+     "bytes": 12478,
+     "dur": 0.83,
+     "midi": 91,
+     "cents": 0.0,
+     "src": "vsco",
+     "orig": "Percussion/Xylo/Xylo_Medium_G5_ff_01_far.wav"
+    },
+    {
+     "file": "xylophon/C6.mp3",
+     "bytes": 10284,
+     "dur": 0.678,
+     "midi": 96,
+     "cents": 17.9,
+     "src": "vsco",
+     "orig": "Percussion/Xylo/Xylo_Medium_C6_ff_01_far.wav"
+    },
+    {
+     "file": "xylophon/G6.mp3",
+     "bytes": 9553,
+     "dur": 0.617,
+     "midi": 103,
+     "cents": 0.0,
+     "src": "vsco",
+     "orig": "Percussion/Xylo/Xylo_Medium_G6_ff_01_far.wav"
+    },
+    {
+     "file": "xylophon/C7.mp3",
+     "bytes": 8090,
+     "dur": 0.516,
+     "midi": 108,
+     "cents": 0.0,
+     "src": "vsco",
+     "orig": "Percussion/Xylo/Xylo_Medium_C7_ff_01_far.wav"
+    }
+   ]
+  },
+  "schlagzeug": {
+   "name": "Schlagzeug (Pearl DX)",
+   "kind": "drum",
+   "loop": false,
+   "bytes": 808783,
+   "hash": "64a99b4ee14d",
+   "sources": [
+    "hydrogen"
+   ],
+   "notes": [],
+   "files": [
+    {
+     "file": "schlagzeug/Kick-soft.mp3",
+     "bytes": 7358,
+     "dur": 0.458,
+     "vel": "soft",
+     "piece": "Kick",
+     "src": "hydrogen",
+     "orig": "Kick-Soft.wav"
+    },
+    {
+     "file": "schlagzeug/Kick-med.mp3",
+     "bytes": 7358,
+     "dur": 0.445,
+     "vel": "med",
+     "piece": "Kick",
+     "src": "hydrogen",
+     "orig": "Kick-Med.wav"
+    },
+    {
+     "file": "schlagzeug/Kick-hardest.mp3",
+     "bytes": 7358,
+     "dur": 0.447,
+     "vel": "hardest",
+     "piece": "Kick",
+     "src": "hydrogen",
+     "orig": "Kick-Hardest.wav"
+    },
+    {
+     "file": "schlagzeug/Snare-soft.mp3",
+     "bytes": 14307,
+     "dur": 0.956,
+     "vel": "soft",
+     "piece": "Snare",
+     "src": "hydrogen",
+     "orig": "Snare-Soft.wav"
+    },
+    {
+     "file": "schlagzeug/Snare-med.mp3",
+     "bytes": 14673,
+     "dur": 0.988,
+     "vel": "med",
+     "piece": "Snare",
+     "src": "hydrogen",
+     "orig": "Snare-Med.wav"
+    },
+    {
+     "file": "schlagzeug/Snare-hardest.mp3",
+     "bytes": 14673,
+     "dur": 0.987,
+     "vel": "hardest",
+     "piece": "Snare",
+     "src": "hydrogen",
+     "orig": "Snare-Hardest.wav"
+    },
+    {
+     "file": "schlagzeug/SnareRimshot-soft.mp3",
+     "bytes": 15038,
+     "dur": 0.997,
+     "vel": "soft",
+     "piece": "SnareRimshot",
+     "src": "hydrogen",
+     "orig": "SnareRimshot-Soft.wav"
+    },
+    {
+     "file": "schlagzeug/SnareRimshot-med.mp3",
+     "bytes": 13941,
+     "dur": 0.919,
+     "vel": "med",
+     "piece": "SnareRimshot",
+     "src": "hydrogen",
+     "orig": "SnareRimshot-Med.wav"
+    },
+    {
+     "file": "schlagzeug/SnareRimshot-hardest.mp3",
+     "bytes": 14673,
+     "dur": 0.977,
+     "vel": "hardest",
+     "piece": "SnareRimshot",
+     "src": "hydrogen",
+     "orig": "SnareRimshot-Hardest.wav"
+    },
+    {
+     "file": "schlagzeug/SideStick-soft.mp3",
+     "bytes": 8090,
+     "dur": 0.5,
+     "vel": "soft",
+     "piece": "SideStick",
+     "src": "hydrogen",
+     "orig": "SideStick-Soft.wav"
+    },
+    {
+     "file": "schlagzeug/SideStick-med.mp3",
+     "bytes": 8090,
+     "dur": 0.5,
+     "vel": "med",
+     "piece": "SideStick",
+     "src": "hydrogen",
+     "orig": "SideStick-Med.wav"
+    },
+    {
+     "file": "schlagzeug/SideStick-hardest.mp3",
+     "bytes": 8090,
+     "dur": 0.499,
+     "vel": "hardest",
+     "piece": "SideStick",
+     "src": "hydrogen",
+     "orig": "SideStick-Hardest.wav"
+    },
+    {
+     "file": "schlagzeug/HatClosed-soft.mp3",
+     "bytes": 5895,
+     "dur": 0.351,
+     "vel": "soft",
+     "piece": "HatClosed",
+     "src": "hydrogen",
+     "orig": "HatClosed-Soft.wav"
+    },
+    {
+     "file": "schlagzeug/HatClosed-med.mp3",
+     "bytes": 5895,
+     "dur": 0.35,
+     "vel": "med",
+     "piece": "HatClosed",
+     "src": "hydrogen",
+     "orig": "HatClosed-Med.wav"
+    },
+    {
+     "file": "schlagzeug/HatClosed-hardest.mp3",
+     "bytes": 5895,
+     "dur": 0.35,
+     "vel": "hardest",
+     "piece": "HatClosed",
+     "src": "hydrogen",
+     "orig": "HatClosed-Hardest.wav"
+    },
+    {
+     "file": "schlagzeug/HatPedal-soft.mp3",
+     "bytes": 5895,
+     "dur": 0.349,
+     "vel": "soft",
+     "piece": "HatPedal",
+     "src": "hydrogen",
+     "orig": "HatPedal-Soft.wav"
+    },
+    {
+     "file": "schlagzeug/HatPedal-med.mp3",
+     "bytes": 5895,
+     "dur": 0.35,
+     "vel": "med",
+     "piece": "HatPedal",
+     "src": "hydrogen",
+     "orig": "HatPedal-Med.wav"
+    },
+    {
+     "file": "schlagzeug/HatPedal-hardest.mp3",
+     "bytes": 5895,
+     "dur": 0.347,
+     "vel": "hardest",
+     "piece": "HatPedal",
+     "src": "hydrogen",
+     "orig": "HatPedal-Hardest.wav"
+    },
+    {
+     "file": "schlagzeug/HatOpen-soft.mp3",
+     "bytes": 15038,
+     "dur": 0.999,
+     "vel": "soft",
+     "piece": "HatOpen",
+     "src": "hydrogen",
+     "orig": "HatOpen-Soft.wav"
+    },
+    {
+     "file": "schlagzeug/HatOpen-med.mp3",
+     "bytes": 15038,
+     "dur": 0.998,
+     "vel": "med",
+     "piece": "HatOpen",
+     "src": "hydrogen",
+     "orig": "HatOpen-Med.wav"
+    },
+    {
+     "file": "schlagzeug/HatOpen-hardest.mp3",
+     "bytes": 15038,
+     "dur": 1.001,
+     "vel": "hardest",
+     "piece": "HatOpen",
+     "src": "hydrogen",
+     "orig": "HatOpen-Hardest.wav"
+    },
+    {
+     "file": "schlagzeug/Tom1-soft.mp3",
+     "bytes": 28935,
+     "dur": 1.996,
+     "vel": "soft",
+     "piece": "Tom1",
+     "src": "hydrogen",
+     "orig": "Tom1-Soft.wav"
+    },
+    {
+     "file": "schlagzeug/Tom1-med.mp3",
+     "bytes": 28935,
+     "dur": 1.994,
+     "vel": "med",
+     "piece": "Tom1",
+     "src": "hydrogen",
+     "orig": "Tom1-Med.wav"
+    },
+    {
+     "file": "schlagzeug/Tom1-hardest.mp3",
+     "bytes": 28935,
+     "dur": 2.001,
+     "vel": "hardest",
+     "piece": "Tom1",
+     "src": "hydrogen",
+     "orig": "Tom1-Hardest.wav"
+    },
+    {
+     "file": "schlagzeug/Tom2-soft.mp3",
+     "bytes": 28935,
+     "dur": 1.992,
+     "vel": "soft",
+     "piece": "Tom2",
+     "src": "hydrogen",
+     "orig": "Tom2-Soft.wav"
+    },
+    {
+     "file": "schlagzeug/Tom2-med.mp3",
+     "bytes": 28935,
+     "dur": 1.994,
+     "vel": "med",
+     "piece": "Tom2",
+     "src": "hydrogen",
+     "orig": "Tom2-Med.wav"
+    },
+    {
+     "file": "schlagzeug/Tom2-hardest.mp3",
+     "bytes": 28935,
+     "dur": 2.009,
+     "vel": "hardest",
+     "piece": "Tom2",
+     "src": "hydrogen",
+     "orig": "Tom2-Hardest.wav"
+    },
+    {
+     "file": "schlagzeug/TomFloor-soft.mp3",
+     "bytes": 28935,
+     "dur": 2.0,
+     "vel": "soft",
+     "piece": "TomFloor",
+     "src": "hydrogen",
+     "orig": "TomFloor-Soft.wav"
+    },
+    {
+     "file": "schlagzeug/TomFloor-med.mp3",
+     "bytes": 28935,
+     "dur": 1.991,
+     "vel": "med",
+     "piece": "TomFloor",
+     "src": "hydrogen",
+     "orig": "TomFloor-Med.wav"
+    },
+    {
+     "file": "schlagzeug/TomFloor-hardest.mp3",
+     "bytes": 28570,
+     "dur": 1.976,
+     "vel": "hardest",
+     "piece": "TomFloor",
+     "src": "hydrogen",
+     "orig": "TomFloor-Hardest.wav"
+    },
+    {
+     "file": "schlagzeug/Crash-soft.mp3",
+     "bytes": 28935,
+     "dur": 2.002,
+     "vel": "soft",
+     "piece": "Crash",
+     "src": "hydrogen",
+     "orig": "Crash-Soft.wav"
+    },
+    {
+     "file": "schlagzeug/Crash-med.mp3",
+     "bytes": 28935,
+     "dur": 1.998,
+     "vel": "med",
+     "piece": "Crash",
+     "src": "hydrogen",
+     "orig": "Crash-Med.wav"
+    },
+    {
+     "file": "schlagzeug/Crash-hardest.mp3",
+     "bytes": 32593,
+     "dur": 2.249,
+     "vel": "hardest",
+     "piece": "Crash",
+     "src": "hydrogen",
+     "orig": "Crash-Hardest.wav"
+    },
+    {
+     "file": "schlagzeug/Ride-soft.mp3",
+     "bytes": 21987,
+     "dur": 1.5,
+     "vel": "soft",
+     "piece": "Ride",
+     "src": "hydrogen",
+     "orig": "Ride-Soft.wav"
+    },
+    {
+     "file": "schlagzeug/Ride-med.mp3",
+     "bytes": 21987,
+     "dur": 1.499,
+     "vel": "med",
+     "piece": "Ride",
+     "src": "hydrogen",
+     "orig": "Ride-Med.wav"
+    },
+    {
+     "file": "schlagzeug/Ride-hardest.mp3",
+     "bytes": 21987,
+     "dur": 1.499,
+     "vel": "hardest",
+     "piece": "Ride",
+     "src": "hydrogen",
+     "orig": "Ride-Hardest.wav"
+    },
+    {
+     "file": "schlagzeug/Bell-soft.mp3",
+     "bytes": 21987,
+     "dur": 1.5,
+     "vel": "soft",
+     "piece": "Bell",
+     "src": "hydrogen",
+     "orig": "Bell-Soft.wav"
+    },
+    {
+     "file": "schlagzeug/Bell-med.mp3",
+     "bytes": 21987,
+     "dur": 1.501,
+     "vel": "med",
+     "piece": "Bell",
+     "src": "hydrogen",
+     "orig": "Bell-Med.wav"
+    },
+    {
+     "file": "schlagzeug/Bell-hardest.mp3",
+     "bytes": 21987,
+     "dur": 1.5,
+     "vel": "hardest",
+     "piece": "Bell",
+     "src": "hydrogen",
+     "orig": "Bell-Hardest.wav"
+    },
+    {
+     "file": "schlagzeug/Splash-soft.mp3",
+     "bytes": 28935,
+     "dur": 1.998,
+     "vel": "soft",
+     "piece": "Splash",
+     "src": "hydrogen",
+     "orig": "Splash-Soft.wav"
+    },
+    {
+     "file": "schlagzeug/Splash-med.mp3",
+     "bytes": 31861,
+     "dur": 2.199,
+     "vel": "med",
+     "piece": "Splash",
+     "src": "hydrogen",
+     "orig": "Splash-Med.wav"
+    },
+    {
+     "file": "schlagzeug/Splash-hardest.mp3",
+     "bytes": 31861,
+     "dur": 2.199,
+     "vel": "hardest",
+     "piece": "Splash",
+     "src": "hydrogen",
+     "orig": "Splash-Hardest.wav"
+    },
+    {
+     "file": "schlagzeug/Cowbell-soft.mp3",
+     "bytes": 3335,
+     "dur": 0.165,
+     "vel": "soft",
+     "piece": "Cowbell",
+     "src": "hydrogen",
+     "orig": "Cowbell-Soft.wav"
+    },
+    {
+     "file": "schlagzeug/Cowbell-med.mp3",
+     "bytes": 3335,
+     "dur": 0.165,
+     "vel": "med",
+     "piece": "Cowbell",
+     "src": "hydrogen",
+     "orig": "Cowbell-Med.wav"
+    },
+    {
+     "file": "schlagzeug/Cowbell-hardest.mp3",
+     "bytes": 3335,
+     "dur": 0.165,
+     "vel": "hardest",
+     "piece": "Cowbell",
+     "src": "hydrogen",
+     "orig": "Cowbell-Hardest.wav"
+    },
+    {
+     "file": "schlagzeug/HandClap-med.mp3",
+     "bytes": 9553,
+     "dur": 0.609,
+     "vel": "med",
+     "piece": "HandClap",
+     "src": "hydrogen",
+     "orig": "HandClap.wav"
+    }
+   ]
+  },
+  "orchester": {
+   "name": "Orchester (Cello, Klarinette, Horn, Fagott, Pauke)",
+   "kind": "pitched",
+   "loop": true,
+   "bytes": 1712850,
+   "hash": "477d8628df98",
+   "sources": [
+    "vsco"
+   ],
+   "notes": [
+    "Oktavlage +1"
+   ],
+   "files": [
+    {
+     "file": "orchester/cello-C1.mp3",
+     "bytes": 57095,
+     "dur": 4.0,
+     "midi": 36,
+     "cents": -6.4,
+     "inst": "cello",
+     "src": "vsco",
+     "orig": "Strings/Cello Section/susvib/susvib_C1_v3_1.wav"
+    },
+    {
+     "file": "orchester/cello-E1.mp3",
+     "bytes": 57095,
+     "dur": 4.0,
+     "midi": 40,
+     "cents": -8.2,
+     "inst": "cello",
+     "src": "vsco",
+     "orig": "Strings/Cello Section/susvib/susvib_E1_v3_1.wav"
+    },
+    {
+     "file": "orchester/cello-G1.mp3",
+     "bytes": 57095,
+     "dur": 4.0,
+     "midi": 43,
+     "cents": -7.3,
+     "inst": "cello",
+     "src": "vsco",
+     "orig": "Strings/Cello Section/susvib/susvib_G1_v3_1.wav"
+    },
+    {
+     "file": "orchester/cello-B1.mp3",
+     "bytes": 57095,
+     "dur": 4.0,
+     "midi": 47,
+     "cents": -9.8,
+     "inst": "cello",
+     "src": "vsco",
+     "orig": "Strings/Cello Section/susvib/susvib_B1_v3_1.wav"
+    },
+    {
+     "file": "orchester/cello-D2.mp3",
+     "bytes": 57095,
+     "dur": 4.0,
+     "midi": 50,
+     "cents": 0.6,
+     "inst": "cello",
+     "src": "vsco",
+     "orig": "Strings/Cello Section/susvib/susvib_D2_v3_1.wav"
+    },
+    {
+     "file": "orchester/cello-F2.mp3",
+     "bytes": 57095,
+     "dur": 4.0,
+     "midi": 53,
+     "cents": -1.0,
+     "inst": "cello",
+     "src": "vsco",
+     "orig": "Strings/Cello Section/susvib/susvib_F2_v3_1.wav"
+    },
+    {
+     "file": "orchester/cello-A2.mp3",
+     "bytes": 57095,
+     "dur": 4.0,
+     "midi": 57,
+     "cents": -10.9,
+     "inst": "cello",
+     "src": "vsco",
+     "orig": "Strings/Cello Section/susvib/susvib_A2_v3_1.wav"
+    },
+    {
+     "file": "orchester/cello-C3.mp3",
+     "bytes": 57095,
+     "dur": 4.0,
+     "midi": 60,
+     "cents": 2.1,
+     "inst": "cello",
+     "src": "vsco",
+     "orig": "Strings/Cello Section/susvib/susvib_C3_v3_1.wav"
+    },
+    {
+     "file": "orchester/cello-E3.mp3",
+     "bytes": 57095,
+     "dur": 4.0,
+     "midi": 64,
+     "cents": -4.4,
+     "inst": "cello",
+     "src": "vsco",
+     "orig": "Strings/Cello Section/susvib/susvib_E3_v3_1.wav"
+    },
+    {
+     "file": "orchester/cello-G3.mp3",
+     "bytes": 57095,
+     "dur": 4.0,
+     "midi": 67,
+     "cents": -9.2,
+     "inst": "cello",
+     "src": "vsco",
+     "orig": "Strings/Cello Section/susvib/susvib_G3_v3_1.wav"
+    },
+    {
+     "file": "orchester/cello-B3.mp3",
+     "bytes": 57095,
+     "dur": 4.0,
+     "midi": 71,
+     "cents": -11.4,
+     "inst": "cello",
+     "src": "vsco",
+     "orig": "Strings/Cello Section/susvib/susvib_B3_v3_1.wav"
+    },
+    {
+     "file": "orchester/cello-D4.mp3",
+     "bytes": 57095,
+     "dur": 4.0,
+     "midi": 74,
+     "cents": 0.0,
+     "inst": "cello",
+     "src": "vsco",
+     "orig": "Strings/Cello Section/susvib/susvib_D4_v3_1.wav"
+    },
+    {
+     "file": "orchester/cello-F4.mp3",
+     "bytes": 57095,
+     "dur": 4.0,
+     "midi": 77,
+     "cents": 0.0,
+     "inst": "cello",
+     "src": "vsco",
+     "orig": "Strings/Cello Section/susvib/susvib_F4_v3_1.wav"
+    },
+    {
+     "file": "orchester/klarinette-D2.mp3",
+     "bytes": 57095,
+     "dur": 4.0,
+     "midi": 50,
+     "cents": 12.8,
+     "inst": "klarinette",
+     "src": "vsco",
+     "orig": "Woodwinds/Clarinet/susLong/DCClar_susLong_D2_v2_rr1_sum.wav"
+    },
+    {
+     "file": "orchester/klarinette-F2.mp3",
+     "bytes": 57095,
+     "dur": 4.0,
+     "midi": 53,
+     "cents": 0.2,
+     "inst": "klarinette",
+     "src": "vsco",
+     "orig": "Woodwinds/Clarinet/susLong/DCClar_susLong_F2_v2_rr1_sum.wav"
+    },
+    {
+     "file": "orchester/klarinette-A-2.mp3",
+     "bytes": 57095,
+     "dur": 4.0,
+     "midi": 58,
+     "cents": -0.3,
+     "inst": "klarinette",
+     "src": "vsco",
+     "orig": "Woodwinds/Clarinet/susLong/DCClar_susLong_A#2_v2_rr1_sum.wav"
+    },
+    {
+     "file": "orchester/klarinette-D3.mp3",
+     "bytes": 57095,
+     "dur": 4.0,
+     "midi": 62,
+     "cents": -2.6,
+     "inst": "klarinette",
+     "src": "vsco",
+     "orig": "Woodwinds/Clarinet/susLong/DCClar_susLong_D3_v2_rr1_sum.wav"
+    },
+    {
+     "file": "orchester/klarinette-A-3.mp3",
+     "bytes": 57095,
+     "dur": 4.0,
+     "midi": 70,
+     "cents": 1.4,
+     "inst": "klarinette",
+     "src": "vsco",
+     "orig": "Woodwinds/Clarinet/susLong/DCClar_susLong_A#3_v2_rr1_sum.wav"
+    },
+    {
+     "file": "orchester/klarinette-D4.mp3",
+     "bytes": 57095,
+     "dur": 4.0,
+     "midi": 74,
+     "cents": 3.5,
+     "inst": "klarinette",
+     "src": "vsco",
+     "orig": "Woodwinds/Clarinet/susLong/DCClar_susLong_D4_v2_rr1_sum.wav"
+    },
+    {
+     "file": "orchester/klarinette-A-4.mp3",
+     "bytes": 57095,
+     "dur": 4.0,
+     "midi": 82,
+     "cents": 1.7,
+     "inst": "klarinette",
+     "src": "vsco",
+     "orig": "Woodwinds/Clarinet/susLong/DCClar_susLong_A#4_v2_rr1_sum.wav"
+    },
+    {
+     "file": "orchester/klarinette-D5.mp3",
+     "bytes": 57095,
+     "dur": 4.0,
+     "midi": 86,
+     "cents": -0.2,
+     "inst": "klarinette",
+     "src": "vsco",
+     "orig": "Woodwinds/Clarinet/susLong/DCClar_susLong_D5_v2_rr1_sum.wav"
+    },
+    {
+     "file": "orchester/klarinette-F-5.mp3",
+     "bytes": 57095,
+     "dur": 4.0,
+     "midi": 90,
+     "cents": 0.0,
+     "inst": "klarinette",
+     "src": "vsco",
+     "orig": "Woodwinds/Clarinet/susLong/DCClar_susLong_F#5_v2_rr1_sum.wav"
+    },
+    {
+     "file": "orchester/horn-C1.mp3",
+     "bytes": 57095,
+     "dur": 4.0,
+     "midi": 36,
+     "cents": -32.3,
+     "inst": "horn",
+     "src": "vsco",
+     "orig": "Brass/F Horn/sus/MOHorn_sus_C1_v2_1.wav"
+    },
+    {
+     "file": "orchester/horn-D-1.mp3",
+     "bytes": 57095,
+     "dur": 4.0,
+     "midi": 39,
+     "cents": -17.1,
+     "inst": "horn",
+     "src": "vsco",
+     "orig": "Brass/F Horn/sus/MOHorn_sus_D#1_v2_1.wav"
+    },
+    {
+     "file": "orchester/horn-G1.mp3",
+     "bytes": 57095,
+     "dur": 4.0,
+     "midi": 43,
+     "cents": 0.0,
+     "inst": "horn",
+     "src": "vsco",
+     "orig": "Brass/F Horn/sus/MOHorn_sus_G1_v2_1.wav"
+    },
+    {
+     "file": "orchester/horn-A-1.mp3",
+     "bytes": 57095,
+     "dur": 4.0,
+     "midi": 46,
+     "cents": -22.3,
+     "inst": "horn",
+     "src": "vsco",
+     "orig": "Brass/F Horn/sus/MOHorn_sus_A#1_v2_1.wav"
+    },
+    {
+     "file": "orchester/horn-D2.mp3",
+     "bytes": 57095,
+     "dur": 4.0,
+     "midi": 50,
+     "cents": -9.1,
+     "inst": "horn",
+     "src": "vsco",
+     "orig": "Brass/F Horn/sus/MOHorn_sus_D2_v2_1.wav"
+    },
+    {
+     "file": "orchester/horn-F2.mp3",
+     "bytes": 57095,
+     "dur": 4.0,
+     "midi": 53,
+     "cents": -16.6,
+     "inst": "horn",
+     "src": "vsco",
+     "orig": "Brass/F Horn/sus/MOHorn_sus_F2_v2_1.wav"
+    },
+    {
+     "file": "orchester/horn-A2.mp3",
+     "bytes": 57095,
+     "dur": 4.0,
+     "midi": 57,
+     "cents": -9.6,
+     "inst": "horn",
+     "src": "vsco",
+     "orig": "Brass/F Horn/sus/MOHorn_sus_A2_v2_1.wav"
+    },
+    {
+     "file": "orchester/horn-C3.mp3",
+     "bytes": 57095,
+     "dur": 4.0,
+     "midi": 60,
+     "cents": -8.7,
+     "inst": "horn",
+     "src": "vsco",
+     "orig": "Brass/F Horn/sus/MOHorn_sus_C3_v2_1.wav"
+    }
+   ]
+  }
+ },
+ "sources": {
+  "vsco": {
+   "title": "Versilian Studios Chamber Orchestra 2 – Community Edition",
+   "author": "Versilian Studios / Samuel Gossner und Mitwirkende",
+   "license": "CC0 1.0 (Public Domain Dedication)",
+   "url": "https://github.com/sgossner/VSCO-2-CE"
+  },
+  "tonejs": {
+   "title": "tonejs-instruments (bearbeitete Samples)",
+   "author": "Nicholas Brosowsky (Bearbeitung); Originale: University of Iowa EMS, Karoryfer Samples, Freesound-Nutzer quartertone",
+   "license": "CC BY 3.0",
+   "url": "https://github.com/nbrosowsky/tonejs-instruments"
+  },
+  "salamander": {
+   "title": "Salamander Grand Piano V3 (Yamaha C5)",
+   "author": "Alexander Holm",
+   "license": "CC BY 3.0",
+   "url": "https://github.com/Tonejs/audio/tree/master/salamander"
+  },
+  "hydrogen": {
+   "title": "GMRockKit (Pearl DX, Hydrogen-Drumkit)",
+   "author": "Glen MacArthur / Sebastian Moors",
+   "license": "GPL-3.0-or-later",
+   "url": "https://github.com/hydrogen-music/hydrogen/tree/master/data/drumkits/GMRockKit"
+  }
+ }
+}

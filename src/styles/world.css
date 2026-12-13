@@ -1,0 +1,96 @@
+/* ---------- Weltkarte ---------- */
+.mapscreen { padding: 0; background: var(--sea); overflow: hidden; }
+.map { width: 100%; height: 100%; transition: transform .45s cubic-bezier(.55, 0, .3, 1), opacity .45s; }
+.map.zoom { transform: scale(2.6); opacity: .2; }
+.wave { fill: none; stroke: var(--shoal); stroke-width: 4; stroke-linecap: round; opacity: .6; animation: drift 7s ease-in-out infinite alternate; }
+@keyframes drift { to { transform: translateX(26px); } }
+.shoal { fill: var(--shoal); opacity: .7; }
+.sand { fill: var(--sand); } .sand2 { fill: var(--sand2); } .grass { fill: var(--grass); } .grass2 { fill: var(--grass2); }
+.isle { cursor: pointer; outline: none; }
+.isle .lift { transition: transform .25s; }
+.isle:hover .lift, .isle:focus-visible .lift { transform: translateY(-6px); }
+.isle:focus-visible .plank { stroke: var(--coral); stroke-width: 6; }
+.isle:active .lift { transform: scale(.97); }
+.plank { fill: var(--wood); stroke: var(--wood2); stroke-width: 3; }
+.signtx { font: 600 28px Fredoka; fill: #fff6e6; text-anchor: middle; dominant-baseline: middle; }
+.signsub { font: 700 15px Nunito; fill: #ffe9c9; text-anchor: middle; }
+.ship { animation: bob 4s ease-in-out infinite; }
+@keyframes bob { 50% { transform: translateY(8px) rotate(1deg); } }
+.puff { fill: #fff; opacity: .85; transform-box: fill-box; transform-origin: center; animation: puff 2.4s ease-in-out infinite; }
+html[data-mode=night] .puff { fill: #ffb27a; opacity: .5; }
+@keyframes puff { 0%, 100% { transform: scale(.85); } 15% { transform: scale(1.15); } }
+.beam { fill: url(#beam); transform-origin: 0 0; animation: sweep 6s linear infinite; }
+@keyframes sweep { from { transform: rotate(-30deg); } 50% { transform: rotate(30deg); } to { transform: rotate(-30deg); } }
+.win { fill: #5d7480; transition: fill .8s; } html[data-mode=night] .win { fill: var(--glow); }
+.cloud { fill: #fff; opacity: .9; animation: cloud 40s linear infinite; }
+@keyframes cloud { from { transform: translateX(-200px); } to { transform: translateX(1800px); } }
+.star { fill: #fff7d6; animation: tw 3s ease-in-out infinite; }
+@keyframes tw { 50% { opacity: .3; } }
+
+/* ---------- Insel (Familie) ---------- */
+.family { background: linear-gradient(var(--sky) 0 38%, var(--sea) 38% 50%, var(--sand) 50%); }
+.famtabs { display: flex; gap: 8px; flex-wrap: wrap; }
+.famtabs a { display: flex; align-items: center; gap: 8px; min-height: 50px; padding: 0 16px 0 8px; border-radius: 30px; background: var(--card); font: 600 16px Fredoka; box-shadow: var(--shadow); text-decoration: none; }
+.famtabs a[aria-current=page] { background: var(--ink); color: var(--paper); }
+.famtabs i { width: 34px; height: 34px; border-radius: 50%; background: var(--c); }
+.stage { flex: 1; display: flex; align-items: center; justify-content: center; gap: clamp(10px, 2.2vw, 30px); flex-wrap: wrap; padding: 8px 0; min-height: 0; overflow-y: auto; }
+.stand { display: flex; flex-direction: column; align-items: center; gap: 8px; width: clamp(140px, 17vw, 230px); }
+.stand .ins-b { width: 100%; aspect-ratio: 1; border-radius: 50%; background: radial-gradient(circle at 50% 60%, rgba(255, 255, 255, .6), transparent 65%); transition: transform .2s; }
+.stand .ins-b:active, .stand .ins-b.pop { transform: scale(1.08) rotate(-3deg); }
+.stand .ins { width: 100%; height: 100%; filter: drop-shadow(0 6px 0 rgba(0, 0, 0, .14)); }
+.stand .sign { background: var(--wood); color: #fff6e6; font: 600 19px Fredoka; padding: 6px 16px; border-radius: 12px; box-shadow: 0 3px 0 var(--wood2); }
+.stand .acts { display: flex; gap: 6px; }
+.stand .go { display: inline-flex; align-items: center; gap: 6px; min-height: 48px; padding: 0 18px; border-radius: 30px; background: var(--coral); color: #fff; font: 600 16px Fredoka; text-decoration: none; }
+.stand .info { width: 48px; height: 48px; border-radius: 50%; background: var(--card); display: grid; place-items: center; box-shadow: var(--shadow); }
+.stand .stamp-ok { position: absolute; }
+
+/* realistische Instrumente (Variante C) */
+.ins.real .ib { fill: url(#gWood); } .ins.real .in { fill: url(#gWoodD); } .ins.real .id { fill: #1b1512; }
+.ins.real .im { fill: url(#gBrass); } .ins.real .ia { fill: #efe4cc; } .ins.real .kw { fill: #fbf7ee; stroke: #6b5a48; stroke-width: .3; }
+.ins.real .is { stroke: #efe0bd; stroke-width: .45; } .ins.real .fh { fill: none; stroke: #1b1512; stroke-width: 1.2; }
+.ins.real .tube { fill: none; stroke: url(#gBrass); stroke-width: 3.2; } .ins.real .head { fill: url(#gHead); }
+.ins.real .stand { stroke: #6b6b6b; stroke-width: 2; } .ins.real .wave { stroke: #8fe3d0; stroke-width: 1.4; fill: none; animation: none; opacity: 1; }
+.ins.real .bar { stroke: rgba(0, 0, 0, .25); stroke-width: .5; }
+.ins-floete.real .im, .ins-saxophon.real .ia, .ins-klarinette.real .im { fill: url(#gSilver); }
+.ins-schlagzeug.real .ib { fill: url(#gRed); } .ins-schlagzeug.real .im { fill: url(#gCym); }
+.ins-synthesizer.real .im { fill: #23313a; } .ins-synthesizer.real .ia { fill: #e2694a; }
+.ins-ebass.real .ib { fill: url(#gRed); } .ins-ebass.real .ia { fill: #f6efe2; }
+.ins-gitarre.real .ib, .ins-ukulele.real .ib { fill: url(#gSpruce); }
+.ins-klavier.real .ib { fill: url(#gEbony); } .ins-klavier.real .in { fill: #f2e6c9; }
+
+/* Profile */
+.profiles { background: linear-gradient(var(--sky) 0 55%, var(--sea) 55%); align-items: center; justify-content: center; gap: 22px; text-align: center; overflow-y: auto; }
+.profiles h1 { font-size: clamp(32px, 4.4vw, 50px); }
+.kids { display: flex; gap: clamp(14px, 3.5vw, 44px); flex-wrap: wrap; justify-content: center; }
+.kid { display: flex; flex-direction: column; align-items: center; gap: 8px; font: 600 24px Fredoka; position: relative; }
+.kid .isl { width: clamp(150px, 19vw, 220px); aspect-ratio: 1.3; border-radius: 50%; background: radial-gradient(ellipse at 50% 70%, var(--grass) 0 45%, var(--sand) 46% 62%, var(--shoal) 63% 70%, transparent 71%); display: grid; place-items: center; transition: transform .2s; }
+.kid:active .isl { transform: scale(.95); }
+.kid .ava { width: 58%; height: auto; background: var(--card); border-radius: 50%; padding: 6px; box-shadow: 0 5px 0 rgba(0, 0, 0, .15); }
+.kid small { font: 700 15px Nunito; color: var(--ink2); }
+.kid.add .isl { background: radial-gradient(ellipse at 50% 70%, rgba(255, 255, 255, .45) 0 60%, transparent 61%); }
+.kid.add .plus { font: 600 64px Fredoka; color: var(--paper); }
+.newform { background: var(--card); border-radius: 24px; padding: 18px; display: flex; gap: 14px; flex-direction: column; align-items: center; box-shadow: 0 6px 0 rgba(0, 0, 0, .1); }
+.avapick { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; }
+.avapick button { width: 66px; height: 66px; border-radius: 50%; background: var(--sky); padding: 6px; }
+.avapick button[aria-pressed=true] { outline: 4px solid var(--coral); }
+.lvlpick { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; }
+.lvlpick button { padding: 10px 16px; border-radius: 18px; background: var(--cream); text-align: left; min-width: 170px; }
+.lvlpick button b { display: block; font: 600 18px Fredoka; }
+.lvlpick button span { font-size: 14px; color: var(--ink2); }
+.lvlpick button[aria-pressed=true] { background: var(--coral); color: #fff; }
+.lvlpick button[aria-pressed=true] span { color: #fff; }
+
+/* Avatare */
+.ava-fuchs .a1 { fill: #ec8a3c; } .ava-fuchs .a2 { fill: #fff3e0; } .ava-fuchs .a3 { fill: #2b2420; }
+.ava-eule .a1 { fill: #9b6d4a; } .ava-eule .a2 { fill: #f6ead2; } .ava-eule .a3 { fill: #2b2420; } .ava-eule .a4 { fill: #f2a93b; }
+.ava-hase .a1 { fill: #d8d2cc; } .ava-hase .a2 { fill: #fbf8f4; } .ava-hase .a3 { fill: #2b2420; } .ava-hase .a4 { fill: #f2a0b0; }
+.ava-baer .a1 { fill: #a86f45; } .ava-baer .a2 { fill: #e2c29c; } .ava-baer .a3 { fill: #2b2420; }
+.ava-wal .a1 { fill: #4a86b8; } .ava-wal .a2 { fill: #d9ecf6; } .ava-wal .a3 { fill: #14222c; } .ava-wal .a4 { stroke: #9fd0ea; fill: none; }
+.ava-igel .a1 { fill: #7a5a42; } .ava-igel .a2 { fill: #f1dcc0; } .ava-igel .a3 { fill: #2b2420; } .ava-igel .a4 { fill: #f2a0b0; }
+
+/* Schnellwahl */
+.qgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(124px, 1fr)); gap: 10px; }
+.qgrid a { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 10px 6px; border-radius: 18px; background: var(--cream); text-decoration: none; font: 600 16px Fredoka; text-align: center; }
+.qgrid .ins { width: 66px; height: 66px; }
+.qgrid .icon { width: 40px; height: 40px; margin: 13px; }
+.qhead { font: 600 18px Fredoka; color: var(--ink2); margin: 14px 0 8px; }

@@ -1,0 +1,239 @@
+/* ---------- Instrumentenansichten (gemeinsam) ---------- */
+.instscreen { gap: 8px; }
+.instscreen .bar { margin-bottom: 4px; }
+.hint { margin: 0 0 4px; font: 600 16px Fredoka; color: var(--ink2); max-width: 80ch; }
+.aidgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 6px 16px; }
+.readout { background: var(--card); padding: 8px 14px; border-radius: 16px; box-shadow: var(--shadow); }
+.inst-klavier { background: linear-gradient(var(--sky), var(--sand) 85%); }
+.inst-synthesizer { background: linear-gradient(#24334a, #3a2a52); color: #f3eefc; }
+html[data-mode=day] .inst-synthesizer .title, html[data-mode=day] .inst-synthesizer .hint { color: #f3eefc; }
+.inst-gitarre, .inst-ukulele, .inst-ebass, .inst-geige, .inst-harfe { background: linear-gradient(var(--sky), #f6e2c4 70%); }
+html[data-mode=night] .inst-gitarre, html[data-mode=night] .inst-ukulele, html[data-mode=night] .inst-ebass, html[data-mode=night] .inst-geige, html[data-mode=night] .inst-harfe { background: linear-gradient(#0b2233, #2b2a30 70%); }
+.inst-trompete, .inst-floete, .inst-saxophon { background: linear-gradient(#ffe7b8, var(--sea) 85%); }
+html[data-mode=night] .inst-trompete, html[data-mode=night] .inst-floete, html[data-mode=night] .inst-saxophon { background: linear-gradient(#10293c, #173e4f 85%); }
+.inst-schlagzeug { background: linear-gradient(#ffd7a8, #f6a77d 55%, var(--sand) 55%); }
+html[data-mode=night] .inst-schlagzeug { background: linear-gradient(#0b2233, #1a3a4f 55%, #3b3328 55%); }
+.inst-xylophon { background: linear-gradient(var(--sky), var(--grass) 80%); }
+
+.chordrow { display: flex; gap: 8px; flex-wrap: wrap; }
+.chordbtn { min-width: 64px; min-height: 52px; padding: 0 14px; border-radius: 16px; background: var(--card); font: 700 20px Fredoka; box-shadow: 0 4px 0 rgba(0, 0, 0, .18); }
+.chordbtn[aria-pressed=true], .chordbtn:active { background: var(--coral); color: #fff; transform: translateY(2px); box-shadow: 0 2px 0 rgba(0, 0, 0, .18); }
+.chordbtn.ghost { font-size: 16px; }
+
+/* ---------- Klaviatur ---------- */
+.kbd { position: relative; display: flex; width: 100%; height: 100%; min-height: 0; }
+.kbd .k { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: 6px; padding-bottom: 12px; }
+.kbd .k.w { height: 100%; margin: 0 1.5px; border-radius: 0 0 12px 12px; background: linear-gradient(#fffdf6, #f1e7d2); box-shadow: inset 0 -8px 0 #e2d4b6, 0 3px 0 rgba(0, 0, 0, .4); transition: transform .04s, box-shadow .04s; }
+.kbd .k.w.on { transform: translateY(3px); box-shadow: inset 0 -3px 0 #e2d4b6; background: linear-gradient(#f7eedb, #e9dcc1); }
+.kbd .k.b { position: absolute; top: 0; height: 60%; z-index: 2; border-radius: 0 0 8px 8px; background: linear-gradient(#3a2a22, #120c09); box-shadow: inset 0 -6px 0 #000, 0 3px 3px rgba(0, 0, 0, .5); padding-bottom: 10px; }
+.kbd .k.b.on { background: #2c201a; box-shadow: inset 0 -2px 0 #000; }
+.kbd .k .nd { --s: clamp(14px, 2.4vw, 28px); }
+.kbd .k.b .nd { --s: clamp(10px, 1.5vw, 16px); }
+.kbd .nm { font: 700 clamp(12px, 1.5vw, 19px) Fredoka; color: #6b4a2a; }
+.kbd .k.b .nm { color: #f2e6cc; font-size: clamp(9px, 1.1vw, 13px); }
+.kbd .k.next::after { content: ''; position: absolute; left: 50%; top: 14%; width: 32px; height: 32px; margin-left: -16px; border-radius: 50%; background: var(--coral); box-shadow: 0 0 0 6px rgba(226, 105, 74, .35); animation: hop .9s ease-in-out infinite; pointer-events: none; }
+.kbd .k.b.next::after { width: 20px; height: 20px; margin-left: -10px; }
+.kbd .k.mark::before { content: ''; position: absolute; left: 50%; bottom: 46%; width: 14px; height: 14px; margin-left: -7px; border-radius: 50%; background: var(--sun); box-shadow: 0 0 0 3px rgba(0, 0, 0, .15); }
+.kbd .k.lit.w { background: linear-gradient(#ffe9a8, #f6d27a); }
+@keyframes hop { 50% { transform: translateY(-8px); } }
+
+/* ---------- Klavier ---------- */
+.piano { flex: 1; display: flex; flex-direction: column; gap: 10px; background: linear-gradient(#3b2a22, #1b120d); border-radius: 26px 26px 14px 14px; padding: 12px; box-shadow: 0 8px 0 #0d0806, 0 18px 40px rgba(0, 0, 0, .25); min-height: 0; }
+.cab { display: flex; gap: 12px; align-items: stretch; height: clamp(120px, 24vh, 210px); }
+.sheet { flex: 1; min-width: 0; background: #fffaf0; color: #2a2a2a; border-radius: 10px; display: flex; align-items: center; gap: 10px; padding: 6px 12px; box-shadow: inset 0 0 0 3px rgba(0, 0, 0, .06); overflow: hidden; }
+.sheet .staff { height: 100%; flex: 1; min-width: 0; }
+.sheet-empty { flex: 1; text-align: center; font: 600 22px Fredoka; color: #b49a72; }
+.songbox { display: flex; flex-direction: column; gap: 8px; width: min(260px, 36%); }
+.songbox select { min-height: 44px; font-size: 16px; }
+.prog { height: 8px; border-radius: 4px; background: #f0e2c8; overflow: hidden; }
+.prog i { display: block; height: 100%; background: var(--coral); transition: width .2s; }
+.side { display: flex; flex-direction: column; gap: 10px; justify-content: center; }
+.pbtn { min-width: 70px; min-height: 54px; border-radius: 16px; background: rgba(255, 246, 230, .92); color: #3b2a12; font: 600 15px Fredoka; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; padding: 4px 10px; box-shadow: 0 3px 0 rgba(0, 0, 0, .3); }
+.pbtn[aria-pressed=true] { background: var(--sun); }
+.pbtn:disabled { opacity: .4; }
+.piano .chordrow .chordbtn { background: #f6ead2; color: #3b2a12; }
+.kwrap { flex: 1; background: #120c09; border-radius: 10px; padding: 6px 6px 10px; min-height: 0; display: flex; }
+html[data-level=entdecker] .kbd .k.w { margin: 0 3px; }
+
+/* Staff */
+.staff { color: #2a2a2a; }
+.staff .sl { stroke: #6b6157; stroke-width: 1.3; }
+.staff .clef { font: 400 64px 'Noto Music', serif; fill: #2a2a2a; }
+.staff .tsig text { font: 700 26px Fredoka; fill: #2a2a2a; }
+.staff .acc { font: 400 24px 'Noto Music', serif; fill: #2a2a2a; }
+.staff .rest { font: 400 34px 'Noto Music', serif; fill: #2a2a2a; }
+.staff .nn { font: 700 13px Fredoka; text-anchor: middle; fill: #6b4a2a; }
+.staff .ly { font: 600 13px Nunito; text-anchor: middle; fill: #4a3a2a; }
+.staff .hl { fill: rgba(244, 183, 64, .28); }
+.staff .done { opacity: .45; }
+
+/* ---------- Synthesizer ---------- */
+.synth { flex: 1; display: flex; flex-direction: column; gap: 10px; min-height: 0; }
+.synth-top { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; justify-content: space-between; }
+.presets { display: flex; gap: 6px; flex-wrap: wrap; }
+.preset { min-height: 46px; padding: 0 14px; border-radius: 14px; background: #3b4a66; color: #e8f0ff; font: 600 15px Fredoka; box-shadow: 0 3px 0 #1c2436; }
+.preset[aria-pressed=true] { background: #8fe3d0; color: #142a2a; }
+.synth .seg { background: #2c3850; } .synth .seg button { color: #c7d2e8; } .synth .seg button[aria-pressed=true] { background: #8fe3d0; color: #142a2a; }
+.synth-main { flex: 1; display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(240px, 1fr); gap: 10px; min-height: 0; }
+.xypad { position: relative; border-radius: 22px; background: radial-gradient(circle at 70% 20%, rgba(143, 227, 208, .35), transparent 60%), linear-gradient(#2f3d5c, #1a2236); overflow: hidden; box-shadow: inset 0 0 0 2px rgba(143, 227, 208, .3); min-height: 160px; }
+.xycol { position: absolute; top: 0; bottom: 0; border-left: 1px solid rgba(255, 255, 255, .07); display: flex; align-items: flex-end; justify-content: center; padding-bottom: 6px; pointer-events: none; }
+.xycol em { font: 600 12px Fredoka; color: rgba(255, 255, 255, .55); font-style: normal; }
+.xydot { position: absolute; width: 56px; height: 56px; margin: -28px 0 0 -28px; border-radius: 50%; background: radial-gradient(#fff, #8fe3d0 45%, transparent 70%); pointer-events: none; }
+.xylabel { position: absolute; right: 12px; top: 10px; font: 600 13px Fredoka; color: rgba(255, 255, 255, .6); pointer-events: none; }
+.synth-panel { background: #222d44; border-radius: 22px; padding: 12px; overflow-y: auto; display: flex; flex-direction: column; gap: 6px; min-height: 0; }
+.knob { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 0 8px; font: 600 14px Fredoka; color: #dfe7f7; }
+.knob input { grid-column: 1 / -1; width: 100%; accent-color: #8fe3d0; }
+.knob output { font: 600 13px Nunito; color: #9fb0cf; }
+.wavepick { display: flex; flex-direction: column; gap: 4px; font: 600 14px Fredoka; }
+.wavepick .seg button { min-height: 38px; padding: 0 10px; font-size: 13px; }
+.synth-keys { flex: 0 0 clamp(120px, 22vh, 190px); }
+@media (orientation: portrait) { .synth-main { grid-template-columns: 1fr; grid-template-rows: minmax(160px, 1fr) minmax(120px, auto); } }
+
+/* ---------- Saiteninstrumente mit Bünden ---------- */
+.fretted { flex: 1; display: flex; flex-direction: column; gap: 10px; min-height: 0; }
+.neck { flex: 1; display: flex; min-height: 0; border-radius: 18px; overflow: hidden; box-shadow: 0 8px 0 rgba(0, 0, 0, .18); }
+.board { flex: 3; position: relative; display: flex; flex-direction: column; background: linear-gradient(90deg, #3a2316, #4b2e1c); border-right: 10px solid #efe4cc; }
+.frow { flex: 1; display: flex; position: relative; }
+.fret { flex: 1; position: relative; display: flex; align-items: center; justify-content: center; gap: 4px; border-right: 3px solid #c9c2b4; z-index: 1; }
+.fret .nd { --s: 22px; box-shadow: 0 0 0 2px rgba(0, 0, 0, .3); }
+.fret .dotm { width: 22px; height: 22px; border-radius: 50%; background: #fffaf0; }
+.fret em { font: 700 13px Fredoka; color: #fffaf0; font-style: normal; }
+.fret.held { background: rgba(255, 255, 255, .12); }
+.frow .string, .srow .string { position: absolute; left: 0; right: 0; top: 50%; height: var(--w, 2px); margin-top: calc(var(--w, 2px) / -2); background: linear-gradient(#f4ecd9, #a89d86); pointer-events: none; z-index: 2; }
+.inlays { position: absolute; inset: 0; pointer-events: none; }
+.inlays i { position: absolute; top: 50%; width: 14px; height: 14px; margin: -7px 0 0 -7px; border-radius: 50%; background: #e9dfc8; opacity: .55; }
+.inlays i.dbl { box-shadow: 0 -40px 0 #e9dfc8, 0 40px 0 #e9dfc8; background: transparent; }
+.strumzone { flex: 2; position: relative; display: flex; flex-direction: column; background: radial-gradient(circle at 40% 50%, #f3d9a4, #c99a5b 75%); }
+.body-bass .strumzone { background: linear-gradient(135deg, #b9372a, #6e1b12); }
+.body-uke .strumzone { background: radial-gradient(circle at 40% 50%, #f0c98a, #b6793b 75%); }
+.strumzone .hole { position: absolute; left: 22%; top: 50%; width: min(36%, 34vh); aspect-ratio: 1; transform: translateY(-50%); border-radius: 50%; background: radial-gradient(#1b120d 60%, #3a2316 62%, #8a5a2c 66%, transparent 68%); pointer-events: none; z-index: 0; }
+.body-bass .strumzone .hole { border-radius: 10px; width: 18%; aspect-ratio: .35; background: linear-gradient(#222, #444); left: 40%; }
+.srow { flex: 1; position: relative; display: flex; align-items: center; z-index: 1; padding-left: 10px; }
+.srow .sname { font: 700 15px Fredoka; color: #3b2a12; background: rgba(255, 250, 240, .8); border-radius: 10px; padding: 0 8px; z-index: 3; }
+.body-bass .srow .sname { color: #fff; background: rgba(0, 0, 0, .35); }
+.srow .snote { position: absolute; right: 10px; font: 700 14px Fredoka; color: #3b2a12; font-style: normal; z-index: 3; background: rgba(255, 250, 240, .8); border-radius: 10px; padding: 0 8px; }
+.srow .snote.mute { color: #a33; }
+.srow.vib .string, .srow .string.pl { animation: svib .6s ease-out; }
+@keyframes svib { 0%, 60% { transform: translateY(0); } 10% { transform: translateY(-3px); } 20% { transform: translateY(3px); } 30% { transform: translateY(-2px); } 40% { transform: translateY(2px); } 50% { transform: translateY(-1px); } }
+.frettools { gap: 8px; }
+.frettools select { min-height: 42px; }
+.songchords { display: flex; gap: 4px; flex-wrap: wrap; }
+.songchords b { font: 600 15px Fredoka; padding: 4px 8px; border-radius: 8px; background: var(--card); }
+.songchords b.cur { background: var(--coral); color: #fff; }
+
+/* ---------- Geige ---------- */
+.violin { flex: 1; display: flex; flex-direction: column; gap: 10px; min-height: 0; }
+.vbody { flex: 1; display: flex; min-height: 0; border-radius: 22px; overflow: hidden; box-shadow: 0 8px 0 rgba(0, 0, 0, .18); }
+.vboard { flex: 3; display: flex; flex-direction: column; background: linear-gradient(90deg, #111, #2a211c); }
+.vrow { flex: 1; display: flex; position: relative; }
+.vpos { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; position: relative; z-index: 1; border-right: 1px dashed rgba(255, 255, 255, .08); }
+.vpos.held { background: rgba(255, 224, 138, .25); }
+.vpos em { font: 700 12px Fredoka; color: #f2e6cc; font-style: normal; }
+.vrow .string, .brow .string { position: absolute; left: 0; right: 0; top: 50%; height: 2px; background: linear-gradient(#f4ecd9, #a89d86); pointer-events: none; }
+.bowzone { flex: 2; position: relative; display: flex; flex-direction: column; background: linear-gradient(135deg, #c8742f, #7a3410); }
+.brow { flex: 1; position: relative; display: flex; align-items: center; gap: 8px; padding-left: 12px; }
+.brow b { font: 700 18px Fredoka; color: #fff6e6; z-index: 2; background: rgba(0, 0, 0, .25); border-radius: 10px; padding: 0 8px; }
+.brow em { font: 700 14px Fredoka; color: #fff6e6; font-style: normal; z-index: 2; }
+.brow.on { background: rgba(255, 224, 138, calc(var(--lvl) * .45)); }
+.brow.on .string { height: 3px; animation: svib .15s linear infinite; }
+.bowhint { position: absolute; bottom: 8px; left: 0; right: 0; text-align: center; font: 600 15px Fredoka; color: rgba(255, 246, 230, .75); pointer-events: none; }
+
+/* ---------- Harfe ---------- */
+.harp { flex: 1; display: flex; flex-direction: column; gap: 10px; min-height: 0; }
+.harpframe { flex: 1; position: relative; min-height: 0; }
+.harpart { position: absolute; inset: 0; width: 100%; height: 100%; }
+.harpwood { fill: url(#gWood); } .harpwood2 { fill: url(#gWoodD); }
+.harpstrings { position: absolute; left: 9%; right: 3%; top: 0; bottom: 0; display: flex; }
+.hs { flex: 1; position: relative; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; padding-bottom: var(--bot); }
+.hstr { position: absolute; top: var(--top); bottom: var(--bot); width: var(--w); background: #eadfc6; border-radius: 2px; left: 50%; transform: translateX(-50%); }
+.hs.c .hstr { background: #d33a2c; } .hs.f .hstr { background: #2c4fa8; }
+.hstr.pl { animation: hvib .7s ease-out; }
+@keyframes hvib { 10% { transform: translateX(calc(-50% - 3px)); } 20% { transform: translateX(calc(-50% + 3px)); } 30% { transform: translateX(calc(-50% - 2px)); } 45% { transform: translateX(calc(-50% + 1px)); } }
+.hs .nd, .hs em { position: relative; z-index: 1; margin-bottom: 4px; }
+.hs em { font: 700 11px Fredoka; font-style: normal; background: rgba(255, 250, 240, .85); border-radius: 6px; padding: 0 3px; }
+.hs.next .hstr { box-shadow: 0 0 0 4px rgba(226, 105, 74, .55); }
+
+/* ---------- Trompete ---------- */
+.trumpet, .wind { flex: 1; display: flex; flex-direction: column; gap: 10px; min-height: 0; }
+.tbody { flex: 1; display: flex; flex-direction: column; gap: 10px; min-height: 0; }
+.trumpet-art { width: 100%; max-height: 32vh; }
+.brassline { fill: none; stroke: url(#gBrass); stroke-width: 14; stroke-linecap: round; }
+.bell { fill: url(#gBrass); }
+.mouthpiece { fill: url(#gSilver); }
+.tubeloop { fill: none; stroke: url(#gBrass); stroke-width: 12; }
+.casing { fill: url(#gBrass); stroke: #7d5916; stroke-width: 2; }
+.piston { fill: url(#gSilver); transition: y .06s; }
+.cap { fill: #f3e2b0; stroke: #7d5916; stroke-width: 2; transition: cy .06s; }
+.air circle { fill: rgba(255, 255, 255, .7); animation: air 1s linear infinite; }
+@keyframes air { to { transform: translateX(30px); opacity: 0; } }
+.tcontrols { flex: 1; display: grid; grid-template-columns: minmax(150px, 1fr) minmax(0, 2fr); gap: 12px; min-height: 160px; }
+.blowpad { position: relative; border-radius: 24px; background: linear-gradient(#ffe7b8, #f4b740); display: flex; align-items: center; justify-content: center; font: 700 22px Fredoka; color: #3b2a12; box-shadow: 0 6px 0 #c88d1f; overflow: hidden; touch-action: none; }
+.blowpad b { position: relative; z-index: 2; pointer-events: none; }
+.blowpad .partial { position: absolute; left: 0; right: 0; border-top: 2px dashed rgba(59, 42, 18, .25); display: flex; align-items: center; padding-left: 10px; font: 700 14px Fredoka; pointer-events: none; }
+.blowpad .partial.on { background: rgba(226, 105, 74, .35); }
+.blowpad.on { box-shadow: 0 2px 0 #c88d1f; transform: translateY(4px); }
+.blowpad .breathbar { position: absolute; left: 12px; bottom: 12px; top: 12px; width: 12px; border-radius: 6px; background: rgba(0, 0, 0, .12); overflow: hidden; }
+.blowpad .breathbar i { position: absolute; bottom: 0; left: 0; right: 0; height: calc(var(--b) * 100%); background: var(--coral); }
+.blowpad .small { position: absolute; top: 8px; right: 12px; }
+.valvepads { display: flex; gap: 14px; align-items: stretch; }
+.vpad { flex: 1; border-radius: 26px; background: linear-gradient(#fbe6a2, #c99631); display: grid; place-items: center; font: 700 44px Fredoka; color: #5a3c0c; box-shadow: 0 8px 0 #7d5916; transition: transform .05s; }
+.vpad.on { transform: translateY(6px); box-shadow: 0 2px 0 #7d5916; background: linear-gradient(#e5c66f, #a87a1f); }
+.simplebtns { flex: 1; display: flex; gap: 10px; min-height: 140px; }
+.sbtn { flex: 1; border-radius: 24px; background: var(--c); color: #fff; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; font: 700 22px Fredoka; box-shadow: 0 6px 0 rgba(0, 0, 0, .25); }
+.sbtn.on { transform: translateY(5px); box-shadow: 0 1px 0 rgba(0, 0, 0, .25); }
+.sbtn small { font-size: 14px; opacity: .9; }
+.info p { max-width: 80ch; }
+@media (orientation: portrait) { .tcontrols { grid-template-columns: 1fr; grid-template-rows: 1fr 1fr; } }
+
+/* ---------- Flöte / Saxophon ---------- */
+.windbody { flex: 1; display: grid; grid-template-columns: minmax(150px, 1fr) minmax(0, 3fr); gap: 12px; min-height: 0; }
+.tube { position: relative; display: flex; align-items: center; justify-content: space-around; gap: 6px; padding: 10px 24px; border-radius: 60px; background: linear-gradient(#ffffff, #c4c9cf 50%, #7d858e); box-shadow: 0 8px 0 rgba(0, 0, 0, .2); }
+.tube-sax { background: linear-gradient(#fbe6a2, #d1a23f 50%, #7d5916); border-radius: 40px 40px 120px 40px; }
+.tube .hole { width: clamp(52px, 9vw, 92px); aspect-ratio: 1; border-radius: 50%; background: radial-gradient(#3a3a3a 35%, #b9bec4 38%, #eef0f2 60%, #9aa1a8 64%); display: grid; place-items: center; box-shadow: 0 4px 0 rgba(0, 0, 0, .25); transition: transform .05s; }
+.tube-sax .hole { background: radial-gradient(#5b3c0c 30%, #f7e4a8 34%, #d9b24c 60%, #8a6116 64%); }
+.tube .hole.on { transform: scale(.9); background: radial-gradient(#f2f2f2 55%, #9aa1a8 64%); }
+.tube-sax .hole.on { background: radial-gradient(#f7e4a8 55%, #8a6116 64%); }
+.tube .octkey, .tube .sidekey { font: 700 15px Fredoka; color: #3b2a12; width: clamp(46px, 7vw, 70px); }
+.reedart { width: min(420px, 100%); }
+.reedart .mpc { fill: #1c1c1c; }
+.reedart .reed { stroke: #e7c27a; stroke-width: 6; stroke-linecap: round; animation: reed .08s linear infinite alternate; transform-origin: 60px 52px; }
+@keyframes reed { to { transform: rotate(-1.5deg); } }
+@media (orientation: portrait) { .windbody { grid-template-columns: 1fr; grid-template-rows: minmax(120px, 1fr) minmax(0, 1.4fr); } .tube { flex-direction: column; border-radius: 40px; } }
+
+/* ---------- Schlagzeug ---------- */
+.drums { flex: 1; display: flex; flex-direction: column; gap: 8px; min-height: 0; }
+.kit { flex: 1; width: 100%; min-height: 0; }
+.dr { cursor: pointer; transform-box: fill-box; transform-origin: center; }
+.dr.hit { animation: hit .18s ease-out; }
+.cym.hit { animation: wob .5s ease-out; }
+@keyframes hit { 40% { transform: scale(.96, .92); } }
+@keyframes wob { 25% { transform: rotate(4deg); } 60% { transform: rotate(-2deg); } }
+.kit .shell { fill: url(#gShell); } .kit .shell2 { fill: #7e2c1c; opacity: .35; } .kit .hoop { fill: #d9d4cc; } .kit .drhead { fill: url(#gHead); }
+.kit .cymb { fill: url(#gCym); stroke: #8a6116; stroke-width: 1.5; } .kit .cymb2 { fill: #b88a2a; }
+.kit .stnd { stroke: #5b5148; stroke-width: 6; stroke-linecap: round; }
+.kit .kicklogo { font: 600 40px Fredoka; fill: #c95f42; }
+.kit .kickwave { fill: none; stroke: #c95f42; stroke-width: 6; stroke-linecap: round; }
+.kit .pedal { fill: #3a3a3a; } .kit .padtxt { font: 600 20px Fredoka; fill: #fff; pointer-events: none; }
+.kit .cowb { fill: url(#gSilver); stroke: #555; stroke-width: 2; }
+.drumtools { gap: 8px; }
+.tempo { display: inline-flex; align-items: center; gap: 8px; background: var(--card); border-radius: 30px; padding: 4px 14px; min-height: 48px; font: 600 15px Fredoka; box-shadow: var(--shadow); }
+.beatdots { display: inline-flex; gap: 6px; }
+.beatdots i { width: 18px; height: 18px; border-radius: 50%; background: var(--card); box-shadow: var(--shadow); }
+.beatdots i.on { background: var(--coral); }
+
+/* ---------- Xylophon ---------- */
+.xylo { flex: 1; display: flex; flex-direction: column; gap: 10px; min-height: 0; }
+.xyframe { flex: 1; min-height: 0; position: relative; padding: 10px 2%; background: linear-gradient(transparent 22%, #6b4226 22%, #6b4226 26%, transparent 26%, transparent 74%, #6b4226 74%, #6b4226 78%, transparent 78%); }
+.xybars { position: relative; display: flex; align-items: center; height: 100%; gap: 1.2%; }
+.xybars.chrom { align-items: flex-end; }
+.xbar { flex: 1; position: relative; height: var(--h); border-radius: 12px; background: linear-gradient(90deg, rgba(255, 255, 255, .25), transparent 30%, rgba(0, 0, 0, .15)), var(--c); box-shadow: 0 6px 0 rgba(0, 0, 0, .25); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; transition: transform .05s; }
+.xybars.chrom .xbar.w { align-self: flex-end; }
+.xbar.b { position: absolute; top: 0; height: var(--h); z-index: 2; flex: none; }
+.xbar.on, .xbar.lit { transform: translateY(4px) scale(.98); box-shadow: 0 2px 0 rgba(0, 0, 0, .25); filter: brightness(1.15); }
+.xbar em { font: 700 clamp(14px, 1.8vw, 22px) Fredoka; color: #fff; font-style: normal; text-shadow: 0 1px 2px rgba(0, 0, 0, .4); }
+.xbar .nail { position: absolute; left: 50%; width: 10px; height: 10px; margin-left: -5px; border-radius: 50%; background: #d9d4cc; box-shadow: inset 0 -2px 0 #8a8580; }
+.xbar .nail.top { top: 12%; } .xbar .nail.bot { bottom: 12%; }
+.xbar.next { box-shadow: 0 0 0 5px var(--coral), 0 6px 0 rgba(0, 0, 0, .25); animation: hop 1s ease-in-out infinite; }
+
+.play-surface { touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+.artrow .chip { min-height: 44px; }
