@@ -9,7 +9,8 @@ export default defineConfig({
     trace: 'off',
     launchOptions: process.env.PW_CHROMIUM_PATH ? { executablePath: process.env.PW_CHROMIUM_PATH } : {},
   },
-  webServer: { command: 'npx vite preview --port 4173 --strictPort', url: 'http://127.0.0.1:4173/', reuseExistingServer: true },
+  // Host fest auf IPv4: Auf GitHub-Runnern löst „localhost“ zu ::1 auf, Playwright prüft aber 127.0.0.1
+  webServer: { command: 'npx vite preview --host 127.0.0.1 --port 4173 --strictPort', url: 'http://127.0.0.1:4173/', reuseExistingServer: !process.env.CI, timeout: 120_000 },
   projects: [
     { name: 'ipad-landscape', use: { ...devices['iPad Pro 11 landscape'], browserName: 'chromium' } },
     { name: 'ipad-portrait', use: { ...devices['iPad Pro 11'], browserName: 'chromium' } },
